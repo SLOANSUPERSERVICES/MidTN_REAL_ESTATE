@@ -24,7 +24,23 @@
 <meta name="geo.position" content="35.8456;-86.3903">
 <meta name="ICBM" content="35.8456, -86.3903">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#agent","name":"Cameron Sloan","description":"Investment real estate agent and former systems engineer serving Middle Tennessee. Short-term rental, rent-by-room and commercial property analysis.","url":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/","telephone":"+1-615-293-3438","email":"cameron_sloan@outlook.com","address":{"@type":"PostalAddress","streetAddress":"2630 Memorial Blvd","addressLocality":"Murfreesboro","addressRegion":"TN","postalCode":"37129","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":35.8456,"longitude":-86.3903},"parentOrganization":{"@type":"RealEstateAgent","name":"EXIT Realty Bob Lamb & Associates"},"areaServed":[{"@type":"City","name":"Murfreesboro"},{"@type":"City","name":"Nashville"},{"@type":"City","name":"Smyrna"},{"@type":"City","name":"La Vergne"},{"@type":"City","name":"Mount Juliet"},{"@type":"City","name":"Tullahoma"},{"@type":"AdministrativeArea","name":"Rutherford County"},{"@type":"AdministrativeArea","name":"Davidson County"},{"@type":"AdministrativeArea","name":"Williamson County"},{"@type":"AdministrativeArea","name":"Wilson County"}],"knowsAbout":["short-term rental zoning","non-owner-occupied STR permits","house hacking","rent by room","commercial master lease","property rezoning","building permits","real estate underwriting"],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"Real Estate License","identifier":"TN #355570"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#agent","name":"Cameron Sloan","description":"Investment real estate agent and former systems engineer serving Middle Tennessee. Short-term rental, rent-by-room and commercial property analysis.","url":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/","telephone":"+1-615-293-3438","email":"cameron_sloan@outlook.com","address":{"@type":"PostalAddress","streetAddress":"2630 Memorial Blvd","addressLocality":"Murfreesboro","addressRegion":"TN","postalCode":"37129","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":35.8456,"longitude":-86.3903},"parentOrganization":{"@type":"RealEstateAgent","name":"EXIT Realty Bob Lamb & Associates"},"areaServed":[{"@type":"City","name":"Murfreesboro"},{"@type":"City","name":"Nashville"},{"@type":"City","name":"Smyrna"},{"@type":"City","name":"La Vergne"},{"@type":"City","name":"Mount Juliet"},{"@type":"City","name":"Tullahoma"},{"@type":"AdministrativeArea","name":"Rutherford County"},{"@type":"AdministrativeArea","name":"Davidson County"},{"@type":"AdministrativeArea","name":"Williamson County"},{"@type":"AdministrativeArea","name":"Wilson County"}],"knowsAbout":["short-term rental zoning","non-owner-occupied STR permits","house hacking","rent by room","commercial master lease","property rezoning","building permits","real estate underwriting"],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"Real Estate License","identifier":"TN #355570"}}
+/* Thesis counters — read live from the 2040 plan so the numbers on the front
+   page cannot drift from the document they cite. */
+(function(){
+  var c = document.getElementById('tC'), p = document.getElementById('tP');
+  if(!c || !p) return;
+  function count(url, el){
+    fetch(url + '/query?where=1%3D1&returnCountOnly=true&f=json')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(typeof d.count === 'number') el.textContent = d.count; })
+      .catch(function(){});
+  }
+  count('https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/2040MTP/FeatureServer/3', c);
+  count('https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/2040MTP/FeatureServer/2', p);
+})();
+
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#website","url":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/","name":"Middle Tennessee Deal Desk","description":"Deal analysis tools, public-record signals and rezoning data for Middle Tennessee investment property.","publisher":{"@id":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#agent"},"inLanguage":"en-US"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -511,6 +527,55 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 .sigrow a.addr:hover{color:var(--oxide);border-color:var(--oxide)}
 .srcline{font:400 .74rem/1.45 ui-sans-serif,system-ui;color:var(--ink-soft);margin:.5rem 0 0}
 
+
+.projlist{list-style:none;margin:.5rem 0 0;padding:0;font-size:.85rem;line-height:1.55}
+.projlist li{padding:.35rem 0;border-bottom:1px solid var(--rule)}
+.projlist li:last-child{border-bottom:0}
+.ptag{display:inline-block;font:700 .6rem/1 ui-sans-serif,system-ui;letter-spacing:.07em;
+  text-transform:uppercase;padding:.28rem .42rem;border-radius:2px;margin-right:.4rem}
+.ptag.c{background:rgba(160,52,40,.14);color:var(--oxide)}
+.ptag.p{background:rgba(34,57,47,.1);color:var(--ledger)}
+.projbox:empty{display:none}
+
+
+/* ══ THESIS ══ */
+.thesis{background:var(--ledger);color:#fff;padding:clamp(2rem,5vw,3.2rem) 0}
+.thesis .wrap{max-width:var(--maxw,1100px)}
+.thesis .lab{font:700 .66rem/1 ui-sans-serif,system-ui;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 .7rem}
+.thesis h2{font:600 clamp(1.5rem,3.6vw,2.1rem)/1.22 ui-serif,Georgia,serif;
+  margin:0 0 1rem;max-width:22ch;color:#fff;border:0;padding:0}
+.thesis .big{font-size:1.06rem;line-height:1.68;color:rgba(255,255,255,.86);
+  max-width:62ch;margin:0 0 1.1rem}
+.thesis .big b{color:#fff;font-weight:700}
+.tgrid{display:grid;gap:1.1rem;grid-template-columns:1fr;margin:2rem 0 0}
+@media(min-width:800px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+.tcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:3px;padding:1.15rem 1.25rem}
+.tcard .n{font:800 1.9rem/1 ui-sans-serif,system-ui;color:#fff;
+  font-variant-numeric:tabular-nums;margin:0 0 .35rem}
+.tcard h3{font:700 .66rem/1.2 ui-sans-serif,system-ui;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 0 .55rem}
+.tcard p{font-size:.88rem;line-height:1.6;color:rgba(255,255,255,.8);margin:0}
+.tsteps{counter-reset:ts;margin:2rem 0 0;padding:0;list-style:none;
+  display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:760px){.tsteps{grid-template-columns:repeat(2,1fr)}}
+.tsteps li{counter-increment:ts;position:relative;padding-left:2.4rem;
+  font-size:.92rem;line-height:1.62;color:rgba(255,255,255,.84)}
+.tsteps li::before{content:counter(ts);position:absolute;left:0;top:-.05rem;
+  width:1.65rem;height:1.65rem;border-radius:2px;background:var(--oxide);color:#fff;
+  font:800 .8rem/1.65rem ui-sans-serif,system-ui;text-align:center}
+.tsteps li b{color:#fff}
+.tcta{margin:2.2rem 0 0;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.16);
+  display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.tcta a{display:inline-block;background:#fff;color:var(--ledger);text-decoration:none;
+  font:700 .78rem/1 ui-sans-serif,system-ui;letter-spacing:.06em;text-transform:uppercase;
+  padding:.8rem 1.15rem;border-radius:2px}
+.tcta a:hover{background:var(--vellum)}
+.tcta a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.tcta a.ghost:hover{background:rgba(255,255,255,.1)}
+.tnote{font-size:.8rem;line-height:1.55;color:rgba(255,255,255,.5);margin:1.3rem 0 0;max-width:68ch}
+
 </style>
 </head>
 <body>
@@ -553,6 +618,66 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 </nav>
 
 <div class="view" id="v-desk">
+
+
+<!-- ══ THESIS: BUY AHEAD OF THE PLAN ══ -->
+<section class="thesis" id="thesis">
+  <div class="wrap">
+    <p class="lab">The method</p>
+    <h2>Public money moves before private value does. It is published years in advance.</h2>
+
+    <p class="big">Every road widening, interchange and utility extension in this county is
+    committed in writing, with a corridor and a priority, long before any concrete is poured.
+    That document is public. Almost nobody reads it before they write an offer.</p>
+
+    <p class="big">Twelve years as a systems engineer taught me that the useful signal is
+    almost never in the thing everyone is watching. In real estate, everyone watches listings.
+    <b>Listings tell you what a market has already decided. Capital plans tell you what it is
+    about to decide.</b></p>
+
+    <div class="tgrid">
+      <div class="tcard">
+        <h3>Committed</h3>
+        <p class="n" id="tC">29</p>
+        <p>Road projects funded and committed in the 2040 Metropolitan Transportation Plan.
+        Not proposals — commitments.</p>
+      </div>
+      <div class="tcard">
+        <h3>Recommended</h3>
+        <p class="n" id="tP">83</p>
+        <p>Further improvements prioritised short, mid and long term. The pipeline behind
+        the committed list.</p>
+      </div>
+      <div class="tcard">
+        <h3>Forecast by 2045</h3>
+        <p class="n">+26%</p>
+        <p>Projected traffic growth countywide, against a 14% drop in average travel speed.
+        Capacity is where that pressure gets relieved.</p>
+      </div>
+    </div>
+
+    <ol class="tsteps">
+      <li><b>Start with the commitment, not the listing.</b> A funded widening, a new
+      interchange, a sewer extension. These have dates and budgets attached.</li>
+      <li><b>Work outward to the parcels.</b> Which properties sit inside the corridor, which
+      back onto it, which are landlocked today and will not be once the road is cut.</li>
+      <li><b>Test the gates before the upside.</b> Zoning, sewer capacity, access, and for
+      short-term rental the permit district. A thesis that fails a gate is not a thesis.</li>
+      <li><b>Price the timeline honestly.</b> Entitlement in unincorporated county runs 18 to
+      24 months, and a committed project is not a built one. Carry cost is the real risk.</li>
+    </ol>
+
+    <div class="tcta">
+      <a href="#signals">Check any address</a>
+      <a class="ghost" href="#buybox">Send me your buy box</a>
+    </div>
+
+    <p class="tnote">The same method applies to any structural change that moves income,
+    not just roads — a short-term rental ordinance opening or closing a district, a utility
+    extension, a major employer siting. The discipline is identical: find the commitment,
+    map it to parcels, test the gates, price the wait.</p>
+  </div>
+</section>
 
 <!-- ══ SIGNATURE: DEAL MODELS ══ -->
 <section class="band" id="desk">
@@ -1416,8 +1541,59 @@ var SVC = {
   davParcels : 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_view/FeatureServer/0',
   davPermits : 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Building_Permits_Issued_2/FeatureServer/0',
   davBza     : 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Board_of_Zoning_Appeals_Cases_view/FeatureServer/0',
-  rutParcels : 'https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1'
+  rutParcels : 'https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1',
+  /* 2040 Metropolitan Transportation Plan. Layer 3 is funded and committed,
+     layer 2 is recommended but unfunded, layer 1 is interchanges. Planned road
+     capacity is a leading indicator for land value, and almost nobody checks it
+     before writing an offer. */
+  mtpCommitted : 'https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/2040MTP/FeatureServer/3',
+  mtpPlanned   : 'https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/2040MTP/FeatureServer/2'
 };
+
+/* Improvement-term codes used by the 2040 plan. */
+var MTP_TERM = {STI:'Short term', MTI:'Mid term', LTI:'Long term', C:'Committed'};
+
+/* Planned road projects within `mi` of a point, nearest first. */
+function nearbyProjects(lon, lat, mi){
+  var geom = JSON.stringify({x:lon, y:lat, spatialReference:{wkid:4326}});
+  var common = {geometry:geom, geometryType:'esriGeometryPoint', inSR:'4326',
+    spatialRel:'esriSpatialRelIntersects', distance:String(mi), units:'esriSRUnit_StatuteMile',
+    where:'1=1', resultRecordCount:'12'};
+  var c = q(SVC.mtpCommitted, Object.assign({}, common,
+        {outFields:'RTE_NME,PROJECT_DE,LENGTH,Imp_Term'}))
+      .then(function(r){ return r.map(function(a){ a.__c = true; return a; }); })
+      .catch(function(){ return []; });
+  var pl = q(SVC.mtpPlanned, Object.assign({}, common,
+        {outFields:'RTE_NME,PROJECT_DE,LENGTH,Prior_Imp'}))
+      .then(function(r){ return r.map(function(a){ a.__c = false; return a; }); })
+      .catch(function(){ return []; });
+  return Promise.all([c, pl]).then(function(x){ return x[0].concat(x[1]); });
+}
+
+/* Collapse many short segments of the same corridor into one line. */
+function projHTML(rows, mi){
+  if(!rows.length){
+    return '<p class="pnote">No road projects from the 2040 Metropolitan Transportation Plan ' +
+      'within ' + mi + ' miles.</p>';
+  }
+  var g = {};
+  rows.forEach(function(a){
+    var k = (a.RTE_NME || '?').trim() + '|' + (a.PROJECT_DE || '').trim() + '|' + (a.__c ? 'C' : 'P');
+    if(!g[k]) g[k] = {rte:(a.RTE_NME||'?').trim(), de:(a.PROJECT_DE||'').trim(),
+                      c:a.__c, mi:0, term:a.Imp_Term || a.Prior_Imp || ''};
+    g[k].mi += a.LENGTH || 0;
+  });
+  var list = Object.keys(g).map(function(k){ return g[k]; })
+    .sort(function(a,b){ return (b.c - a.c) || (b.mi - a.mi); });
+  return '<p class="pnote"><b>Planned road work within ' + mi + ' miles</b> &mdash; ' +
+    'from the 2040 Metropolitan Transportation Plan.</p>' +
+    '<ul class="projlist">' + list.map(function(x){
+      return '<li><span class="ptag ' + (x.c ? 'c' : 'p') + '">' +
+        (x.c ? 'Committed' : (MTP_TERM[x.term] || 'Recommended')) + '</span> ' +
+        '<b>' + esc(x.rte) + '</b> — ' + esc(x.de) +
+        (x.mi ? ' <span class="sub">(' + x.mi.toFixed(2) + ' mi)</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+}
 
 /* The 29 Davidson districts where a NEW non-owner-occupied STR permit can be
    issued. A Nashville permit never transfers with a sale, so this list — not
@@ -1496,7 +1672,8 @@ function mapLink(addr, city){
         '<a href="' + mapLink(a.PropAddr, a.PropCity) + '" target="_blank" rel="noopener">Map</a>' +
         '<a href="https://maps.nashville.gov/ParcelViewer/" target="_blank" rel="noopener">Metro parcel viewer</a>' +
         '<a href="https://www.padctn.org/" target="_blank" rel="noopener">Davidson assessor</a>' +
-      '</div>');
+      '</div>' +
+      '<div class="projbox" data-lon="' + (a.__lon||'') + '" data-lat="' + (a.__lat||'') + '"></div>');
   }
 
   function rutCard(a){
@@ -1526,7 +1703,8 @@ function mapLink(addr, city){
         '<a href="' + mapLink(a.FormattedLocation, a.LocationCity) + '" target="_blank" rel="noopener">Map</a>' +
         '<a href="https://www.rutherfordcountytn.gov/assessor" target="_blank" rel="noopener">Rutherford assessor</a>' +
         '<a href="https://www.murfreesborotn.gov/160/Planning" target="_blank" rel="noopener">Murfreesboro Planning</a>' +
-      '</div>');
+      '</div>' +
+      '<div class="projbox" data-lon="' + (a.__lon||'') + '" data-lat="' + (a.__lat||'') + '"></div>');
   }
 
   function run(){
@@ -1539,13 +1717,15 @@ function mapLink(addr, city){
     var jobs = [];
     if(scope !== 'rut') jobs.push(
       q(SVC.davParcels, {where:"UPPER(PropAddr) LIKE '%" + term + "%'",
-        outFields:'PropAddr,PropCity,Zoning,LUDesc,TotlAppr,SalePrice,OwnDate,OwnCity,Acres',
-        resultRecordCount:4}).then(function(r){ return {c:'dav', r:r}; })
+        outFields:'PropAddr,PropCity,Zoning,LUDesc,TotlAppr,SalePrice,OwnDate,OwnCity,Acres,Lat,Lon',
+        resultRecordCount:4}).then(function(r){
+          r.forEach(function(a){ a.__lon = a.Lon; a.__lat = a.Lat; });
+          return {c:'dav', r:r}; })
         .catch(function(e){ return {c:'dav', r:[], err:e.message}; }));
     if(scope !== 'dav') jobs.push(
       q(SVC.rutParcels, {where:"UPPER(FormattedLocation) LIKE '%" + term + "%'",
         outFields:'FormattedLocation,LocationCity,TotalValue,SalePrice,SaleDate,TotalFinishedArea,YearBuilt,CALCACRES,AppraisalArea',
-        resultRecordCount:4}).then(function(r){ return {c:'rut', r:r}; })
+        returnCentroid:'true', outSR:'4326', resultRecordCount:4}).then(function(r){ return {c:'rut', r:r}; })
         .catch(function(e){ return {c:'rut', r:[], err:e.message}; }));
 
     Promise.all(jobs).then(function(res){
@@ -1559,8 +1739,17 @@ function mapLink(addr, city){
           'Try just the street number and name — &ldquo;412 Woodland&rdquo; rather than the full postal address.' +
           (errs.length ? ' <span class="err">(' + esc(errs.join('; ')) + ')</span>' : '') + '</p>';
       } else {
-        out.innerHTML = html + '<p class="srcline">Live from the Davidson and Rutherford county assessors. ' +
-          'Public record, believed reliable but not guaranteed. Not an appraisal.</p>';
+        out.innerHTML = html + '<p class="srcline">Live from the Davidson and Rutherford county assessors, ' +
+          'plus the 2040 Metropolitan Transportation Plan. Public record, believed reliable but not ' +
+          'guaranteed. Not an appraisal.</p>';
+        [].forEach.call(out.querySelectorAll('.projbox'), function(box){
+          var lon = parseFloat(box.dataset.lon), lat = parseFloat(box.dataset.lat);
+          if(!isFinite(lon) || !isFinite(lat)) return;
+          box.innerHTML = '<p class="pnote sub">Checking the 2040 transportation plan&hellip;</p>';
+          nearbyProjects(lon, lat, 1.5)
+            .then(function(rows){ box.innerHTML = projHTML(rows, 1.5); })
+            .catch(function(){ box.innerHTML = ''; });
+        });
       }
       btn.disabled = false;
     }).catch(function(e){
