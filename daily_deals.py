@@ -414,6 +414,92 @@ li{{margin:.3rem 0;font-variant-numeric:tabular-nums}}
 Equal Housing Opportunity.</footer></div></body></html>"""
 
 
+# ── podcast brief ────────────────────────────────────────────────
+
+def write_brief(path: Path, sales, permits, bza) -> dict:
+    """Spoken-ready numbers for the podcast cold open.
+
+    Everything is pre-formatted as a string, because these get read aloud by a
+    speech engine and a bare 392000 comes out as a digit string. Counts stay as
+    ints so the script can pluralise around them.
+
+    This aggregates everything the sources returned, not only what is new since
+    the last run, because the show summarises a week and the scan runs daily.
+    The publishing lag is reported rather than hidden: Rutherford posts about a
+    month behind, so "recorded this week" means closed last month, and the
+    script says so out loud.
+    """
+    import statistics
+
+    def mny(v):
+        return f"${v:,.0f}"
+
+    b = {"generated": datetime.now(TZ).isoformat(timespec="seconds"),
+         "week_of": datetime.now(TZ).strftime("%B %-d, %Y")
+                    if os.name != "nt" else datetime.now(TZ).strftime("%B %d, %Y")}
+
+    if sales:
+        prices = [d["price"] for d in sales]
+        ratios = [d["ratio"] for d in sales]
+        frontier = max((d["date"] or "") for d in sales)
+        lag = (datetime.now(TZ).date()
+               - datetime.strptime(frontier, "%Y-%m-%d").date()).days
+        top = max(sales, key=lambda d: d.get("score", 0))
+        b["sales"] = {
+            "count": len(sales),
+            "median_price": mny(statistics.median(prices)),
+            "high_price": mny(max(prices)),
+            "median_ratio": f"{statistics.median(ratios):.2f}",
+            "under_assessed": sum(1 for r in ratios if r < 1.0),
+            "frontier": datetime.strptime(frontier, "%Y-%m-%d").strftime("%B %d"),
+            "lag_days": lag,
+            "top_addr": top.get("addr") or "an unlisted parcel",
+            "top_city": (top.get("city") or "Rutherford County").title(),
+            "top_price": mny(top["price"]),
+            "top_ratio": f"{top['ratio']:.2f}",
+            "top_acres": f"{top.get('acres') or 0:.2f}",
+            "top_why": "; ".join(top.get("flags", [])) or "no flags",
+        }
+    if permits:
+        costs = [d["cost"] for d in permits]
+        top = max(permits, key=lambda d: d["cost"])
+        by_type: dict[str, int] = {}
+        for d in permits:
+            by_type[d["type"] or "unclassified"] = \
+                by_type.get(d["type"] or "unclassified", 0) + d["cost"]
+        lead = max(by_type.items(), key=lambda kv: kv[1])
+        b["permits"] = {
+            "count": len(permits),
+            "total_cost": f"${sum(costs) / 1e6:.1f} million",
+            "top_cost": mny(top["cost"]),
+            "top_type": top["type"] or "unclassified",
+            "top_addr": top.get("addr") or "an address not yet published",
+            "lead_type": lead[0],
+            "lead_type_cost": f"${lead[1] / 1e6:.1f} million",
+        }
+    if bza:
+        nxt = min(bza, key=lambda d: d["date"] or "9999")
+        zones = []
+        for d in bza:
+            z = (d.get("zone") or "").strip()
+            if z and z not in zones:
+                zones.append(z)
+        b["hearings"] = {
+            "count": len(bza),
+            "next_date": datetime.strptime(nxt["date"], "%Y-%m-%d").strftime("%B %d")
+                         if nxt.get("date") else "a date not yet posted",
+            "districts": ", ".join(zones[:5]) or "districts not yet posted",
+            "district_count": len(zones),
+        }
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".json")
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        json.dump(b, fh, indent=1)
+    os.replace(tmp, path)
+    return b
+
+
 # ── main ─────────────────────────────────────────────────────────
 
 def main() -> int:
@@ -421,6 +507,9 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--days", type=int, default=LOOKBACK_DAYS)
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--brief", metavar="PATH", nargs="?", const="pod/brief.json",
+                    help="also write spoken-ready numbers for the podcast cold "
+                         "open (default pod/brief.json)")
     args = ap.parse_args()
 
     st = load_state()
@@ -459,6 +548,23 @@ def main() -> int:
         except Exception as exc:
             # One dead source must not kill the report.
             log(f"  {name}: FAILED — {exc}")
+
+    # The podcast brief summarises the whole week of county data, so it is
+    # written from the full pull — before the id cursor strips everything the
+    # daily report has already covered.
+    if args.brief:
+        for d in sales:
+            d["score"], d["flags"] = score_sale(d, ds)
+        bpath = Path(args.brief)
+        if not bpath.is_absolute():
+            bpath = ROOT / bpath
+        b = write_brief(bpath, sales, permits, bza)
+        got = [k for k in ("sales", "permits", "hearings") if k in b]
+        log(f"  brief: wrote {bpath.relative_to(ROOT)} with {', '.join(got) or 'no sections'}")
+        if "sales" in b:
+            log(f"    county frontier {b['sales']['frontier']} "
+                f"({b['sales']['lag_days']}d lag), "
+                f"{b['sales']['under_assessed']}/{b['sales']['count']} under assessed")
 
     # New only.
     now_iso = datetime.now(timezone.utc).isoformat()

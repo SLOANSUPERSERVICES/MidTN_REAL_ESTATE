@@ -1,8 +1,5 @@
+pod/.tts-cache/
+pod/audio/*.mp3
+deals_state.json
+daily_deals.log
 __pycache__/
-*.pyc
-*.log
-.env
-.env.*
-.DS_Store
-.netlify/
-node_modules/

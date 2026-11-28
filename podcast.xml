@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+ <channel>
+  <title>The Clearing Price</title>
+  <link>https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#pod</link>
+  <atom:link href="https://sloansuperservices.github.io/MidTN_REAL_ESTATE/podcast.xml" rel="self" type="application/rss+xml"/>
+  <language>en-us</language>
+  <copyright>(c) 2026 Cameron Sloan</copyright>
+  <description>Every week: one section of Rutherford County's comprehensive plan read closely, the county's own recorded sales, permits and hearings from that week, and three very different opinions about what to do about it. Marty wants to buy it today. Dana wants to know who pays the rent. Verne wants you to pull the plat first. Hosted by Cameron Sloan, a licensed Tennessee real estate agent in Murfreesboro. Public records only; nothing here is investment advice.</description>
+  <itunes:subtitle>Rutherford County's own plan, this week's own numbers, and three people who disagree about both.</itunes:subtitle>
+  <itunes:summary>Every week: one section of Rutherford County's comprehensive plan read closely, the county's own recorded sales, permits and hearings from that week, and three very different opinions about what to do about it. Marty wants to buy it today. Dana wants to know who pays the rent. Verne wants you to pull the plat first. Hosted by Cameron Sloan, a licensed Tennessee real estate agent in Murfreesboro. Public records only; nothing here is investment advice.</itunes:summary>
+  <itunes:author>Cameron Sloan</itunes:author>
+  <itunes:owner>
+   <itunes:name>Cameron Sloan</itunes:name>
+   <itunes:email>cameron_sloan@outlook.com</itunes:email>
+  </itunes:owner>
+  <itunes:image href="https://sloansuperservices.github.io/MidTN_REAL_ESTATE/pod/cover.jpg"/>
+  <itunes:category text="Business">
+   <itunes:category text="Investing"/>
+  </itunes:category>
+  <itunes:explicit>false</itunes:explicit>
+  <itunes:type>episodic</itunes:type>
+  <lastBuildDate>Sat, 28 Nov 2026 06:48:53 +0000</lastBuildDate>
+
+ </channel>
+</rss>

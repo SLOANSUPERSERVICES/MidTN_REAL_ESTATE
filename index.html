@@ -454,6 +454,20 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
   padding:.6rem .95rem;font:600 .78rem/1 ui-sans-serif,system-ui;
   color:var(--ink);text-decoration:none;transition:.15s}
 .subbtn:hover{border-color:var(--ledger);background:var(--ledger);color:#fff}
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem;
+  padding-top:1.6rem;border-top:1px solid var(--rule)}
+.castc b{display:block;font:600 1rem/1.3 ui-sans-serif,system-ui}
+.castr{display:block;font-size:.84rem;color:var(--oxide);margin:.1rem 0 .5rem}
+.castc p{margin:0;font-size:.88rem;line-height:1.6;color:var(--ink-soft)}
+.castnote{margin:1.1rem 0 0;font-size:.8rem;color:var(--ink-soft);font-style:italic}
+.epcount{font:600 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--oxide);margin:0 0 .4rem}
+.epload{font-size:.9rem;color:var(--ink-soft)}
+.epsoon{opacity:.62}
+.epsoon .epno{color:var(--rule)}
+.epttl a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+.epttl a:hover{border-color:var(--ledger);color:var(--ledger)}
+@media(max-width:760px){.cast{grid-template-columns:1fr;gap:1.1rem}}
 
 /* ══ KEYWORD THEMES ══ */
 .themegrid{display:grid;gap:1.1rem;grid-template-columns:1fr;margin-top:1.6rem}
@@ -617,6 +631,10 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 button.try{appearance:none;background:none;border:0;border-bottom:1px dotted var(--rule);
   color:var(--ledger);cursor:pointer;font:inherit;font-size:.84rem;padding:0 0 1px;margin:0 .55rem 0 0}
 button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
+/* The hero is dark; the default ledger-green link colour disappears into it. */
+.hero .tryline{color:rgba(255,255,255,.70)}
+.hero button.try{color:#fff;border-bottom-color:rgba(255,255,255,.42)}
+.hero button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
 
 .proofbar{background:var(--ledger);color:#fff}
 .proofbar .wrap{display:flex;flex-wrap:wrap;gap:2.4rem;padding-top:1.05rem;padding-bottom:1.05rem}
@@ -1240,23 +1258,27 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
 <section class="band">
   <div class="wrap">
     <div class="sechead">
-      <h2>The Middle Tennessee Deal Desk</h2>
-      <span class="tag">Weekly · Fridays</span>
+      <h2>The Clearing Price</h2>
+      <span class="tag">26 episodes &middot; weekly</span>
     </div>
-    <p class="secsub">Twelve minutes on what moved this week: the deals worth a closer look, what the county filings signalled, and the one I passed on and why. Same data as the newsletter, said out loud.</p>
+    <p class="secsub">One section of Rutherford County&rsquo;s own comprehensive plan read closely, this week&rsquo;s recorded sales, permits and hearings set next to it, and three people who disagree about what to do. The plan is public. The records are public. The argument is the show.</p>
 
     <div class="subrow">
-      <a class="subbtn" href="#" data-sub="apple">Apple Podcasts</a>
-      <a class="subbtn" href="#" data-sub="spotify">Spotify</a>
-      <a class="subbtn" href="#" data-sub="rss">RSS feed</a>
+      <a class="subbtn" href="podcast.xml">RSS feed</a>
+      <a class="subbtn" href="#buybox">Get the weekly note</a>
     </div>
 
-    <div class="eplist" id="epList"></div>
-
-    <div class="note">
-      <b>Episode structure</b>
-      Every episode follows the same five beats: the week's number, three deals with the arithmetic, one regulatory item, one pass and the reason, and a listener buy box. Predictable structure is what makes a weekly show sustainable to produce and easy to skim.
+    <div class="cast" id="castRow">
+      <div class="castc"><b>Marty Kilgore</b><span class="castr">&ldquo;the Floor&rdquo;</span>
+        <p>Third-generation Rutherford County auctioneer. Watches every number find a price in under four minutes. Looks at the clearing price; horizon, this quarter.</p></div>
+      <div class="castc"><b>Dana Whitfield</b><span class="castr">&ldquo;the Operator&rdquo;</span>
+        <p>Built a mechanical contracting business to sixty trucks, sold it, bought industrial flex. Looks at the tenant and whether they pay in a bad year; horizon, five to seven years.</p></div>
+      <div class="castc"><b>Vernon Aldridge</b><span class="castr">&ldquo;the File&rdquo;</span>
+        <p>Thirty-one years examining title in the courthouse basement. Looks for the defect, then tells you how to clear it; horizon, ten years and up.</p></div>
     </div>
+    <p class="castnote">Marty, Dana and Verne are fictional. Every figure they cite comes from the county record or the plan, with the page number said out loud.</p>
+
+    <div class="eplist" id="epList"><p class="epload">Loading the season&hellip;</p></div>
   </div>
 </section>
 </div>
@@ -2176,35 +2198,61 @@ function wireTip(){
 })();
 
 /* ══════════ PODCAST ══════════
-   Replace EPISODES[] with a parse of your podcast RSS feed. */
-var EPISODES = [
-  {n:'04', date:'Aug 8, 2026', len:'12 min',
-   t:'Three rezonings in fourteen months on 231 South',
-   s:'Why corridor momentum beats any single parcel analysis, and the ag-zoned land that gets priced in last.',
-   b:['Rutherford multifamily at $147/SF, DOM stretching to 61','A duplex near MTSU and the bath-to-bed math','The one I passed on — 1.1× basis, no room to move']},
-  {n:'03', date:'Aug 1, 2026', len:'11 min',
-   t:'The permit that does not convey',
-   s:'A Davidson listing claimed the STR permit transfers. It cannot. What actually determines whether your buyer can operate.',
-   b:['The 29 NOOSTR districts, and what sits outside them','Why person-to-LLC cancels a permit','Two Rutherford deals where STR was never on the table']},
-  {n:'02', date:'Jul 25, 2026', len:'13 min',
-   t:'Basis multiple — the number nobody computes',
-   s:'Ask price over what the seller actually paid. Free from deed records, and it tells you whether "motivated" means anything.',
-   b:['A 3.4× basis and what it bought in negotiation','Reading substitute trustee notices','Tullahoma is not a Nashville suburb']},
-  {n:'01', date:'Jul 18, 2026', len:'10 min',
-   t:'What this show is',
-   s:'Twelve years engineering, one house hack, a master-lease portfolio and an STR company. The arithmetic, weekly.',
-   b:['The three lanes: STR, rent-by-room, commercial','Why I publish what I passed on','How to send me your buy box']}
-];
+   The season list is read from podcast_season.json and the published episodes
+   from podcast.xml, so this tab stays correct without the page being rebuilt.
+   Published episodes link to their page; the rest show as scheduled. */
 (function(){
   var el = document.getElementById('epList'); if(!el) return;
-  el.innerHTML = EPISODES.map(function(e){
-    return '<div class="ep"><span class="epno">'+e.n+'</span><div>'
-      + '<p class="epttl">'+e.t+'</p>'
-      + '<p class="epmeta">'+e.date+' · '+e.len+'</p>'
-      + '<p class="epsum">'+e.s+'<ul>'
-      + e.b.map(function(x){return '<li>'+x+'</li>';}).join('')
-      + '</ul></p></div></div>';
-  }).join('');
+  var season = null, published = {};
+
+  function esc(x){ return String(x == null ? '' : x)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function paint(){
+    if(!season) return;
+    var live = 0;
+    var rows = season.episodes.map(function(e){
+      var pub = published[e.ep], out = [];
+      if(pub) live++;
+      out.push('<div class="ep'+(pub?'':' epsoon')+'">');
+      out.push('<span class="epno">'+String(e.ep).padStart(2,'0')+'</span><div>');
+      out.push('<p class="epttl">' + (pub
+        ? '<a href="pod/'+e.slug+'.html">'+esc(e.title)+'</a>'
+        : esc(e.title)) + '</p>');
+      out.push('<p class="epmeta">' + (pub
+        ? esc(pub.date)+' &middot; '+esc(pub.dur)
+        : 'scheduled') + ' &middot; PlanRutherford p.&nbsp;'
+        + e.plan_pages.join(', ') + '</p>');
+      out.push('<p class="epsum">'+esc(e.hook)+'</p></div></div>');
+      return out.join('');
+    });
+    el.innerHTML = '<p class="epcount">' + (live
+      ? live + ' of ' + season.episodes.length + ' published'
+      : 'Season of ' + season.episodes.length + '. First episode drops when the audio is cut; '
+        + 'the running order is below so you can see where it is going.')
+      + '</p>' + rows.join('');
+  }
+
+  fetch('podcast_season.json').then(function(r){ return r.json(); })
+    .then(function(j){ season = j; paint(); })
+    .catch(function(){ el.innerHTML = '<p class="epload">Season list unavailable.</p>'; });
+
+  fetch('podcast.xml').then(function(r){ return r.text(); }).then(function(t){
+    var doc = new DOMParser().parseFromString(t, 'application/xml');
+    [].forEach.call(doc.getElementsByTagName('item'), function(it){
+      function tag(n){ var x = it.getElementsByTagName(n)[0];
+                       return x && x.textContent ? x.textContent : ''; }
+      var n = parseInt(tag('itunes:episode') || tag('episode'), 10);
+      if(!n) return;
+      var d = new Date(tag('pubDate'));
+      published[n] = {
+        dur: tag('itunes:duration') || tag('duration'),
+        date: isNaN(d) ? '' : d.toLocaleDateString('en-US',
+              {month:'short', day:'numeric', year:'numeric'})
+      };
+    });
+    paint();
+  }).catch(function(){ /* no feed yet is a normal state */ });
 })();
 
 

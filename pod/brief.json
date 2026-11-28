@@ -1,0 +1,34 @@
+{
+ "generated": "2026-11-28T00:43:57-06:00",
+ "week_of": "November 28, 2026",
+ "sales": {
+  "count": 45,
+  "median_price": "$385,000",
+  "high_price": "$1,200,000",
+  "median_ratio": "0.94",
+  "under_assessed": 29,
+  "frontier": "November 02",
+  "lag_days": 26,
+  "top_addr": "9709 OLD NASHVILLE HWY",
+  "top_city": "Smyrna",
+  "top_price": "$260,700",
+  "top_ratio": "0.69",
+  "top_acres": "0.36",
+  "top_why": "sold 31% under assessed; absentee buyer; $145/SF"
+ },
+ "permits": {
+  "count": 60,
+  "total_cost": "$227.3 million",
+  "top_cost": "$48,925,000",
+  "top_type": "Building Commercial - New",
+  "top_addr": "7574 COCKRILL BEND BLVD",
+  "lead_type": "Building Commercial - New",
+  "lead_type_cost": "$103.9 million"
+ },
+ "hearings": {
+  "count": 16,
+  "next_date": "December 03",
+  "districts": "IWD, SP, R6, R15, RS40",
+  "district_count": 12
+ }
+}

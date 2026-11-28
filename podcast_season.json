@@ -1,0 +1,721 @@
+{
+ "show": "The Clearing Price",
+ "subtitle": "Rutherford County's own plan, this week's own numbers, and three people who disagree about both.",
+ "episodes": [
+  {
+   "ep": 1,
+   "slug": "ep-01",
+   "title": "The county already graded your dirt",
+   "hook": "Page 34 is a county-published map that scores every acre it governs for marketability and developability. It has been public the whole time.",
+   "plan_pages": [
+    34,
+    12
+   ],
+   "blog_weeks": [
+    26,
+    5
+   ],
+   "sections": [
+    {
+     "page": 34,
+     "title": "The Marketability and Developability map \u2014 the county's own deal screen",
+     "angle": "Marketable means larger lots, cleared land, lower land values, close to roads, interchanges and schools. Developable means water, sewer, transport capacity, flat land, soils that perc, fewer sinkholes. The county published its own buy-box."
+    },
+    {
+     "page": 12,
+     "title": "The planning area: which acres the county actually controls",
+     "angle": "Only the unincorporated acres outside Eagleville, LaVergne, Murfreesboro and Smyrna. Knowing which authority governs your parcel is step one of any entitlement budget."
+    }
+   ],
+   "visuals": [
+    "Suitability"
+   ],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 2,
+   "slug": "ep-02",
+   "title": "Advisory, not binding \u2014 and that is the opening",
+   "hook": "A plan with no legal teeth still decides what gets approved, because it decides what the staff recommends. Advisory is not the same as powerless.",
+   "plan_pages": [
+    6,
+    7
+   ],
+   "blog_weeks": [
+    1,
+    2
+   ],
+   "sections": [
+    {
+     "page": 6,
+     "title": "What a comprehensive plan actually controls",
+     "angle": "It supersedes the 2011 plan and governs only unincorporated county. If you buy inside a city's urban growth boundary, two governments have a say. Where the line falls changes who you negotiate with."
+    },
+    {
+     "page": 7,
+     "title": "Advisory, not binding \u2014 and why that matters more",
+     "angle": "The plan gives advisory recommendations. It is not zoning. Investors who treat it as law misprice risk; investors who ignore it miss the direction of travel."
+    }
+   ],
+   "visuals": [],
+   "live_query": "hearings",
+   "live_query_desc": "Weekly numbers plus the next BZA and Planning Commission dockets with case types.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 3,
+   "slug": "ep-03",
+   "title": "Why the growth landed here and not somewhere else",
+   "hook": "Flat land, a water supply, and an interstate. Three conditions, and they explain forty years of this market better than any forecast.",
+   "plan_pages": [
+    9,
+    10
+   ],
+   "blog_weeks": [
+    3,
+    4
+   ],
+   "sections": [
+    {
+     "page": 9,
+     "title": "Why growth landed here: land, water, and the interstate",
+     "angle": "The county's growth is rooted in fertile land and water. Those same features now decide what can be built where \u2014 perc rates and karst are underwriting inputs, not scenery."
+    },
+    {
+     "page": 10,
+     "title": "The timeline that built the market",
+     "angle": "MTSU, Sewart Air Force Base, the first hospital, Sky Harbor. Each institution anchored a submarket that still trades at a premium. Institutional anchors are durable."
+    }
+   ],
+   "visuals": [],
+   "live_query": "sales_volume",
+   "live_query_desc": "Weekly numbers plus sale-to-assessed ratio distribution, trailing 60 days.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 4,
+   "slug": "ep-04",
+   "title": "Character areas replaced land use",
+   "hook": "The single biggest change in the plan, and most people reading a listing have never heard the term. Land use told you what was there. Character areas tell you what the county will allow next.",
+   "plan_pages": [
+    29,
+    30
+   ],
+   "blog_weeks": [
+    21,
+    22
+   ],
+   "sections": [
+    {
+     "page": 29,
+     "title": "Character areas replaced land use \u2014 the biggest shift in the plan",
+     "angle": "The county moved from separating uses to governing form and character. That is a fundamentally different negotiation, and it favors applicants who present well-designed plans."
+    },
+    {
+     "page": 30,
+     "title": "The character area designations, one by one",
+     "angle": "Rural Preserve, Rural Living, County Suburban, Crossroads, Municipalities. Each carries different density expectations. Match your pro forma to the designation."
+    }
+   ],
+   "visuals": [],
+   "live_query": "rezoning",
+   "live_query_desc": "Weekly numbers plus zoning polygons changed against the 2017 baseline.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 5,
+   "slug": "ep-05",
+   "title": "Rural Preserve: one unit per five to fifteen acres",
+   "hook": "The most restrictive designation in the county, and the one most often mistaken for cheap land with upside.",
+   "plan_pages": [
+    31
+   ],
+   "blog_weeks": [
+    23
+   ],
+   "sections": [
+    {
+     "page": 31,
+     "title": "Rural Preserve: under 1 unit per 5 to 15 acres",
+     "angle": "State law permits 5-acre splits by right with no new roads or utilities. The plan recommends a voluntary 15-acre district. The gap between those two numbers is the whole game."
+    }
+   ],
+   "visuals": [],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 6,
+   "slug": "ep-06",
+   "title": "Rural Living: what the county will actually approve",
+   "hook": "The middle designation, where most of the disappointment happens, because what is permitted and what is approved are different documents.",
+   "plan_pages": [
+    32
+   ],
+   "blog_weeks": [
+    24
+   ],
+   "sections": [
+    {
+     "page": 32,
+     "title": "Rural Living: what the county will actually approve",
+     "angle": "Two stories maximum, large setbacks, minimal driveways. Design to this and approval gets easier. Fight it and you spend a year."
+    }
+   ],
+   "visuals": [],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 7,
+   "slug": "ep-07",
+   "title": "County Suburban: three to five units per acre",
+   "hook": "Where the density is, where the sewer argument starts, and where the residual land math finally works.",
+   "plan_pages": [
+    33
+   ],
+   "blog_weeks": [
+    25
+   ],
+   "sections": [
+    {
+     "page": 33,
+     "title": "County Suburban: 3 to 5 units per acre",
+     "angle": "This is the density band most subdivisions sit in. Anything above it needs a planned district and a persuasive case."
+    }
+   ],
+   "visuals": [],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 8,
+   "slug": "ep-08",
+   "title": "Sewer, STEP systems, and the real buildability line",
+   "hook": "Zoning tells you what you may build. Sewer capacity tells you what you can. They are not the same line and only one of them is on the listing.",
+   "plan_pages": [
+    21
+   ],
+   "blog_weeks": [
+    14
+   ],
+   "sections": [
+    {
+     "page": 21,
+     "title": "Water, sewer and STEP: the real buildability line",
+     "angle": "Areas served by water, sewer, or STEP systems. Sewer availability is the binding constraint on development intensity, and it is invisible from the listing."
+    }
+   ],
+   "visuals": [
+    "Water"
+   ],
+   "live_query": "permits",
+   "live_query_desc": "Weekly numbers plus Davidson construction cost by permit type, trailing 30 days.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 9,
+   "slug": "ep-09",
+   "title": "Sinkholes, karst and flood: the gates nobody prices",
+   "hook": "Rutherford County sits on limestone. The geologic map is free and it has killed more deals here than interest rates.",
+   "plan_pages": [
+    18
+   ],
+   "blog_weeks": [
+    11
+   ],
+   "sections": [
+    {
+     "page": 18,
+     "title": "Sinkholes, karst and flood risk: the gates nobody prices",
+     "angle": "Karst topography, steep slopes, impaired waters, impervious surface gained. These kill deals in diligence. Check them before the offer, not after."
+    }
+   ],
+   "visuals": [
+    "Environment"
+   ],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 10,
+   "slug": "ep-10",
+   "title": "Fifty-five centerline miles and the road hierarchy",
+   "hook": "The county classifies every road it maintains, and the classification tells you what it is allowed to become.",
+   "plan_pages": [
+    20
+   ],
+   "blog_weeks": [
+    13
+   ],
+   "sections": [
+    {
+     "page": 20,
+     "title": "55 centerline miles and the road hierarchy",
+     "angle": "Principal arterial, minor arterial, collector, local. Commercial viability tracks the hierarchy almost exactly. Know what class your frontage is."
+    }
+   ],
+   "visuals": [
+    "Transport"
+   ],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 11,
+   "slug": "ep-11",
+   "title": "Transportation priorities and the 2045 forecast",
+   "hook": "The difference between a planned road and a funded road is the entire thesis of this show.",
+   "plan_pages": [
+    35
+   ],
+   "blog_weeks": [
+    27
+   ],
+   "sections": [
+    {
+     "page": 35,
+     "title": "Transportation priorities and the 2045 forecast",
+     "angle": "Traffic up 26% by 2045, average speeds down 14%, congested travel doubling. Capacity projects are where that pressure gets relieved \u2014 and where value concentrates."
+    }
+   ],
+   "visuals": [
+    "MTP"
+   ],
+   "live_query": "mtp",
+   "live_query_desc": "Weekly numbers plus committed vs. recommended 2040 MTP project counts and any status change.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 12,
+   "slug": "ep-12",
+   "title": "Fix-it-First: why maintenance beats expansion",
+   "hook": "The county said out loud that it will repair before it expands. That sentence reprices a lot of speculative frontage.",
+   "plan_pages": [
+    36
+   ],
+   "blog_weeks": [
+    28
+   ],
+   "sections": [
+    {
+     "page": 36,
+     "title": "Fix-it-First: why maintenance beats expansion",
+     "angle": "The county is prioritizing maintaining existing assets over building new. That shifts where growth is viable and makes existing-corridor infill more attractive than greenfield."
+    }
+   ],
+   "visuals": [],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 13,
+   "slug": "ep-13",
+   "title": "Existing land use: reading the map before the listing",
+   "hook": "What is actually on the ground right now, county-wide, in one layer. Start here and half the listings explain themselves.",
+   "plan_pages": [
+    13
+   ],
+   "blog_weeks": [
+    6
+   ],
+   "sections": [
+    {
+     "page": 13,
+     "title": "Existing land use: reading the map before the listing",
+     "angle": "Generalized land use shows what is actually there versus what is zoned. The gap between the two is where rezoning cases come from."
+    }
+   ],
+   "visuals": [
+    "LandUse"
+   ],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 14,
+   "slug": "ep-14",
+   "title": "Schools and services as a value driver",
+   "hook": "School capacity is a planning constraint before it is a marketing bullet, and capacity is published.",
+   "plan_pages": [
+    19
+   ],
+   "blog_weeks": [
+    12
+   ],
+   "sections": [
+    {
+     "page": 19,
+     "title": "Schools and services as a value driver",
+     "angle": "Rutherford County Schools drives household location decisions more than almost any other factor. School zone boundaries move property values."
+    }
+   ],
+   "visuals": [],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 15,
+   "slug": "ep-15",
+   "title": "Who is actually here, and the housing math",
+   "hook": "Household size, permit counts and population. Three numbers that together say whether the shortage is real or a story.",
+   "plan_pages": [
+    14,
+    15
+   ],
+   "blog_weeks": [
+    7,
+    8
+   ],
+   "sections": [
+    {
+     "page": 14,
+     "title": "Demographics as demand: who is actually here",
+     "angle": "36% minority, 18% school-aged, 11% seniors, 10% families in poverty. Each cohort implies a different housing product. Build for the population you have."
+    },
+    {
+     "page": 15,
+     "title": "Permits, household size and the housing math",
+     "angle": "Average household size 2.77 and a consistent upward permit trend. Permit velocity is the leading indicator of where rooftops \u2014 and retail \u2014 arrive next."
+    }
+   ],
+   "visuals": [],
+   "live_query": "permits",
+   "live_query_desc": "Weekly numbers plus Davidson construction cost by permit type, trailing 30 days.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 16,
+   "slug": "ep-16",
+   "title": "208,000 jobs and the shift from cotton to logistics",
+   "hook": "A 2.6% unemployment rate and a warehouse economy. What that does to industrial rents and to the housing that has to serve them.",
+   "plan_pages": [
+    16,
+    17
+   ],
+   "blog_weeks": [
+    9,
+    10
+   ],
+   "sections": [
+    {
+     "page": 16,
+     "title": "208,000 jobs and a 2.6% unemployment rate",
+     "angle": "38% professional services, 33% industrial and logistics, 18% retail and hospitality. Job mix determines rent depth and which asset class holds up in a downturn."
+    },
+    {
+     "page": 17,
+     "title": "From corn and cotton to logistics",
+     "angle": "The agricultural history is why large contiguous parcels still exist near the interstate. Those are the assemblage opportunities."
+    }
+   ],
+   "visuals": [],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 17,
+   "slug": "ep-17",
+   "title": "The forecast, and the futures the county modeled",
+   "hook": "GNRC's projection and the county's own scenario work. What a holding period has to survive.",
+   "plan_pages": [
+    22,
+    23
+   ],
+   "blog_weeks": [
+    15,
+    16
+   ],
+   "sections": [
+    {
+     "page": 22,
+     "title": "GNRC's forecast and what it means for holding periods",
+     "angle": "Regional forecasts tie Rutherford's future to metro Nashville. Long-hold assumptions should be tested against this, not against the last three years."
+    },
+    {
+     "page": 23,
+     "title": "Scenario planning: the county modeled its own futures",
+     "angle": "Stakeholders evaluated growth scenarios before committing. Reading which scenario won tells you which direction policy will lean."
+    }
+   ],
+   "visuals": [],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 18,
+   "slug": "ep-18",
+   "title": "What the residents asked for, and the four goals",
+   "hook": "Three community priorities in the county's own words, and the four goals that came out of them. Read them; they are the staff's scoring rubric.",
+   "plan_pages": [
+    25,
+    28
+   ],
+   "blog_weeks": [
+    17,
+    20
+   ],
+   "sections": [
+    {
+     "page": 25,
+     "title": "Three community priorities, in the county's own words",
+     "angle": "Proactive investments, tackling challenges, aligning growth with infrastructure capacity. Policy follows stated priorities more reliably than people expect."
+    },
+    {
+     "page": 28,
+     "title": "The four goals, stated plainly",
+     "angle": "Preserve Character. Manage Growth. Enable Prosperity. Align Infrastructure. Every recommendation in the plan maps to one of these four."
+    }
+   ],
+   "visuals": [],
+   "live_query": "hearings",
+   "live_query_desc": "Weekly numbers plus the next BZA and Planning Commission dockets with case types.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 19,
+   "slug": "ep-19",
+   "title": "Goal 1 \u2014 managing growth near what already exists",
+   "hook": "Compatible development adjacent to existing infrastructure. The plainest statement of where approval will be easy.",
+   "plan_pages": [
+    38
+   ],
+   "blog_weeks": [
+    29
+   ],
+   "sections": [
+    {
+     "page": 38,
+     "title": "Goal 1 \u2014 Managing Growth: compatible development near existing centers",
+     "angle": "Growth is directed toward cities, towns and crossroads. Parcels adjacent to existing development have a materially easier path than isolated ones."
+    }
+   ],
+   "visuals": [],
+   "live_query": "rezoning",
+   "live_query_desc": "Weekly numbers plus zoning polygons changed against the 2017 baseline.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 20,
+   "slug": "ep-20",
+   "title": "Goal 2 \u2014 preserving character, and the action table",
+   "hook": "Conservation, the rural edge, and a table of actions with horizons attached. Horizons are dates, and dates are tradeable.",
+   "plan_pages": [
+    39,
+    40
+   ],
+   "blog_weeks": [
+    30,
+    31
+   ],
+   "sections": [
+    {
+     "page": 39,
+     "title": "Goal 2 \u2014 Preserving Character: conservation and the rural countryside",
+     "angle": "Historic, cultural and agricultural assets get protection. If your thesis requires converting protected rural land, the plan is against you."
+    },
+    {
+     "page": 40,
+     "title": "Goal 2 continued \u2014 the action table and its horizons",
+     "angle": "Proposed actions with Short, Mid and Long-Term horizons and a lead entity for each. The horizon column is a timeline you can underwrite against."
+    }
+   ],
+   "visuals": [],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 21,
+   "slug": "ep-21",
+   "title": "Goal 3 \u2014 housing mix and the affordability language",
+   "hook": "The county wrote down that it wants a different mix than it has. That is an invitation, and it names the product types.",
+   "plan_pages": [
+    41,
+    42
+   ],
+   "blog_weeks": [
+    32,
+    33
+   ],
+   "sections": [
+    {
+     "page": 41,
+     "title": "Goal 3 \u2014 Enabling Prosperity: housing mix and affordability",
+     "angle": "A mix of housing options to support an affordable quality of life. This is the policy opening for missing-middle and small multifamily."
+    },
+    {
+     "page": 42,
+     "title": "Goal 3 continued \u2014 the prosperity actions",
+     "angle": "Specific proposed actions with horizons. Read these as the county telling you which applications it wants to approve."
+    }
+   ],
+   "visuals": [],
+   "live_query": "permits",
+   "live_query_desc": "Weekly numbers plus Davidson construction cost by permit type, trailing 30 days.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 22,
+   "slug": "ep-22",
+   "title": "Goal 4 \u2014 aligning infrastructure with development",
+   "hook": "Utility expansion actions, in order. This is the schedule the whole buy-ahead thesis runs on.",
+   "plan_pages": [
+    43,
+    44
+   ],
+   "blog_weeks": [
+    34,
+    35
+   ],
+   "sections": [
+    {
+     "page": 43,
+     "title": "Goal 4 \u2014 Aligning Infrastructure with development",
+     "angle": "Coordinate land use and infrastructure so capacity actually serves development. This is the goal that decides whether your parcel gets sewer."
+    },
+    {
+     "page": 44,
+     "title": "Goal 4 continued \u2014 utility expansion actions",
+     "angle": "Coordinate utility infrastructure expansion. Each action has a horizon and a lead entity. Track these and you know where capacity arrives next."
+    }
+   ],
+   "visuals": [],
+   "live_query": "mtp",
+   "live_query_desc": "Weekly numbers plus committed vs. recommended 2040 MTP project counts and any status change.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 23,
+   "slug": "ep-23",
+   "title": "Capital Improvement Budgets: the most honest document",
+   "hook": "The plan says what the county wants. The CIB says what it is paying for. When they disagree, believe the CIB.",
+   "plan_pages": [
+    47
+   ],
+   "blog_weeks": [
+    37
+   ],
+   "sections": [
+    {
+     "page": 47,
+     "title": "Capital Improvement Budgets \u2014 the most honest document the county produces",
+     "angle": "The plan says it directly: there is no more significant policy than the budget. Budgets are where stated priorities become funded commitments. This is the single highest-value page for an investor."
+    }
+   ],
+   "visuals": [],
+   "live_query": "mtp",
+   "live_query_desc": "Weekly numbers plus committed vs. recommended 2040 MTP project counts and any status change.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 24,
+   "slug": "ep-24",
+   "title": "Intergovernmental coordination, or why deals stall",
+   "hook": "Inside an urban growth boundary two governments have a say. Finding out which one at closing is expensive.",
+   "plan_pages": [
+    48
+   ],
+   "blog_weeks": [
+    38
+   ],
+   "sections": [
+    {
+     "page": 48,
+     "title": "Intergovernmental coordination and why deals stall",
+     "angle": "Implementation depends on county, regional, state and federal partners. Multi-agency projects slip. Price the slip."
+    }
+   ],
+   "visuals": [],
+   "live_query": "hearings",
+   "live_query_desc": "Weekly numbers plus the next BZA and Planning Commission dockets with case types.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 25,
+   "slug": "ep-25",
+   "title": "What comes next, and how to get in the room",
+   "hook": "The functional plans still being written, and the amendment process. The cheapest leverage in this market is a comment letter.",
+   "plan_pages": [
+    46,
+    49
+   ],
+   "blog_weeks": [
+    36,
+    39
+   ],
+   "sections": [
+    {
+     "page": 46,
+     "title": "The functional plans coming next",
+     "angle": "Open space, transportation, utilities and more. Each functional plan is another document with another set of commitments to read ahead of the market."
+    },
+    {
+     "page": 49,
+     "title": "How the plan gets amended \u2014 and how you participate",
+     "angle": "Minor amendments, progress reports, significant updates. There is a formal process for changing the plan. Most property owners never learn it exists."
+    }
+   ],
+   "visuals": [],
+   "live_query": "hearings",
+   "live_query_desc": "Weekly numbers plus the next BZA and Planning Commission dockets with case types.",
+   "status": "unwritten"
+  },
+  {
+   "ep": 26,
+   "slug": "ep-26",
+   "title": "Who decides, and what we would do now",
+   "hook": "The Planning Commission, the statute behind it, and how the plan was built. Season close: three positions, stated plainly.",
+   "plan_pages": [
+    3,
+    4,
+    26,
+    27
+   ],
+   "blog_weeks": [
+    40,
+    41,
+    18,
+    19
+   ],
+   "sections": [
+    {
+     "page": 3,
+     "title": "Who sits on the Planning Commission",
+     "angle": "Thirteen named commissioners and the county planning staff. These are the people who vote on rezonings. Knowing the body is basic diligence."
+    },
+    {
+     "page": 4,
+     "title": "The statutory basis: TCA Title 13 Chapter 4",
+     "angle": "The plan exists under Tennessee Code Annotated Title 13, Chapter 4. Understanding the statute tells you what the commission can and cannot legally do."
+    },
+    {
+     "page": 26,
+     "title": "How the plan was built, and who shaped it",
+     "angle": "The outreach process determines whose interests the plan protects. Worth knowing before you argue a rezoning in front of the commission."
+    },
+    {
+     "page": 27,
+     "title": "Where participation came from",
+     "angle": "28 stakeholder meetings, 375+ workshop participants, 960+ survey responses, mapped by home and work location. Participation density predicts opposition density."
+    }
+   ],
+   "visuals": [],
+   "live_query": "weekly",
+   "live_query_desc": "Recorded sales, permits issued, hearings docketed this week plus the week's highest-scoring item.",
+   "status": "unwritten"
+  }
+ ]
+}
