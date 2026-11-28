@@ -24,7 +24,7 @@
 <meta name="geo.position" content="35.8456;-86.3903">
 <meta name="ICBM" content="35.8456, -86.3903">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#agent","name":"Cameron Sloan","description":"Investment real estate agent and former systems engineer serving Middle Tennessee. Short-term rental, rent-by-room and commercial property analysis.","url":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/","telephone":"+1-615-293-3438","email":"cameron_sloan@outlook.com","address":{"@type":"PostalAddress","streetAddress":"2630 Memorial Blvd","addressLocality":"Murfreesboro","addressRegion":"TN","postalCode":"37129","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":35.8456,"longitude":-86.3903},"parentOrganization":{"@type":"RealEstateAgent","name":"EXIT Realty Bob Lamb & Associates"},"areaServed":[{"@type":"City","name":"Murfreesboro"},{"@type":"City","name":"Nashville"},{"@type":"City","name":"Smyrna"},{"@type":"City","name":"La Vergne"},{"@type":"City","name":"Mount Juliet"},{"@type":"City","name":"Tullahoma"},{"@type":"AdministrativeArea","name":"Rutherford County"},{"@type":"AdministrativeArea","name":"Davidson County"},{"@type":"AdministrativeArea","name":"Williamson County"},{"@type":"AdministrativeArea","name":"Wilson County"}],"knowsAbout":["short-term rental zoning","non-owner-occupied STR permits","house hacking","rent by room","commercial master lease","property rezoning","building permits","real estate underwriting"],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"Real Estate License","identifier":"TN #355570"}}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#agent","name":"Cameron Sloan","description":"Investment real estate agent and former systems engineer serving Middle Tennessee. Short-term rental, rent-by-room and commercial property analysis.","url":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/","telephone":"+1-615-900-5609","email":"cameron_sloan@outlook.com","address":{"@type":"PostalAddress","streetAddress":"2630 Memorial Blvd","addressLocality":"Murfreesboro","addressRegion":"TN","postalCode":"37129","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":35.8456,"longitude":-86.3903},"parentOrganization":{"@type":"RealEstateAgent","name":"EXIT Realty Bob Lamb & Associates"},"areaServed":[{"@type":"City","name":"Murfreesboro"},{"@type":"City","name":"Nashville"},{"@type":"City","name":"Smyrna"},{"@type":"City","name":"La Vergne"},{"@type":"City","name":"Mount Juliet"},{"@type":"City","name":"Tullahoma"},{"@type":"AdministrativeArea","name":"Rutherford County"},{"@type":"AdministrativeArea","name":"Davidson County"},{"@type":"AdministrativeArea","name":"Williamson County"},{"@type":"AdministrativeArea","name":"Wilson County"}],"knowsAbout":["short-term rental zoning","non-owner-occupied STR permits","house hacking","rent by room","commercial master lease","property rezoning","building permits","real estate underwriting"],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"Real Estate License","identifier":"TN #355570"}}
 /* Thesis counters — read live from the 2040 plan so the numbers on the front
    page cannot drift from the document they cite. */
 (function(){
@@ -38,6 +38,36 @@
   }
   count('https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/2040MTP/FeatureServer/3', c);
   count('https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/2040MTP/FeatureServer/2', p);
+})();
+
+
+/* Proof bar — counts read from the counties so the page cannot overstate itself. */
+(function(){
+  function put(el, v){ if(el && typeof v === 'number') el.textContent = v.toLocaleString(); }
+  function cnt(url){
+    return fetch(url + '/query?where=1%3D1&returnCountOnly=true&f=json')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ return typeof d.count === 'number' ? d.count : 0; })
+      .catch(function(){ return 0; });
+  }
+  var D = 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/';
+  var R = 'https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/';
+  Promise.all([cnt(D + 'Parcels_view/FeatureServer/0'), cnt(R + 'Parcel_Data/FeatureServer/1')])
+    .then(function(x){ if(x[0] + x[1]) put(document.getElementById('pbParcels'), x[0] + x[1]); });
+  cnt(R + '2040MTP/FeatureServer/3').then(function(n){ if(n) put(document.getElementById('pbComm'), n); });
+  cnt(D + 'Building_Permits_Issued_2/FeatureServer/0').then(function(n){ if(n) put(document.getElementById('pbPerm'), n); });
+})();
+
+/* Example-address buttons under the hero field. */
+(function(){
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('button.try'); if(!b) return;
+    var inp = document.getElementById('lkAddr'), go = document.getElementById('lkGo');
+    if(!inp || !go) return;
+    inp.value = b.dataset.a;
+    go.click();
+    document.getElementById('lkOut').scrollIntoView({block:'nearest', behavior:'smooth'});
+  });
 })();
 
 </script>
@@ -61,7 +91,7 @@ const CONFIG = {
   CRM_PARSE_EMAIL: null,
 
   AGENT_EMAIL: "cameron_sloan@outlook.com",
-  AGENT_PHONE: "615-293-3438"
+  AGENT_PHONE: "615-900-5609"
 };
 
 </script>
@@ -576,6 +606,42 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 .tcta a.ghost:hover{background:rgba(255,255,255,.1)}
 .tnote{font-size:.8rem;line-height:1.55;color:rgba(255,255,255,.5);margin:1.3rem 0 0;max-width:68ch}
 
+
+/* ══ HERO AS TOOL ══ */
+.hero h1{max-width:19ch}
+.hero .lede{max-width:58ch}
+.herotool{margin:2rem 0 0;max-width:46rem}
+.herotool .lookrow input{font-size:1.05rem;padding:.85rem .9rem}
+.herotool .lookrow button{padding:.85rem 1.5rem;font-size:.88rem}
+.tryline{font-size:.84rem;color:var(--ink-soft);margin:.75rem 0 0}
+button.try{appearance:none;background:none;border:0;border-bottom:1px dotted var(--rule);
+  color:var(--ledger);cursor:pointer;font:inherit;font-size:.84rem;padding:0 0 1px;margin:0 .55rem 0 0}
+button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
+
+.proofbar{background:var(--ledger);color:#fff}
+.proofbar .wrap{display:flex;flex-wrap:wrap;gap:2.4rem;padding-top:1.05rem;padding-bottom:1.05rem}
+.proofbar div{min-width:0}
+.proofbar dd{margin:0;font:800 1.32rem/1.1 Archivo,ui-sans-serif,system-ui;
+  font-variant-numeric:tabular-nums}
+.proofbar dt{font-size:.74rem;line-height:1.3;color:rgba(255,255,255,.58);margin:.2rem 0 0}
+
+/* ══ LATEST ══ */
+.latest{display:grid;gap:1.1rem;grid-template-columns:1fr;margin:1.6rem 0 0}
+@media(min-width:780px){.latest{grid-template-columns:1fr 1fr}}
+.lcard{display:block;background:var(--sheet);border:1px solid var(--rule);border-radius:3px;
+  padding:1.25rem 1.35rem;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.lcard:hover{border-color:var(--ledger)}
+.lcard .when{font-size:.76rem;color:var(--ink-soft);margin:0 0 .4rem}
+.lcard h3{font:600 1.1rem/1.32 Newsreader,ui-serif,Georgia,serif;margin:0 0 .5rem;max-width:30ch}
+.lcard p{font-size:.88rem;line-height:1.6;color:var(--ink-soft);margin:0}
+.lcard .more{display:inline-block;margin-top:.7rem;font:600 .78rem/1 Archivo,ui-sans-serif,system-ui;
+  color:var(--oxide)}
+
+/* ══ CREDENTIALS, moved below the fold ══ */
+.who{display:grid;gap:1.6rem;grid-template-columns:1fr;align-items:start}
+@media(min-width:820px){.who{grid-template-columns:1.25fr 1fr}}
+.who p{max-width:56ch}
+
 </style>
 </head>
 <body>
@@ -590,21 +656,40 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 </div>
 
 <!-- ══ HERO ══ -->
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">Investment Real Estate · Middle Tennessee</p>
-    <h1>Engineered to your targets. <em>Real estate investing, run like a system.</em></h1>
-    <p class="lede" style="font-weight:600;color:var(--ink)">I don't just list investment property &mdash; I operate it.</p>
-    <p class="lede">Twelve years as a systems engineer, applied to Middle Tennessee real estate. House hacking, master-leased commercial, and a short-term rental company I built and ran myself, across Rutherford, Davidson, Williamson and Wilson counties. Run your numbers below on the same models I use on my own deals.</p>
+    <h1>Type an address. See what the county knows.</h1>
+    <p class="lede">Zoning, whether a short-term rental permit can legally be issued, what the
+    current owner paid, and what road work is already funded nearby &mdash; pulled live from the
+    Davidson and Rutherford county assessors while you wait. No signup, nothing stored.</p>
 
-    <dl class="legend">
-      <div><dt>Started</dt><dd>House hack — bought, renovated, leased by the room</dd></div>
-      <div><dt>Then</dt><dd>Master leasing commercial properties</dd></div>
-      <div><dt>Built</dt><dd>Short-term rental operating company</dd></div>
-      <div><dt>Background</dt><dd>B.S. + M.S. engineering, MTSU · 12 yrs in the field</dd></div>
-    </dl>
+    <div class="herotool">
+      <div class="lookrow">
+        <input id="lkAddr" type="text" placeholder="412 Woodland St" autocomplete="off" spellcheck="false"
+               aria-label="Property address">
+        <select id="lkCounty" aria-label="County">
+          <option value="both">Both counties</option>
+          <option value="dav">Davidson</option>
+          <option value="rut">Rutherford</option>
+        </select>
+        <button id="lkGo">Look up</button>
+      </div>
+      <p class="tryline">Try <button class="try" data-a="125 Lynnford">125 Lynnford Dr</button>
+        <button class="try" data-a="3592 Shelbyville">3592 Shelbyville Pike</button>
+        <button class="try" data-a="Woodland St">Woodland St, Nashville</button></p>
+      <div class="lookout" id="lkOut"></div>
+    </div>
   </div>
 </header>
+
+<div class="proofbar">
+  <div class="wrap">
+    <div><dd id="pbParcels">409,747</dd><dt>parcels indexed</dt></div>
+    <div><dd id="pbComm">29</dd><dt>funded road projects tracked</dt></div>
+    <div><dd id="pbPerm">28,567</dd><dt>building permits</dt></div>
+    <div><dd id="pbScan">Nov 27</dd><dt>last county scan</dt></div>
+  </div>
+</div>
 
 <nav class="pagenav" aria-label="Sections">
   <div class="wrap">
@@ -676,6 +761,78 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
     not just roads — a short-term rental ordinance opening or closing a district, a utility
     extension, a major employer siting. The discipline is identical: find the commitment,
     map it to parcels, test the gates, price the wait.</p>
+  </div>
+</section>
+
+
+<!-- ══ LATEST ══ -->
+<section class="band" id="latest">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Published this month</h2>
+      <span class="tag">From public records</span>
+    </div>
+    <p class="secsub">Every figure below was computed from county data, not estimated from a portal.</p>
+    <div class="latest">
+      <a class="lcard" href="blog/monthly/2026-11.html">
+        <p class="when">November market report</p>
+        <h3>The month assessments stopped winning</h3>
+        <p>The median Rutherford property sold below its assessed value in October &mdash; 0.983,
+        the first time in at least six months, after five straight months of decline. West Smyrna
+        is the outlier at 0.875, with two-thirds of sales closing under assessment.</p>
+        <span class="more">Read the report</span>
+      </a>
+      <a class="lcard" href="blog/deals/">
+        <p class="when">Daily scan</p>
+        <h3>New sales, permits and zoning hearings, scored every morning</h3>
+        <p>Newly recorded sales, permits above $150,000, and Board of Zoning Appeals cases not yet
+        heard. Non-arms-length transfers are filtered out. Published automatically at 6:15am.</p>
+        <span class="more">See the latest scan</span>
+      </a>
+      <a class="lcard" href="blog/permit-does-not-convey.html">
+        <p class="when">Analysis</p>
+        <h3>The permit that doesn&rsquo;t convey</h3>
+        <p>A Nashville short-term rental permit cannot transfer with a sale. Any ownership change
+        cancels it, including moving the property into your own LLC. Only 8.3% of Davidson County
+        can host one at all.</p>
+        <span class="more">Read the analysis</span>
+      </a>
+      <a class="lcard" href="#map">
+        <p class="when">Interactive</p>
+        <h3>Where commercial zoning is spreading in Murfreesboro</h3>
+        <p>A quarter-mile grid built from 4,346 current city zoning polygons compared against the
+        November 2017 snapshot. Drag the threshold to filter by confidence.</p>
+        <span class="more">Open the map</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHO ══ -->
+<section class="band band-sheet" id="who">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Who is behind this</h2>
+      <span class="tag">TN Lic. #355570</span>
+    </div>
+    <div class="who">
+      <div>
+        <p>Twelve years as a systems engineer before real estate, with a B.S. and M.S. in
+        engineering from MTSU. I started by house hacking a property I renovated and leased by the
+        room, moved into master leasing commercial space, and built and ran a short-term rental
+        operating company.</p>
+        <p>That order matters. I underwrote these assets as an owner before I ever listed one, and
+        the tools on this site are the ones I built for my own deals &mdash; the basis multiple, the
+        zoning gate, the master-lease spread. Nothing here is a template I bought.</p>
+        <p>I work with investors across Rutherford, Davidson, Williamson and Wilson counties.</p>
+      </div>
+      <dl class="legend">
+        <div><dt>Started</dt><dd>House hack &mdash; bought, renovated, leased by the room</dd></div>
+        <div><dt>Then</dt><dd>Master leasing commercial properties</dd></div>
+        <div><dt>Built</dt><dd>Short-term rental operating company</dd></div>
+        <div><dt>Now</dt><dd>EXIT Realty Bob Lamb &amp; Associates</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
@@ -760,20 +917,7 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
     </div>
     <p class="secsub">Rezoning applications, permit activity, deed transfers and distress filings across Rutherford, Davidson, Wilson and Williamson counties. Everything here comes from public records — Register of Deeds, Assessor, Metro Open Data, and published planning commission agendas. Free, no signup, no email required.</p>
 
-    <div class="tool">
-      <h3>Parcel lookup &mdash; can this be short-term rented?</h3>
-      <p class="hint">Type any Davidson or Rutherford County address. This queries the county assessor live and returns zoning, the Nashville short-term-rental gate, assessed value, and what the current owner actually paid. Nothing is stored and no signup is needed.</p>
-      <div class="lookrow">
-        <input id="lkAddr" type="text" placeholder="e.g. 412 Woodland St, or 125 Lynnford" autocomplete="off" spellcheck="false">
-        <select id="lkCounty">
-          <option value="both">Both counties</option>
-          <option value="dav">Davidson only</option>
-          <option value="rut">Rutherford only</option>
-        </select>
-        <button id="lkGo">Look up</button>
-      </div>
-      <div class="lookout" id="lkOut"></div>
-    </div>
+    <p class="secsub" style="margin-top:-.4rem"><a href="#top" style="color:var(--oxide)">Use the address lookup at the top of the page</a> to check a specific parcel.</p>
 
     <div class="sigfilter" id="sigFilter"></div>
     <div id="sigList"><p class="msg"><span class="live"></span>Loading live county records&hellip;</p></div>
@@ -1184,7 +1328,7 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
       <div>
         <strong>Cameron Sloan</strong>
         Sales Representative · TN License #355570<br>
-        Mobile <a href="tel:+16152933438">(615) 293-3438</a><br>
+        Mobile <a href="tel:+16159005609">(615) 900-5609</a><br>
         <a href="mailto:cameron_sloan@outlook.com">cameron_sloan@outlook.com</a>
       </div>
       <div>

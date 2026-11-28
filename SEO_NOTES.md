@@ -57,8 +57,8 @@ or more sections.
 
 ## Fix the phone number — this is now an SEO problem
 
-The schema carries **615-293-3438** from your EXIT card. Your Market Leader
-site publishes 615-900-4559. Both ring.
+The schema carries **615-900-5609** from your EXIT card. Your Market Leader
+site publishes 615-900-5609. 
 
 Search engines cross-check name, address and phone across every listing they
 can find. A mismatch measurably depresses local ranking, because the engine

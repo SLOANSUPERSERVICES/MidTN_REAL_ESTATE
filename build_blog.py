@@ -51,11 +51,11 @@ AGENT = {
     "city": "Murfreesboro",
     "region": "TN",
     "zip": "37129",
-    # UNRESOLVED — the EXIT card says 615-293-3438, the Market Leader site says
-    # 615-900-4559, and both ring. Search engines cross-check name/address/phone
-    # across listings; a mismatch measurably depresses local ranking. Settle it
-    # and make every property, profile and directory match exactly.
-    "phone": "+1-615-293-3438",
+    # Settled: 615-900-5609 (Google Voice) is the number of record. Search
+    # engines cross-check name/address/phone across listings, so it must match
+    # exactly on the EXIT profile, Market Leader, Google Business Profile and
+    # every directory.
+    "phone": "+1-615-900-5609",
     "email": "cameron_sloan@outlook.com",
 }
 

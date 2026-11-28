@@ -191,8 +191,8 @@ property information.
 
 ### Before the first send
 
-- [ ] **Settle the phone number.** EXIT card says 615-293-3438; Market Leader
-      says 615-900-4559. Both ring. Pick one.
+- [ ] **Settle the phone number.** EXIT card says 615-900-5609; Market Leader
+      says 615-900-5609.  Pick one.
 - [ ] **Broker review.** Your principal broker at Bob Lamb signs off on these
       templates against TREC advertising rules before anything goes out. Firm
       name, license, and Equal Housing are present — the sign-off is still theirs.

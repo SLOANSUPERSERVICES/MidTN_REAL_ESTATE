@@ -105,8 +105,8 @@ endpoint never costs you a lead.
 
 ## Before you point traffic at this
 
-- [ ] Confirm the phone number. The EXIT card says **615-293-3438**; your Market
-      Leader site says 615-900-4559. Both are live right now.
+- [ ] Confirm the phone number. The EXIT card says **615-900-5609**; your Market
+      Leader site says 615-900-5609. Both are live right now.
 - [ ] Replace the Outlook address with one on your own domain.
 - [ ] Have your principal broker at Bob Lamb & Associates review the page against
       TREC advertising rules. Firm name, license number and Equal Housing are

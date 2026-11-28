@@ -49,8 +49,8 @@ so. That is the drift warning working, not a bug.
 
 ## Before any of this goes public
 
-1. **Phone number.** The page carries 615-293-3438 from your EXIT card. Your
-   Market Leader site says 615-900-4559. Both ring today.
+1. **Phone number.** The page carries 615-900-5609 from your EXIT card. Your
+   Market Leader site says 615-900-5609. 
 2. **Broker review.** Your principal broker signs off against TREC advertising
    rules. Firm name, licence and Equal Housing are on the page; the sign-off is
    still theirs.
