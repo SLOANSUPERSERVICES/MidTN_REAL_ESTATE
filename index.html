@@ -1875,38 +1875,124 @@ function mapLink(addr, city){
       '<div class="projbox" data-lon="' + (a.__lon||'') + '" data-lat="' + (a.__lat||'') + '"></div>');
   }
 
-  function run(){
-    var term = sqlSafe(inp.value);
-    if(term.length < 3){ out.innerHTML = '<p class="msg">Type at least three characters of an address.</p>'; return; }
-    var scope = sel.value;
-    btn.disabled = true;
-    out.innerHTML = '<p class="msg"><span class="live"></span>Querying county records&hellip;</p>';
+  /* ── address normalisation ──────────────────────────────────────────────
+     The assessors store a terse form: "7557 DON BRUCE CT", no punctuation, no
+     city, abbreviated street type. People type postal addresses: trailing
+     periods, "Court" spelled out, city and ZIP appended, unit numbers. A raw
+     LIKE against what was typed therefore misses parcels that are plainly
+     there — which is exactly what happened with "7557 don bruce ct."
 
+     So: normalise to the county's own shape, then search in widening tiers and
+     stop at the first tier that returns anything. The last tier drops the house
+     number entirely, which turns a failed lookup into the neighbours on that
+     street — usually more useful than an error. */
+  var SUFLONG = {STREET:'ST', AVENUE:'AVE', ROAD:'RD', DRIVE:'DR', COURT:'CT',
+    LANE:'LN', BOULEVARD:'BLVD', CIRCLE:'CIR', TRAIL:'TRL', PLACE:'PL',
+    COVE:'CV', HIGHWAY:'HWY', TERRACE:'TER', PARKWAY:'PKWY', CROSSING:'XING',
+    SQUARE:'SQ', POINT:'PT', BEND:'BND', RIDGE:'RDG', TURNPIKE:'PIKE'};
+  var SUFSET = ['ST','AVE','RD','DR','CT','LN','BLVD','CIR','TRL','PL','CV',
+    'HWY','TER','PKWY','XING','SQ','PT','BND','RDG','PIKE','WAY','LOOP','RUN',
+    'TRCE','HOLW','GRV','PASS','PATH','PLZ','ROW','WALK'];
+
+  function normAddr(raw){
+    var s = String(raw == null ? '' : raw).toUpperCase();
+    s = s.replace(/[‘’']/g, '');
+    s = s.replace(/\b(?:APT|UNIT|STE|SUITE|LOT|BLDG|#)\s*[A-Z0-9\-]+/g, ' ');
+    s = s.replace(/,?\s*(?:TN|TENN|TENNESSEE)\b[\s,]*\d{0,5}(?:-\d{4})?\s*$/, ' ');
+    s = s.replace(/[\s,]+\d{5}(?:-\d{4})?\s*$/, ' ');
+    s = s.replace(/[^A-Z0-9\- ]/g, ' ').replace(/\s+/g, ' ').trim();
+    return s.split(' ').map(function(w){ return SUFLONG[w] || w; }).join(' ');
+  }
+
+  /* Widening search terms, most specific first. */
+  function tiers(norm){
+    var w = norm.split(' ').filter(Boolean), out = [], seen = {};
+    function add(t, why){
+      t = (t || '').trim();
+      if(t.length < 3 || seen[t]) return;
+      seen[t] = 1; out.push({t:t, why:why});
+    }
+    var si = -1;
+    for(var i = 1; i < w.length; i++){
+      if(SUFSET.indexOf(w[i]) !== -1){ si = i; break; }
+    }
+    var hasNum = /^\d/.test(w[0] || '');
+    add(norm, 'exact');
+    if(si > 0) add(w.slice(0, si + 1).join(' '), 'trimmed');   // drop city/ZIP tail
+    add((si > 0 ? w.slice(0, si) : w).join(' '), 'no-suffix');
+    if(hasNum) add((si > 0 ? w.slice(1, si) : w.slice(1)).join(' '), 'street');
+    return out;
+  }
+
+  function sq(s){ return String(s).replace(/'/g, "''"); }
+
+  function search(term, scope){
     var jobs = [];
     if(scope !== 'rut') jobs.push(
-      q(SVC.davParcels, {where:"UPPER(PropAddr) LIKE '%" + term + "%'",
+      q(SVC.davParcels, {where:"UPPER(PropAddr) LIKE '%" + sq(term) + "%'",
         outFields:'PropAddr,PropCity,Zoning,LUDesc,TotlAppr,SalePrice,OwnDate,OwnCity,Acres,Lat,Lon',
-        resultRecordCount:4}).then(function(r){
+        orderByFields:'PropAddr', resultRecordCount:8}).then(function(r){
           r.forEach(function(a){ a.__lon = a.Lon; a.__lat = a.Lat; });
           return {c:'dav', r:r}; })
         .catch(function(e){ return {c:'dav', r:[], err:e.message}; }));
     if(scope !== 'dav') jobs.push(
-      q(SVC.rutParcels, {where:"UPPER(FormattedLocation) LIKE '%" + term + "%'",
+      q(SVC.rutParcels, {where:"UPPER(FormattedLocation) LIKE '%" + sq(term) + "%'",
         outFields:'FormattedLocation,LocationCity,TotalValue,SalePrice,SaleDate,TotalFinishedArea,YearBuilt,CALCACRES,AppraisalArea',
-        returnCentroid:'true', outSR:'4326', resultRecordCount:4}).then(function(r){ return {c:'rut', r:r}; })
+        orderByFields:'FormattedLocation',
+        returnCentroid:'true', outSR:'4326', resultRecordCount:8}).then(function(r){ return {c:'rut', r:r}; })
         .catch(function(e){ return {c:'rut', r:[], err:e.message}; }));
+    return Promise.all(jobs);
+  }
 
-    Promise.all(jobs).then(function(res){
-      var html = '', n = 0, errs = [];
-      res.forEach(function(g){
-        if(g.err){ errs.push(g.c + ': ' + g.err); return; }
-        g.r.forEach(function(a){ n++; html += (g.c === 'dav' ? davCard(a) : rutCard(a)); });
+  function run(){
+    var typed = inp.value, norm = normAddr(typed);
+    if(norm.length < 3){ out.innerHTML = '<p class="msg">Type at least three characters of an address.</p>'; return; }
+    var scope = sel.value, list = tiers(norm), i = 0;
+    btn.disabled = true;
+    out.innerHTML = '<p class="msg"><span class="live"></span>Querying county records&hellip;</p>';
+
+    function attempt(){
+      var step = list[i];
+      search(step.t, scope).then(function(res){
+        var n = 0, errs = [];
+        res.forEach(function(g){
+          if(g.err) errs.push(g.c + ': ' + g.err);
+          else n += g.r.length;
+        });
+        if(!n && ++i < list.length) return attempt();
+        render(res, step, typed, errs);
+      }).catch(function(e){
+        out.innerHTML = '<p class="msg err">Lookup failed: ' + esc(e.message) + '</p>';
+        btn.disabled = false;
       });
+    }
+    attempt();
+  }
+
+  function render(res, step, typed, errs){
+    var html = '', n = 0;
+    res.forEach(function(g){
+      if(g.err) return;
+      g.r.forEach(function(a){ n++; html += (g.c === 'dav' ? davCard(a) : rutCard(a)); });
+    });
       if(!n){
-        out.innerHTML = '<p class="msg">No parcel matched &ldquo;' + esc(inp.value) + '&rdquo;. ' +
-          'Try just the street number and name — &ldquo;412 Woodland&rdquo; rather than the full postal address.' +
+        out.innerHTML = '<p class="msg">No parcel matched &ldquo;' + esc(typed) + '&rdquo; in either county. ' +
+          'The assessors record a terse form — try the street number and name only, ' +
+          'like &ldquo;7557 Don Bruce&rdquo;, or just the street to see what is on it.' +
           (errs.length ? ' <span class="err">(' + esc(errs.join('; ')) + ')</span>' : '') + '</p>';
       } else {
+        var lead = '';
+        if(step.why !== 'exact'){
+          lead = '<p class="msg">No exact record for &ldquo;' + esc(typed) + '&rdquo;. ' +
+            (step.why === 'street'
+              ? 'Showing ' + n + ' parcel' + (n === 1 ? '' : 's') + ' on <b>' + esc(step.t) +
+                '</b> — the house number did not match, so these are its neighbours.'
+              : 'Matched on <b>' + esc(step.t) + '</b> after dropping the postal extras.') +
+            '</p>';
+        } else if(n > 1){
+          lead = '<p class="msg">' + n + ' parcels match <b>' + esc(step.t) + '</b>.</p>';
+        }
+        html = lead + html;
         out.innerHTML = html + '<p class="srcline">Live from the Davidson and Rutherford county assessors, ' +
           'plus the 2040 Metropolitan Transportation Plan. Public record, believed reliable but not ' +
           'guaranteed. Not an appraisal.</p>';
@@ -1919,11 +2005,7 @@ function mapLink(addr, city){
             .catch(function(){ box.innerHTML = ''; });
         });
       }
-      btn.disabled = false;
-    }).catch(function(e){
-      out.innerHTML = '<p class="msg err">Lookup failed: ' + esc(e.message) + '</p>';
-      btn.disabled = false;
-    });
+    btn.disabled = false;
   }
 
   btn.addEventListener('click', run);

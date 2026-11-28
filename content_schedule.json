@@ -1,0 +1,1175 @@
+{
+ "generated": "2026-11-28",
+ "start": "2026-12-02",
+ "cadence": {
+  "blog": "Wednesdays, 41 weeks",
+  "podcast": "Fridays, 26 weeks"
+ },
+ "items": [
+  {
+   "id": "blog:week-01",
+   "kind": "blog",
+   "n": 1,
+   "date": "2026-12-02",
+   "title": "What a comprehensive plan actually controls",
+   "angle": "It supersedes the 2011 plan and governs only unincorporated county. If you buy inside a city's urban growth boundary, two governments have a say. Where the line falls changes who you negotiate with.",
+   "pages": [
+    6
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-01.html",
+   "source": "PlanRutherford p. 6",
+   "written": false
+  },
+  {
+   "id": "pod:ep-01",
+   "kind": "podcast",
+   "n": 1,
+   "date": "2026-12-04",
+   "title": "The county already graded your dirt",
+   "angle": "Page 34 is a county-published map that scores every acre it governs for marketability and developability. It has been public the whole time.",
+   "pages": [
+    34,
+    12
+   ],
+   "needs_map": true,
+   "map": "Suitability",
+   "path": "pod/ep-01.html",
+   "script": "pod/scripts/ep-01.md",
+   "audio": "pod/audio/ep-01.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 34, 12",
+   "written": true
+  },
+  {
+   "id": "blog:week-02",
+   "kind": "blog",
+   "n": 2,
+   "date": "2026-12-09",
+   "title": "Advisory, not binding \u2014 and why that matters more",
+   "angle": "The plan gives advisory recommendations. It is not zoning. Investors who treat it as law misprice risk; investors who ignore it miss the direction of travel.",
+   "pages": [
+    7
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-02.html",
+   "source": "PlanRutherford p. 7",
+   "written": false
+  },
+  {
+   "id": "pod:ep-02",
+   "kind": "podcast",
+   "n": 2,
+   "date": "2026-12-11",
+   "title": "Advisory, not binding \u2014 and that is the opening",
+   "angle": "A plan with no legal teeth still decides what gets approved, because it decides what the staff recommends. Advisory is not the same as powerless.",
+   "pages": [
+    6,
+    7
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-02.html",
+   "script": "pod/scripts/ep-02.md",
+   "audio": "pod/audio/ep-02.mp3",
+   "live_query": "hearings",
+   "source": "PlanRutherford p. 6, 7",
+   "written": false
+  },
+  {
+   "id": "blog:week-03",
+   "kind": "blog",
+   "n": 3,
+   "date": "2026-12-16",
+   "title": "Why growth landed here: land, water, and the interstate",
+   "angle": "The county's growth is rooted in fertile land and water. Those same features now decide what can be built where \u2014 perc rates and karst are underwriting inputs, not scenery.",
+   "pages": [
+    9
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-03.html",
+   "source": "PlanRutherford p. 9",
+   "written": false
+  },
+  {
+   "id": "pod:ep-03",
+   "kind": "podcast",
+   "n": 3,
+   "date": "2026-12-18",
+   "title": "Why the growth landed here and not somewhere else",
+   "angle": "Flat land, a water supply, and an interstate. Three conditions, and they explain forty years of this market better than any forecast.",
+   "pages": [
+    9,
+    10
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-03.html",
+   "script": "pod/scripts/ep-03.md",
+   "audio": "pod/audio/ep-03.mp3",
+   "live_query": "sales_volume",
+   "source": "PlanRutherford p. 9, 10",
+   "written": false
+  },
+  {
+   "id": "blog:week-04",
+   "kind": "blog",
+   "n": 4,
+   "date": "2026-12-23",
+   "title": "The timeline that built the market",
+   "angle": "MTSU, Sewart Air Force Base, the first hospital, Sky Harbor. Each institution anchored a submarket that still trades at a premium. Institutional anchors are durable.",
+   "pages": [
+    10
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-04.html",
+   "source": "PlanRutherford p. 10",
+   "written": false
+  },
+  {
+   "id": "pod:ep-04",
+   "kind": "podcast",
+   "n": 4,
+   "date": "2026-12-25",
+   "title": "Character areas replaced land use",
+   "angle": "The single biggest change in the plan, and most people reading a listing have never heard the term. Land use told you what was there. Character areas tell you what the county will allow next.",
+   "pages": [
+    29,
+    30
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-04.html",
+   "script": "pod/scripts/ep-04.md",
+   "audio": "pod/audio/ep-04.mp3",
+   "live_query": "rezoning",
+   "source": "PlanRutherford p. 29, 30",
+   "written": false
+  },
+  {
+   "id": "blog:week-05",
+   "kind": "blog",
+   "n": 5,
+   "date": "2026-12-30",
+   "title": "The planning area: which acres the county actually controls",
+   "angle": "Only the unincorporated acres outside Eagleville, LaVergne, Murfreesboro and Smyrna. Knowing which authority governs your parcel is step one of any entitlement budget.",
+   "pages": [
+    12
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-05.html",
+   "source": "PlanRutherford p. 12",
+   "written": false
+  },
+  {
+   "id": "pod:ep-05",
+   "kind": "podcast",
+   "n": 5,
+   "date": "2027-01-01",
+   "title": "Rural Preserve: one unit per five to fifteen acres",
+   "angle": "The most restrictive designation in the county, and the one most often mistaken for cheap land with upside.",
+   "pages": [
+    31
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-05.html",
+   "script": "pod/scripts/ep-05.md",
+   "audio": "pod/audio/ep-05.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 31",
+   "written": false
+  },
+  {
+   "id": "blog:week-06",
+   "kind": "blog",
+   "n": 6,
+   "date": "2027-01-06",
+   "title": "Existing land use: reading the map before the listing",
+   "angle": "Generalized land use shows what is actually there versus what is zoned. The gap between the two is where rezoning cases come from.",
+   "pages": [
+    13
+   ],
+   "needs_map": true,
+   "map": "LandUse",
+   "path": "blog/plan/week-06.html",
+   "source": "PlanRutherford p. 13",
+   "written": false
+  },
+  {
+   "id": "pod:ep-06",
+   "kind": "podcast",
+   "n": 6,
+   "date": "2027-01-08",
+   "title": "Rural Living: what the county will actually approve",
+   "angle": "The middle designation, where most of the disappointment happens, because what is permitted and what is approved are different documents.",
+   "pages": [
+    32
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-06.html",
+   "script": "pod/scripts/ep-06.md",
+   "audio": "pod/audio/ep-06.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 32",
+   "written": false
+  },
+  {
+   "id": "blog:week-07",
+   "kind": "blog",
+   "n": 7,
+   "date": "2027-01-13",
+   "title": "Demographics as demand: who is actually here",
+   "angle": "36% minority, 18% school-aged, 11% seniors, 10% families in poverty. Each cohort implies a different housing product. Build for the population you have.",
+   "pages": [
+    14
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-07.html",
+   "source": "PlanRutherford p. 14",
+   "written": false
+  },
+  {
+   "id": "pod:ep-07",
+   "kind": "podcast",
+   "n": 7,
+   "date": "2027-01-15",
+   "title": "County Suburban: three to five units per acre",
+   "angle": "Where the density is, where the sewer argument starts, and where the residual land math finally works.",
+   "pages": [
+    33
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-07.html",
+   "script": "pod/scripts/ep-07.md",
+   "audio": "pod/audio/ep-07.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 33",
+   "written": false
+  },
+  {
+   "id": "blog:week-08",
+   "kind": "blog",
+   "n": 8,
+   "date": "2027-01-20",
+   "title": "Permits, household size and the housing math",
+   "angle": "Average household size 2.77 and a consistent upward permit trend. Permit velocity is the leading indicator of where rooftops \u2014 and retail \u2014 arrive next.",
+   "pages": [
+    15
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-08.html",
+   "source": "PlanRutherford p. 15",
+   "written": false
+  },
+  {
+   "id": "pod:ep-08",
+   "kind": "podcast",
+   "n": 8,
+   "date": "2027-01-22",
+   "title": "Sewer, STEP systems, and the real buildability line",
+   "angle": "Zoning tells you what you may build. Sewer capacity tells you what you can. They are not the same line and only one of them is on the listing.",
+   "pages": [
+    21
+   ],
+   "needs_map": true,
+   "map": "Water",
+   "path": "pod/ep-08.html",
+   "script": "pod/scripts/ep-08.md",
+   "audio": "pod/audio/ep-08.mp3",
+   "live_query": "permits",
+   "source": "PlanRutherford p. 21",
+   "written": false
+  },
+  {
+   "id": "blog:week-09",
+   "kind": "blog",
+   "n": 9,
+   "date": "2027-01-27",
+   "title": "208,000 jobs and a 2.6% unemployment rate",
+   "angle": "38% professional services, 33% industrial and logistics, 18% retail and hospitality. Job mix determines rent depth and which asset class holds up in a downturn.",
+   "pages": [
+    16
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-09.html",
+   "source": "PlanRutherford p. 16",
+   "written": false
+  },
+  {
+   "id": "pod:ep-09",
+   "kind": "podcast",
+   "n": 9,
+   "date": "2027-01-29",
+   "title": "Sinkholes, karst and flood: the gates nobody prices",
+   "angle": "Rutherford County sits on limestone. The geologic map is free and it has killed more deals here than interest rates.",
+   "pages": [
+    18
+   ],
+   "needs_map": true,
+   "map": "Environment",
+   "path": "pod/ep-09.html",
+   "script": "pod/scripts/ep-09.md",
+   "audio": "pod/audio/ep-09.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 18",
+   "written": false
+  },
+  {
+   "id": "blog:week-10",
+   "kind": "blog",
+   "n": 10,
+   "date": "2027-02-03",
+   "title": "From corn and cotton to logistics",
+   "angle": "The agricultural history is why large contiguous parcels still exist near the interstate. Those are the assemblage opportunities.",
+   "pages": [
+    17
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-10.html",
+   "source": "PlanRutherford p. 17",
+   "written": false
+  },
+  {
+   "id": "pod:ep-10",
+   "kind": "podcast",
+   "n": 10,
+   "date": "2027-02-05",
+   "title": "Fifty-five centerline miles and the road hierarchy",
+   "angle": "The county classifies every road it maintains, and the classification tells you what it is allowed to become.",
+   "pages": [
+    20
+   ],
+   "needs_map": true,
+   "map": "Transport",
+   "path": "pod/ep-10.html",
+   "script": "pod/scripts/ep-10.md",
+   "audio": "pod/audio/ep-10.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 20",
+   "written": false
+  },
+  {
+   "id": "blog:week-11",
+   "kind": "blog",
+   "n": 11,
+   "date": "2027-02-10",
+   "title": "Sinkholes, karst and flood risk: the gates nobody prices",
+   "angle": "Karst topography, steep slopes, impaired waters, impervious surface gained. These kill deals in diligence. Check them before the offer, not after.",
+   "pages": [
+    18
+   ],
+   "needs_map": true,
+   "map": "Environment",
+   "path": "blog/plan/week-11.html",
+   "source": "PlanRutherford p. 18",
+   "written": false
+  },
+  {
+   "id": "pod:ep-11",
+   "kind": "podcast",
+   "n": 11,
+   "date": "2027-02-12",
+   "title": "Transportation priorities and the 2045 forecast",
+   "angle": "The difference between a planned road and a funded road is the entire thesis of this show.",
+   "pages": [
+    35
+   ],
+   "needs_map": true,
+   "map": "MTP",
+   "path": "pod/ep-11.html",
+   "script": "pod/scripts/ep-11.md",
+   "audio": "pod/audio/ep-11.mp3",
+   "live_query": "mtp",
+   "source": "PlanRutherford p. 35",
+   "written": false
+  },
+  {
+   "id": "blog:week-12",
+   "kind": "blog",
+   "n": 12,
+   "date": "2027-02-17",
+   "title": "Schools and services as a value driver",
+   "angle": "Rutherford County Schools drives household location decisions more than almost any other factor. School zone boundaries move property values.",
+   "pages": [
+    19
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-12.html",
+   "source": "PlanRutherford p. 19",
+   "written": false
+  },
+  {
+   "id": "pod:ep-12",
+   "kind": "podcast",
+   "n": 12,
+   "date": "2027-02-19",
+   "title": "Fix-it-First: why maintenance beats expansion",
+   "angle": "The county said out loud that it will repair before it expands. That sentence reprices a lot of speculative frontage.",
+   "pages": [
+    36
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-12.html",
+   "script": "pod/scripts/ep-12.md",
+   "audio": "pod/audio/ep-12.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 36",
+   "written": false
+  },
+  {
+   "id": "blog:week-13",
+   "kind": "blog",
+   "n": 13,
+   "date": "2027-02-24",
+   "title": "55 centerline miles and the road hierarchy",
+   "angle": "Principal arterial, minor arterial, collector, local. Commercial viability tracks the hierarchy almost exactly. Know what class your frontage is.",
+   "pages": [
+    20
+   ],
+   "needs_map": true,
+   "map": "Transport",
+   "path": "blog/plan/week-13.html",
+   "source": "PlanRutherford p. 20",
+   "written": false
+  },
+  {
+   "id": "pod:ep-13",
+   "kind": "podcast",
+   "n": 13,
+   "date": "2027-02-26",
+   "title": "Existing land use: reading the map before the listing",
+   "angle": "What is actually on the ground right now, county-wide, in one layer. Start here and half the listings explain themselves.",
+   "pages": [
+    13
+   ],
+   "needs_map": true,
+   "map": "LandUse",
+   "path": "pod/ep-13.html",
+   "script": "pod/scripts/ep-13.md",
+   "audio": "pod/audio/ep-13.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 13",
+   "written": false
+  },
+  {
+   "id": "blog:week-14",
+   "kind": "blog",
+   "n": 14,
+   "date": "2027-03-03",
+   "title": "Water, sewer and STEP: the real buildability line",
+   "angle": "Areas served by water, sewer, or STEP systems. Sewer availability is the binding constraint on development intensity, and it is invisible from the listing.",
+   "pages": [
+    21
+   ],
+   "needs_map": true,
+   "map": "Water",
+   "path": "blog/plan/week-14.html",
+   "source": "PlanRutherford p. 21",
+   "written": false
+  },
+  {
+   "id": "pod:ep-14",
+   "kind": "podcast",
+   "n": 14,
+   "date": "2027-03-05",
+   "title": "Schools and services as a value driver",
+   "angle": "School capacity is a planning constraint before it is a marketing bullet, and capacity is published.",
+   "pages": [
+    19
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-14.html",
+   "script": "pod/scripts/ep-14.md",
+   "audio": "pod/audio/ep-14.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 19",
+   "written": false
+  },
+  {
+   "id": "blog:week-15",
+   "kind": "blog",
+   "n": 15,
+   "date": "2027-03-10",
+   "title": "GNRC's forecast and what it means for holding periods",
+   "angle": "Regional forecasts tie Rutherford's future to metro Nashville. Long-hold assumptions should be tested against this, not against the last three years.",
+   "pages": [
+    22
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-15.html",
+   "source": "PlanRutherford p. 22",
+   "written": false
+  },
+  {
+   "id": "pod:ep-15",
+   "kind": "podcast",
+   "n": 15,
+   "date": "2027-03-12",
+   "title": "Who is actually here, and the housing math",
+   "angle": "Household size, permit counts and population. Three numbers that together say whether the shortage is real or a story.",
+   "pages": [
+    14,
+    15
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-15.html",
+   "script": "pod/scripts/ep-15.md",
+   "audio": "pod/audio/ep-15.mp3",
+   "live_query": "permits",
+   "source": "PlanRutherford p. 14, 15",
+   "written": false
+  },
+  {
+   "id": "blog:week-16",
+   "kind": "blog",
+   "n": 16,
+   "date": "2027-03-17",
+   "title": "Scenario planning: the county modeled its own futures",
+   "angle": "Stakeholders evaluated growth scenarios before committing. Reading which scenario won tells you which direction policy will lean.",
+   "pages": [
+    23
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-16.html",
+   "source": "PlanRutherford p. 23",
+   "written": false
+  },
+  {
+   "id": "pod:ep-16",
+   "kind": "podcast",
+   "n": 16,
+   "date": "2027-03-19",
+   "title": "208,000 jobs and the shift from cotton to logistics",
+   "angle": "A 2.6% unemployment rate and a warehouse economy. What that does to industrial rents and to the housing that has to serve them.",
+   "pages": [
+    16,
+    17
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-16.html",
+   "script": "pod/scripts/ep-16.md",
+   "audio": "pod/audio/ep-16.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 16, 17",
+   "written": false
+  },
+  {
+   "id": "blog:week-17",
+   "kind": "blog",
+   "n": 17,
+   "date": "2027-03-24",
+   "title": "Three community priorities, in the county's own words",
+   "angle": "Proactive investments, tackling challenges, aligning growth with infrastructure capacity. Policy follows stated priorities more reliably than people expect.",
+   "pages": [
+    25
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-17.html",
+   "source": "PlanRutherford p. 25",
+   "written": false
+  },
+  {
+   "id": "pod:ep-17",
+   "kind": "podcast",
+   "n": 17,
+   "date": "2027-03-26",
+   "title": "The forecast, and the futures the county modeled",
+   "angle": "GNRC's projection and the county's own scenario work. What a holding period has to survive.",
+   "pages": [
+    22,
+    23
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-17.html",
+   "script": "pod/scripts/ep-17.md",
+   "audio": "pod/audio/ep-17.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 22, 23",
+   "written": false
+  },
+  {
+   "id": "blog:week-18",
+   "kind": "blog",
+   "n": 18,
+   "date": "2027-03-31",
+   "title": "How the plan was built, and who shaped it",
+   "angle": "The outreach process determines whose interests the plan protects. Worth knowing before you argue a rezoning in front of the commission.",
+   "pages": [
+    26
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-18.html",
+   "source": "PlanRutherford p. 26",
+   "written": false
+  },
+  {
+   "id": "pod:ep-18",
+   "kind": "podcast",
+   "n": 18,
+   "date": "2027-04-02",
+   "title": "What the residents asked for, and the four goals",
+   "angle": "Three community priorities in the county's own words, and the four goals that came out of them. Read them; they are the staff's scoring rubric.",
+   "pages": [
+    25,
+    28
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-18.html",
+   "script": "pod/scripts/ep-18.md",
+   "audio": "pod/audio/ep-18.mp3",
+   "live_query": "hearings",
+   "source": "PlanRutherford p. 25, 28",
+   "written": false
+  },
+  {
+   "id": "blog:week-19",
+   "kind": "blog",
+   "n": 19,
+   "date": "2027-04-07",
+   "title": "Where participation came from",
+   "angle": "28 stakeholder meetings, 375+ workshop participants, 960+ survey responses, mapped by home and work location. Participation density predicts opposition density.",
+   "pages": [
+    27
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-19.html",
+   "source": "PlanRutherford p. 27",
+   "written": false
+  },
+  {
+   "id": "pod:ep-19",
+   "kind": "podcast",
+   "n": 19,
+   "date": "2027-04-09",
+   "title": "Goal 1 \u2014 managing growth near what already exists",
+   "angle": "Compatible development adjacent to existing infrastructure. The plainest statement of where approval will be easy.",
+   "pages": [
+    38
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-19.html",
+   "script": "pod/scripts/ep-19.md",
+   "audio": "pod/audio/ep-19.mp3",
+   "live_query": "rezoning",
+   "source": "PlanRutherford p. 38",
+   "written": false
+  },
+  {
+   "id": "blog:week-20",
+   "kind": "blog",
+   "n": 20,
+   "date": "2027-04-14",
+   "title": "The four goals, stated plainly",
+   "angle": "Preserve Character. Manage Growth. Enable Prosperity. Align Infrastructure. Every recommendation in the plan maps to one of these four.",
+   "pages": [
+    28
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-20.html",
+   "source": "PlanRutherford p. 28",
+   "written": false
+  },
+  {
+   "id": "pod:ep-20",
+   "kind": "podcast",
+   "n": 20,
+   "date": "2027-04-16",
+   "title": "Goal 2 \u2014 preserving character, and the action table",
+   "angle": "Conservation, the rural edge, and a table of actions with horizons attached. Horizons are dates, and dates are tradeable.",
+   "pages": [
+    39,
+    40
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-20.html",
+   "script": "pod/scripts/ep-20.md",
+   "audio": "pod/audio/ep-20.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 39, 40",
+   "written": false
+  },
+  {
+   "id": "blog:week-21",
+   "kind": "blog",
+   "n": 21,
+   "date": "2027-04-21",
+   "title": "Character areas replaced land use \u2014 the biggest shift in the plan",
+   "angle": "The county moved from separating uses to governing form and character. That is a fundamentally different negotiation, and it favors applicants who present well-designed plans.",
+   "pages": [
+    29
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-21.html",
+   "source": "PlanRutherford p. 29",
+   "written": false
+  },
+  {
+   "id": "pod:ep-21",
+   "kind": "podcast",
+   "n": 21,
+   "date": "2027-04-23",
+   "title": "Goal 3 \u2014 housing mix and the affordability language",
+   "angle": "The county wrote down that it wants a different mix than it has. That is an invitation, and it names the product types.",
+   "pages": [
+    41,
+    42
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-21.html",
+   "script": "pod/scripts/ep-21.md",
+   "audio": "pod/audio/ep-21.mp3",
+   "live_query": "permits",
+   "source": "PlanRutherford p. 41, 42",
+   "written": false
+  },
+  {
+   "id": "blog:week-22",
+   "kind": "blog",
+   "n": 22,
+   "date": "2027-04-28",
+   "title": "The character area designations, one by one",
+   "angle": "Rural Preserve, Rural Living, County Suburban, Crossroads, Municipalities. Each carries different density expectations. Match your pro forma to the designation.",
+   "pages": [
+    30
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-22.html",
+   "source": "PlanRutherford p. 30",
+   "written": false
+  },
+  {
+   "id": "pod:ep-22",
+   "kind": "podcast",
+   "n": 22,
+   "date": "2027-04-30",
+   "title": "Goal 4 \u2014 aligning infrastructure with development",
+   "angle": "Utility expansion actions, in order. This is the schedule the whole buy-ahead thesis runs on.",
+   "pages": [
+    43,
+    44
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-22.html",
+   "script": "pod/scripts/ep-22.md",
+   "audio": "pod/audio/ep-22.mp3",
+   "live_query": "mtp",
+   "source": "PlanRutherford p. 43, 44",
+   "written": false
+  },
+  {
+   "id": "blog:week-23",
+   "kind": "blog",
+   "n": 23,
+   "date": "2027-05-05",
+   "title": "Rural Preserve: under 1 unit per 5 to 15 acres",
+   "angle": "State law permits 5-acre splits by right with no new roads or utilities. The plan recommends a voluntary 15-acre district. The gap between those two numbers is the whole game.",
+   "pages": [
+    31
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-23.html",
+   "source": "PlanRutherford p. 31",
+   "written": false
+  },
+  {
+   "id": "pod:ep-23",
+   "kind": "podcast",
+   "n": 23,
+   "date": "2027-05-07",
+   "title": "Capital Improvement Budgets: the most honest document",
+   "angle": "The plan says what the county wants. The CIB says what it is paying for. When they disagree, believe the CIB.",
+   "pages": [
+    47
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-23.html",
+   "script": "pod/scripts/ep-23.md",
+   "audio": "pod/audio/ep-23.mp3",
+   "live_query": "mtp",
+   "source": "PlanRutherford p. 47",
+   "written": false
+  },
+  {
+   "id": "blog:week-24",
+   "kind": "blog",
+   "n": 24,
+   "date": "2027-05-12",
+   "title": "Rural Living: what the county will actually approve",
+   "angle": "Two stories maximum, large setbacks, minimal driveways. Design to this and approval gets easier. Fight it and you spend a year.",
+   "pages": [
+    32
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-24.html",
+   "source": "PlanRutherford p. 32",
+   "written": false
+  },
+  {
+   "id": "pod:ep-24",
+   "kind": "podcast",
+   "n": 24,
+   "date": "2027-05-14",
+   "title": "Intergovernmental coordination, or why deals stall",
+   "angle": "Inside an urban growth boundary two governments have a say. Finding out which one at closing is expensive.",
+   "pages": [
+    48
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-24.html",
+   "script": "pod/scripts/ep-24.md",
+   "audio": "pod/audio/ep-24.mp3",
+   "live_query": "hearings",
+   "source": "PlanRutherford p. 48",
+   "written": false
+  },
+  {
+   "id": "blog:week-25",
+   "kind": "blog",
+   "n": 25,
+   "date": "2027-05-19",
+   "title": "County Suburban: 3 to 5 units per acre",
+   "angle": "This is the density band most subdivisions sit in. Anything above it needs a planned district and a persuasive case.",
+   "pages": [
+    33
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-25.html",
+   "source": "PlanRutherford p. 33",
+   "written": false
+  },
+  {
+   "id": "pod:ep-25",
+   "kind": "podcast",
+   "n": 25,
+   "date": "2027-05-21",
+   "title": "What comes next, and how to get in the room",
+   "angle": "The functional plans still being written, and the amendment process. The cheapest leverage in this market is a comment letter.",
+   "pages": [
+    46,
+    49
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-25.html",
+   "script": "pod/scripts/ep-25.md",
+   "audio": "pod/audio/ep-25.mp3",
+   "live_query": "hearings",
+   "source": "PlanRutherford p. 46, 49",
+   "written": false
+  },
+  {
+   "id": "blog:week-26",
+   "kind": "blog",
+   "n": 26,
+   "date": "2027-05-26",
+   "title": "The Marketability and Developability map \u2014 the county's own deal screen",
+   "angle": "Marketable means larger lots, cleared land, lower land values, close to roads, interchanges and schools. Developable means water, sewer, transport capacity, flat land, soils that perc, fewer sinkholes. The county published its own buy-box.",
+   "pages": [
+    34
+   ],
+   "needs_map": true,
+   "map": "Suitability",
+   "path": "blog/plan/week-26.html",
+   "source": "PlanRutherford p. 34",
+   "written": false
+  },
+  {
+   "id": "pod:ep-26",
+   "kind": "podcast",
+   "n": 26,
+   "date": "2027-05-28",
+   "title": "Who decides, and what we would do now",
+   "angle": "The Planning Commission, the statute behind it, and how the plan was built. Season close: three positions, stated plainly.",
+   "pages": [
+    3,
+    4,
+    26,
+    27
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "pod/ep-26.html",
+   "script": "pod/scripts/ep-26.md",
+   "audio": "pod/audio/ep-26.mp3",
+   "live_query": "weekly",
+   "source": "PlanRutherford p. 3, 4, 26, 27",
+   "written": false
+  },
+  {
+   "id": "blog:week-27",
+   "kind": "blog",
+   "n": 27,
+   "date": "2027-06-02",
+   "title": "Transportation priorities and the 2045 forecast",
+   "angle": "Traffic up 26% by 2045, average speeds down 14%, congested travel doubling. Capacity projects are where that pressure gets relieved \u2014 and where value concentrates.",
+   "pages": [
+    35
+   ],
+   "needs_map": true,
+   "map": "MTP",
+   "path": "blog/plan/week-27.html",
+   "source": "PlanRutherford p. 35",
+   "written": false
+  },
+  {
+   "id": "blog:week-28",
+   "kind": "blog",
+   "n": 28,
+   "date": "2027-06-09",
+   "title": "Fix-it-First: why maintenance beats expansion",
+   "angle": "The county is prioritizing maintaining existing assets over building new. That shifts where growth is viable and makes existing-corridor infill more attractive than greenfield.",
+   "pages": [
+    36
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-28.html",
+   "source": "PlanRutherford p. 36",
+   "written": false
+  },
+  {
+   "id": "blog:week-29",
+   "kind": "blog",
+   "n": 29,
+   "date": "2027-06-16",
+   "title": "Goal 1 \u2014 Managing Growth: compatible development near existing centers",
+   "angle": "Growth is directed toward cities, towns and crossroads. Parcels adjacent to existing development have a materially easier path than isolated ones.",
+   "pages": [
+    38
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-29.html",
+   "source": "PlanRutherford p. 38",
+   "written": false
+  },
+  {
+   "id": "blog:week-30",
+   "kind": "blog",
+   "n": 30,
+   "date": "2027-06-23",
+   "title": "Goal 2 \u2014 Preserving Character: conservation and the rural countryside",
+   "angle": "Historic, cultural and agricultural assets get protection. If your thesis requires converting protected rural land, the plan is against you.",
+   "pages": [
+    39
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-30.html",
+   "source": "PlanRutherford p. 39",
+   "written": false
+  },
+  {
+   "id": "blog:week-31",
+   "kind": "blog",
+   "n": 31,
+   "date": "2027-06-30",
+   "title": "Goal 2 continued \u2014 the action table and its horizons",
+   "angle": "Proposed actions with Short, Mid and Long-Term horizons and a lead entity for each. The horizon column is a timeline you can underwrite against.",
+   "pages": [
+    40
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-31.html",
+   "source": "PlanRutherford p. 40",
+   "written": false
+  },
+  {
+   "id": "blog:week-32",
+   "kind": "blog",
+   "n": 32,
+   "date": "2027-07-07",
+   "title": "Goal 3 \u2014 Enabling Prosperity: housing mix and affordability",
+   "angle": "A mix of housing options to support an affordable quality of life. This is the policy opening for missing-middle and small multifamily.",
+   "pages": [
+    41
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-32.html",
+   "source": "PlanRutherford p. 41",
+   "written": false
+  },
+  {
+   "id": "blog:week-33",
+   "kind": "blog",
+   "n": 33,
+   "date": "2027-07-14",
+   "title": "Goal 3 continued \u2014 the prosperity actions",
+   "angle": "Specific proposed actions with horizons. Read these as the county telling you which applications it wants to approve.",
+   "pages": [
+    42
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-33.html",
+   "source": "PlanRutherford p. 42",
+   "written": false
+  },
+  {
+   "id": "blog:week-34",
+   "kind": "blog",
+   "n": 34,
+   "date": "2027-07-21",
+   "title": "Goal 4 \u2014 Aligning Infrastructure with development",
+   "angle": "Coordinate land use and infrastructure so capacity actually serves development. This is the goal that decides whether your parcel gets sewer.",
+   "pages": [
+    43
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-34.html",
+   "source": "PlanRutherford p. 43",
+   "written": false
+  },
+  {
+   "id": "blog:week-35",
+   "kind": "blog",
+   "n": 35,
+   "date": "2027-07-28",
+   "title": "Goal 4 continued \u2014 utility expansion actions",
+   "angle": "Coordinate utility infrastructure expansion. Each action has a horizon and a lead entity. Track these and you know where capacity arrives next.",
+   "pages": [
+    44
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-35.html",
+   "source": "PlanRutherford p. 44",
+   "written": false
+  },
+  {
+   "id": "blog:week-36",
+   "kind": "blog",
+   "n": 36,
+   "date": "2027-08-04",
+   "title": "The functional plans coming next",
+   "angle": "Open space, transportation, utilities and more. Each functional plan is another document with another set of commitments to read ahead of the market.",
+   "pages": [
+    46
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-36.html",
+   "source": "PlanRutherford p. 46",
+   "written": false
+  },
+  {
+   "id": "blog:week-37",
+   "kind": "blog",
+   "n": 37,
+   "date": "2027-08-11",
+   "title": "Capital Improvement Budgets \u2014 the most honest document the county produces",
+   "angle": "The plan says it directly: there is no more significant policy than the budget. Budgets are where stated priorities become funded commitments. This is the single highest-value page for an investor.",
+   "pages": [
+    47
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-37.html",
+   "source": "PlanRutherford p. 47",
+   "written": false
+  },
+  {
+   "id": "blog:week-38",
+   "kind": "blog",
+   "n": 38,
+   "date": "2027-08-18",
+   "title": "Intergovernmental coordination and why deals stall",
+   "angle": "Implementation depends on county, regional, state and federal partners. Multi-agency projects slip. Price the slip.",
+   "pages": [
+    48
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-38.html",
+   "source": "PlanRutherford p. 48",
+   "written": false
+  },
+  {
+   "id": "blog:week-39",
+   "kind": "blog",
+   "n": 39,
+   "date": "2027-08-25",
+   "title": "How the plan gets amended \u2014 and how you participate",
+   "angle": "Minor amendments, progress reports, significant updates. There is a formal process for changing the plan. Most property owners never learn it exists.",
+   "pages": [
+    49
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-39.html",
+   "source": "PlanRutherford p. 49",
+   "written": false
+  },
+  {
+   "id": "blog:week-40",
+   "kind": "blog",
+   "n": 40,
+   "date": "2027-09-01",
+   "title": "Who sits on the Planning Commission",
+   "angle": "Thirteen named commissioners and the county planning staff. These are the people who vote on rezonings. Knowing the body is basic diligence.",
+   "pages": [
+    3
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-40.html",
+   "source": "PlanRutherford p. 3",
+   "written": false
+  },
+  {
+   "id": "blog:week-41",
+   "kind": "blog",
+   "n": 41,
+   "date": "2027-09-08",
+   "title": "The statutory basis: TCA Title 13 Chapter 4",
+   "angle": "The plan exists under Tennessee Code Annotated Title 13, Chapter 4. Understanding the statute tells you what the commission can and cannot legally do.",
+   "pages": [
+    4
+   ],
+   "needs_map": false,
+   "map": null,
+   "path": "blog/plan/week-41.html",
+   "source": "PlanRutherford p. 4",
+   "written": false
+  }
+ ]
+}
