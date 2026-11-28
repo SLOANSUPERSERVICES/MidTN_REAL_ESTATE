@@ -461,6 +461,56 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 .dtable td:last-child,.dtable th:last-child{text-align:right;
   font-variant-numeric:tabular-nums}
 
+
+/* ══ LIVE TOOLS ══ */
+.tool{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;
+  padding:1.2rem 1.3rem;margin:0 0 2rem}
+.tool h3{font:600 1.08rem/1.3 ui-serif,Georgia,serif;margin:0 0 .3rem}
+.tool p.hint{font-size:.85rem;line-height:1.55;color:var(--ink-soft);margin:0 0 .9rem}
+.lookrow{display:flex;flex-wrap:wrap;gap:.5rem}
+.lookrow input{flex:1 1 260px;font:inherit;font-size:.95rem;padding:.65rem .75rem;
+  border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink);min-width:0}
+.lookrow input:focus{outline:2px solid var(--ledger);outline-offset:-1px}
+.lookrow select{font:inherit;font-size:.9rem;padding:.65rem .55rem;border:1px solid var(--rule);
+  border-radius:2px;background:#fff;color:var(--ink)}
+.lookrow button{appearance:none;cursor:pointer;background:var(--ledger);color:#fff;border:0;
+  border-radius:2px;padding:.65rem 1.2rem;font:600 .82rem/1 ui-sans-serif,system-ui;
+  letter-spacing:.04em;transition:.15s}
+.lookrow button:hover:not(:disabled){background:var(--ledger-lift)}
+.lookrow button:disabled{opacity:.5;cursor:wait}
+.lookout{margin-top:1rem}
+.lookout:empty{display:none}
+.pcard{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:1rem 1.1rem;
+  margin:0 0 .75rem}
+.pcard h4{font:600 1rem/1.3 ui-serif,Georgia,serif;margin:0 0 .5rem}
+.pcard h4 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.pcard h4 a:hover{color:var(--oxide);border-color:var(--oxide)}
+.gate{display:inline-block;font:700 .68rem/1 ui-sans-serif,system-ui;letter-spacing:.07em;
+  text-transform:uppercase;padding:.42rem .6rem;border-radius:2px;margin:0 0 .7rem}
+.gate.y{background:rgba(46,125,82,.15);color:#1d6640}
+.gate.n{background:rgba(160,52,40,.13);color:var(--oxide)}
+.gate.q{background:rgba(184,134,11,.16);color:#7a5c07}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.7rem;margin:.2rem 0 0}
+.pgrid dt{font:700 .6rem/1.2 ui-sans-serif,system-ui;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 .22rem}
+.pgrid dd{margin:0;font:700 .96rem/1.2 ui-sans-serif,system-ui;font-variant-numeric:tabular-nums}
+.pgrid dd small{display:block;font:400 .7rem/1.3 ui-sans-serif,system-ui;color:var(--ink-soft);
+  margin-top:.15rem;font-variant-numeric:normal}
+.pnote{margin:.8rem 0 0;padding-top:.7rem;border-top:1px solid var(--rule);
+  font-size:.82rem;line-height:1.55;color:var(--ink-soft)}
+.pnote b{color:var(--ink)}
+.plinks{margin:.7rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.plinks a{font:600 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.04em;text-decoration:none;
+  border:1px solid var(--rule);border-radius:2px;padding:.42rem .62rem;color:var(--ledger)}
+.plinks a:hover{background:var(--ledger);border-color:var(--ledger);color:#fff}
+.msg{font-size:.88rem;color:var(--ink-soft);padding:.7rem 0}
+.msg.err{color:var(--oxide)}
+.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok,#2E7D52);
+  margin-right:.4rem;vertical-align:middle}
+.sigrow a.addr{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.sigrow a.addr:hover{color:var(--oxide);border-color:var(--oxide)}
+.srcline{font:400 .74rem/1.45 ui-sans-serif,system-ui;color:var(--ink-soft);margin:.5rem 0 0}
+
 </style>
 </head>
 <body>
@@ -585,8 +635,24 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
     </div>
     <p class="secsub">Rezoning applications, permit activity, deed transfers and distress filings across Rutherford, Davidson, Wilson and Williamson counties. Everything here comes from public records — Register of Deeds, Assessor, Metro Open Data, and published planning commission agendas. Free, no signup, no email required.</p>
 
+    <div class="tool">
+      <h3>Parcel lookup &mdash; can this be short-term rented?</h3>
+      <p class="hint">Type any Davidson or Rutherford County address. This queries the county assessor live and returns zoning, the Nashville short-term-rental gate, assessed value, and what the current owner actually paid. Nothing is stored and no signup is needed.</p>
+      <div class="lookrow">
+        <input id="lkAddr" type="text" placeholder="e.g. 412 Woodland St, or 125 Lynnford" autocomplete="off" spellcheck="false">
+        <select id="lkCounty">
+          <option value="both">Both counties</option>
+          <option value="dav">Davidson only</option>
+          <option value="rut">Rutherford only</option>
+        </select>
+        <button id="lkGo">Look up</button>
+      </div>
+      <div class="lookout" id="lkOut"></div>
+    </div>
+
     <div class="sigfilter" id="sigFilter"></div>
-    <div id="sigList"></div>
+    <div id="sigList"><p class="msg"><span class="live"></span>Loading live county records&hellip;</p></div>
+    <p class="srcline" id="sigSrc"></p>
 
     <div class="note">
       <b>Why this is free</b>
@@ -1341,60 +1407,272 @@ $('f_submit').addEventListener('click', async ()=>{
   if(views[h]) show(h);
 })();
 
-/* ══════════ SIGNALS ══════════
-   Replace SIGNALS[] from the Notion Signals database, or from the nightly
-   county job. Shape is intentionally flat so a fetch() can drop straight in. */
-var SIGNALS = [
-  {type:'Rezoning', sev:'hi', date:'Aug 6', dist:'Rutherford',
-   title:'Commercial rezoning application — 231 S corridor, ~40 ac',
-   take:'Third application inside a half mile in fourteen months. <b>Corridor momentum is the strongest single predictor of the next approval</b> — when three go through, the fourth is arguing from precedent rather than from scratch. Adjacent ag-zoned land is where this gets priced in late.'},
-  {type:'Permit', sev:'md', date:'Aug 5', dist:'Davidson',
-   title:'Permit filings up sharply in one mixed-use district, trailing 90 days',
-   take:'Permit velocity leads assessed value by roughly two reassessment cycles. Worth checking whether any of these parcels are NOOSTR-eligible before the permit data shows up in comps.'},
-  {type:'Distress', sev:'hi', date:'Aug 4', dist:'Rutherford',
-   title:'Substitute trustee notices published — multiple parcels',
-   take:'Cross-reference every one against last sale price. <b>A 1.1× basis on a distressed parcel means the seller likely cannot discount</b>; a 3× basis means they can. Same notice, completely different negotiation.'},
-  {type:'Deed', sev:'lo', date:'Aug 2', dist:'Wilson',
-   title:'Assemblage pattern — three adjoining parcels, common grantee',
-   take:'One buyer taking adjoining lots is usually a rezoning play forming. The parcels that did not sell are the ones with leverage once the assemblage needs them.'},
-  {type:'Rezoning', sev:'md', date:'Jul 30', dist:'Rutherford',
-   title:'Planning commission deferred a mixed-use request',
-   take:'Deferral is not denial. Deferred items return with conditions attached, and the interim is the quietest window to underwrite the adjacent land.'},
-  {type:'Permit', sev:'lo', date:'Jul 28', dist:'Williamson',
-   title:'New sewer extension approved along a growth corridor',
-   take:'Sewer availability is a small weight in the model and an enormous one in reality — it is frequently the binary that decides whether commercial is physically possible.'}
-];
+/* ══════════ LIVE COUNTY DATA ══════════
+   These query the counties' own ArcGIS services directly from the browser.
+   Both services send access-control-allow-origin: *, so no backend, no proxy
+   and no API key are involved — the page talks to the county, not to us. */
 
+var SVC = {
+  davParcels : 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_view/FeatureServer/0',
+  davPermits : 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Building_Permits_Issued_2/FeatureServer/0',
+  davBza     : 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Board_of_Zoning_Appeals_Cases_view/FeatureServer/0',
+  rutParcels : 'https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1'
+};
+
+/* The 29 Davidson districts where a NEW non-owner-occupied STR permit can be
+   issued. A Nashville permit never transfers with a sale, so this list — not
+   the seller's current permit — is what decides whether a buyer can operate. */
+var NOOSTR = ['MUN','MUN-A','MUL','MUL-A','MUG','MUG-A','MUI','MUI-A','OG',
+  'OR20','OR20-A','OR40','OR40-A','ORI','ORI-A','CN','CN-A','CL','CL-A',
+  'CS','CS-A','CA','CF','DTC','SCN','SCC','SCR'];
+
+function q(url, params){
+  var p = new URLSearchParams(Object.assign({f:'json', returnGeometry:'false'}, params));
+  return fetch(url + '/query?' + p.toString()).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(d){
+    if(d.error) throw new Error(d.error.message || 'query error');
+    return (d.features || []).map(function(f){ return f.attributes; });
+  });
+}
+function esc(v){
+  return String(v == null || v === '' ? '—' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function fmtUSD(v){ return v ? '$' + Math.round(v).toLocaleString() : '—'; }
+function dt(ms){
+  if(!ms) return '—';
+  var d = new Date(ms);
+  return d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+}
+function sqlSafe(s){ return String(s||'').replace(/'/g, "''").toUpperCase().trim(); }
+function mapLink(addr, city){
+  return 'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent((addr||'') + ', ' + (city||'') + ' TN');
+}
+
+/* ══════════ PARCEL LOOKUP ══════════ */
+(function(){
+  var inp = document.getElementById('lkAddr');
+  var sel = document.getElementById('lkCounty');
+  var btn = document.getElementById('lkGo');
+  var out = document.getElementById('lkOut');
+  if(!inp || !btn || !out) return;
+
+  function card(h){ return '<div class="pcard">' + h + '</div>'; }
+
+  function davCard(a){
+    var z = (a.Zoning || '').trim();
+    var ok = NOOSTR.indexOf(z.toUpperCase()) !== -1;
+    var paid = a.SalePrice || 0, appr = a.TotlAppr || 0;
+    var ratio = (paid > 1000 && appr) ? (appr / paid) : null;
+    var oc = (a.OwnCity||'').trim().toUpperCase(), pc = (a.PropCity||'').trim().toUpperCase();
+    var absentee = oc && pc && oc !== pc;
+
+    var gate = z
+      ? (ok ? '<span class="gate y">✓ NOOSTR-eligible zoning</span>'
+            : '<span class="gate n">✗ Not NOOSTR-eligible</span>')
+      : '<span class="gate q">Zoning not recorded</span>';
+
+    return card(
+      '<h4><a href="' + mapLink(a.PropAddr, a.PropCity) + '" target="_blank" rel="noopener">' +
+        esc(a.PropAddr) + '</a></h4>' + gate +
+      '<dl class="pgrid">' +
+        '<div><dt>Zoning</dt><dd>' + esc(z) + '</dd></div>' +
+        '<div><dt>Assessed</dt><dd>' + fmtUSD(appr) + '</dd></div>' +
+        '<div><dt>Owner paid</dt><dd>' + fmtUSD(paid) + '<small>' + dt(a.OwnDate) + '</small></dd></div>' +
+        '<div><dt>Appreciation</dt><dd>' + (ratio ? ratio.toFixed(2) + '&times;' : '—') + '</dd></div>' +
+        '<div><dt>Acres</dt><dd>' + (a.Acres ? (+a.Acres).toFixed(2) : '—') + '</dd></div>' +
+        '<div><dt>Use</dt><dd style="font-size:.8rem">' + esc((a.LUDesc||'').slice(0,26)) + '</dd></div>' +
+      '</dl>' +
+      '<p class="pnote">' + (ok
+        ? '<b>A new non-owner-occupied STR permit can be applied for at this address.</b> Eligibility is not approval — the permit still has to be issued, is capped at four sleeping rooms, expires after 365 days, and requires a responsible party within 25 miles.'
+        : (z ? '<b>No non-owner-occupied STR permit can be issued here at any price.</b> Only 8.3% of Davidson County sits in an eligible district. Owner-occupied rules differ and are worth checking separately.'
+             : 'This parcel has no zoning code in the assessor record. Confirm with Metro Codes before relying on it.')) +
+        (absentee ? ' Owner mails to ' + esc(a.OwnCity) + ', so this is an absentee owner.' : '') +
+      '</p>' +
+      '<div class="plinks">' +
+        '<a href="' + mapLink(a.PropAddr, a.PropCity) + '" target="_blank" rel="noopener">Map</a>' +
+        '<a href="https://maps.nashville.gov/ParcelViewer/" target="_blank" rel="noopener">Metro parcel viewer</a>' +
+        '<a href="https://www.padctn.org/" target="_blank" rel="noopener">Davidson assessor</a>' +
+      '</div>');
+  }
+
+  function rutCard(a){
+    var paid = a.SalePrice || 0, val = a.TotalValue || 0;
+    var ratio = (paid > 1000 && val) ? (val / paid) : null;
+    var sf = a.TotalFinishedArea || 0;
+    return card(
+      '<h4><a href="' + mapLink(a.FormattedLocation, a.LocationCity) + '" target="_blank" rel="noopener">' +
+        esc(a.FormattedLocation) + '</a></h4>' +
+      '<span class="gate q">Rutherford County &mdash; STR rules differ by city</span>' +
+      '<dl class="pgrid">' +
+        '<div><dt>Assessed</dt><dd>' + fmtUSD(val) + '</dd></div>' +
+        '<div><dt>Owner paid</dt><dd>' + fmtUSD(paid) + '<small>' + dt(a.SaleDate) + '</small></dd></div>' +
+        '<div><dt>Appreciation</dt><dd>' + (ratio ? ratio.toFixed(2) + '&times;' : '—') + '</dd></div>' +
+        '<div><dt>Finished SF</dt><dd>' + (sf ? sf.toLocaleString() : '—') + '</dd></div>' +
+        '<div><dt>Built</dt><dd>' + esc(a.YearBuilt) + '</dd></div>' +
+        '<div><dt>Acres</dt><dd>' + (a.CALCACRES ? (+a.CALCACRES).toFixed(2) : '—') + '</dd></div>' +
+      '</dl>' +
+      '<p class="pnote">Submarket <b>' + esc(a.AppraisalArea) + '</b>.' +
+        (ratio ? ' Assessment is ' + ratio.toFixed(2) + '&times; what the owner paid' +
+          (ratio >= 2.5 ? ' — a long hold with real room to negotiate.'
+           : ratio <= 1.3 ? ' — bought recently, so there may be little room to discount.'
+           : '.') : '') +
+        ' Murfreesboro and unincorporated Rutherford set short-term rental rules separately from Nashville; Davidson logic does not carry across the county line.' +
+      '</p>' +
+      '<div class="plinks">' +
+        '<a href="' + mapLink(a.FormattedLocation, a.LocationCity) + '" target="_blank" rel="noopener">Map</a>' +
+        '<a href="https://www.rutherfordcountytn.gov/assessor" target="_blank" rel="noopener">Rutherford assessor</a>' +
+        '<a href="https://www.murfreesborotn.gov/160/Planning" target="_blank" rel="noopener">Murfreesboro Planning</a>' +
+      '</div>');
+  }
+
+  function run(){
+    var term = sqlSafe(inp.value);
+    if(term.length < 3){ out.innerHTML = '<p class="msg">Type at least three characters of an address.</p>'; return; }
+    var scope = sel.value;
+    btn.disabled = true;
+    out.innerHTML = '<p class="msg"><span class="live"></span>Querying county records&hellip;</p>';
+
+    var jobs = [];
+    if(scope !== 'rut') jobs.push(
+      q(SVC.davParcels, {where:"UPPER(PropAddr) LIKE '%" + term + "%'",
+        outFields:'PropAddr,PropCity,Zoning,LUDesc,TotlAppr,SalePrice,OwnDate,OwnCity,Acres',
+        resultRecordCount:4}).then(function(r){ return {c:'dav', r:r}; })
+        .catch(function(e){ return {c:'dav', r:[], err:e.message}; }));
+    if(scope !== 'dav') jobs.push(
+      q(SVC.rutParcels, {where:"UPPER(FormattedLocation) LIKE '%" + term + "%'",
+        outFields:'FormattedLocation,LocationCity,TotalValue,SalePrice,SaleDate,TotalFinishedArea,YearBuilt,CALCACRES,AppraisalArea',
+        resultRecordCount:4}).then(function(r){ return {c:'rut', r:r}; })
+        .catch(function(e){ return {c:'rut', r:[], err:e.message}; }));
+
+    Promise.all(jobs).then(function(res){
+      var html = '', n = 0, errs = [];
+      res.forEach(function(g){
+        if(g.err){ errs.push(g.c + ': ' + g.err); return; }
+        g.r.forEach(function(a){ n++; html += (g.c === 'dav' ? davCard(a) : rutCard(a)); });
+      });
+      if(!n){
+        out.innerHTML = '<p class="msg">No parcel matched &ldquo;' + esc(inp.value) + '&rdquo;. ' +
+          'Try just the street number and name — &ldquo;412 Woodland&rdquo; rather than the full postal address.' +
+          (errs.length ? ' <span class="err">(' + esc(errs.join('; ')) + ')</span>' : '') + '</p>';
+      } else {
+        out.innerHTML = html + '<p class="srcline">Live from the Davidson and Rutherford county assessors. ' +
+          'Public record, believed reliable but not guaranteed. Not an appraisal.</p>';
+      }
+      btn.disabled = false;
+    }).catch(function(e){
+      out.innerHTML = '<p class="msg err">Lookup failed: ' + esc(e.message) + '</p>';
+      btn.disabled = false;
+    });
+  }
+
+  btn.addEventListener('click', run);
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') run(); });
+})();
+
+/* ══════════ LIVE SIGNALS FEED ══════════ */
 (function(){
   var wrap = document.getElementById('sigList');
   var filt = document.getElementById('sigFilter');
+  var src  = document.getElementById('sigSrc');
   if(!wrap || !filt) return;
-  var types = ['All'].concat(SIGNALS.map(function(s){return s.type;})
-    .filter(function(v,i,a){return a.indexOf(v)===i;}));
-  var active = 'All';
 
-  function render(){
-    var rows = SIGNALS.filter(function(s){ return active==='All' || s.type===active; });
-    wrap.innerHTML = rows.map(function(s){
-      return '<div class="sigrow">'
-        + '<i class="sigsev '+s.sev+'"></i>'
-        + '<div><p class="sigmeta">'+s.type+' · '+s.date+'</p>'
-        + '<p class="sigttl">'+s.title+'</p>'
-        + '<p class="sigtake">'+s.take+'</p></div>'
-        + '<span class="sigdist">'+s.dist+'</span></div>';
-    }).join('') || '<p class="secsub">Nothing in this category right now.</p>';
+  var ITEMS = [], active = 'All', loaded = false;
+
+  function row(s){
+    return '<div class="sigrow"><i class="sigsev ' + s.sev + '"></i>' +
+      '<div><p class="sigmeta">' + esc(s.type) + ' · ' + esc(s.date) + '</p>' +
+      '<p class="sigttl">' + (s.href
+        ? '<a class="addr" href="' + s.href + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>'
+        : esc(s.title)) + '</p>' +
+      (s.take ? '<p class="sigtake">' + s.take + '</p>' : '') + '</div>' +
+      '<span class="sigdist">' + esc(s.dist) + '</span></div>';
   }
-  filt.innerHTML = types.map(function(t){
-    return '<button class="sigchip" aria-pressed="'+(t==='All')+'" data-t="'+t+'">'+t+'</button>';
-  }).join('');
+
+  function paint(){
+    var rows = ITEMS.filter(function(s){ return active === 'All' || s.type === active; });
+    wrap.innerHTML = rows.length ? rows.map(row).join('')
+      : '<p class="msg">Nothing in this category right now.</p>';
+  }
+
+  function chips(){
+    var types = ['All'].concat(ITEMS.map(function(s){ return s.type; })
+      .filter(function(v,i,a){ return a.indexOf(v) === i; }));
+    filt.innerHTML = types.map(function(t){
+      return '<button class="sigchip" aria-pressed="' + (t === active) + '" data-t="' + t + '">' + t + '</button>';
+    }).join('');
+  }
+
   filt.addEventListener('click', function(e){
     var b = e.target.closest('.sigchip'); if(!b) return;
     active = b.dataset.t;
-    [].forEach.call(filt.children, function(c){
-      c.setAttribute('aria-pressed', c.dataset.t===active); });
-    render();
+    [].forEach.call(filt.children, function(c){ c.setAttribute('aria-pressed', c.dataset.t === active); });
+    paint();
   });
-  render();
+
+  function load(){
+    if(loaded) return; loaded = true;
+
+    var bza = q(SVC.davBza, {where:'BZA_DATE > CURRENT_TIMESTAMP',
+        outFields:'CASE_NUMBER,BZA_DATE,ZONEDIST,PURPOSE,APPEALTYPE',
+        orderByFields:'BZA_DATE ASC', resultRecordCount:8})
+      .then(function(r){ return r.map(function(a){
+        var elig = NOOSTR.indexOf((a.ZONEDIST||'').toUpperCase()) !== -1;
+        return {type:'Zoning hearing', sev:'hi', date:dt(a.BZA_DATE), dist:'Davidson',
+          title:(a.PURPOSE || a.APPEALTYPE || 'Board of Zoning Appeals case') + ' — ' + (a.ZONEDIST || 'zone n/a'),
+          take:'Case <b>' + esc(a.CASE_NUMBER) + '</b>, scheduled and not yet heard.' +
+            (elig ? ' This district is <b>NOOSTR-eligible</b>, so whatever is built here could legally operate as a short-term rental.' : ''),
+          href:'https://www.nashville.gov/departments/codes/board-zoning-appeals'};
+      }); }).catch(function(){ return []; });
+
+    var permits = q(SVC.davPermits, {where:"Date_Issued > CURRENT_TIMESTAMP - INTERVAL '45' DAY AND Const_Cost > 750000",
+        outFields:'Permit__,Permit_Type_Description,Address,Const_Cost,Date_Issued',
+        orderByFields:'Const_Cost DESC', resultRecordCount:8})
+      .then(function(r){ return r.map(function(a){
+        return {type:'Permit', sev:(a.Const_Cost >= 5000000 ? 'hi' : 'md'), date:dt(a.Date_Issued), dist:'Davidson',
+          title:fmtUSD(a.Const_Cost) + ' — ' + (a.Permit_Type_Description || 'permit') + ' at ' + (a.Address || 'address n/a'),
+          take:'Permit velocity leads assessed value by roughly two reassessment cycles. Weighted by construction dollars, not permit count.',
+          href:mapLink(a.Address, 'Nashville')};
+      }); }).catch(function(){ return []; });
+
+    var sales = q(SVC.rutParcels, {where:'SalePrice > 400000 AND TotalValue > 100000',
+        outFields:'FormattedLocation,LocationCity,SaleDate,SalePrice,TotalValue,AppraisalArea,CALCACRES',
+        orderByFields:'SaleDate DESC', resultRecordCount:10})
+      .then(function(r){ return r.filter(function(a){
+          var q2 = (a.SalePrice||0) / (a.TotalValue||1);
+          return q2 > 0.55 && q2 < 1.9;
+        }).slice(0,6).map(function(a){
+        var ratio = (a.SalePrice||0) / (a.TotalValue||1);
+        var under = ratio < 0.95;
+        return {type:'Sale', sev:(under ? 'hi' : 'lo'), date:dt(a.SaleDate), dist:'Rutherford',
+          title:fmtUSD(a.SalePrice) + ' — ' + (a.FormattedLocation || 'address n/a'),
+          take:'Assessed at ' + fmtUSD(a.TotalValue) + ', so it traded at <b>' + ratio.toFixed(2) + '&times; assessed</b>' +
+            (under ? ' — below the assessor’s number, which is the signal worth chasing.' : '.') +
+            ' Submarket ' + esc(a.AppraisalArea) + '.',
+          href:mapLink(a.FormattedLocation, a.LocationCity)};
+      }); }).catch(function(){ return []; });
+
+    Promise.all([bza, permits, sales]).then(function(sets){
+      ITEMS = sets[0].concat(sets[1], sets[2]);
+      if(!ITEMS.length){
+        wrap.innerHTML = '<p class="msg err">County services did not respond. They are public endpoints and occasionally go down for maintenance — try again shortly.</p>';
+        return;
+      }
+      chips(); paint();
+      if(src) src.textContent =
+        'Live from Metro Nashville Open Data and the Rutherford County Assessor, queried by your browser when this tab opened. ' +
+        'Rutherford publishes recorded sales on a lag that has run three to five weeks.';
+    });
+  }
+
+  // Load when the tab is first opened, not on page load — no point querying
+  // three county services for a visitor who never clicks Signals.
+  var nav = document.querySelector('.pnav[data-v="signals"]');
+  if(nav) nav.addEventListener('click', load);
+  if((location.hash || '') === '#signals') load();
 })();
 
 /* ══════════ KEYWORD THEMES ══════════ */
