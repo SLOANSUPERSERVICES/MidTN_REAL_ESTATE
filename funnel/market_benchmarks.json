@@ -1,0 +1,63 @@
+{
+  "region": "Middle Tennessee (Greater Nashville MSA)",
+  "as_of": "2026-11",
+  "target_counties": [
+    "Davidson (Nashville)",
+    "Williamson (Franklin/Brentwood)",
+    "Rutherford (Murfreesboro)",
+    "Wilson (Mt. Juliet/Lebanon)",
+    "Sumner (Hendersonville/Gallatin)",
+    "Maury (Columbia/Spring Hill)"
+  ],
+  "asset_benchmarks": {
+    "Retail": {
+      "avg_price_per_sqft_core": 650,
+      "avg_price_per_sqft_suburban": 325,
+      "market_cap_rate_pct": [4.8, 6.7],
+      "metro_vacancy_pct": 3.6,
+      "notes": "Tightest commercial sector in Middle TN; necessity-based and infill retail trade aggressively."
+    },
+    "Mixed-Use": {
+      "avg_price_per_sqft_core": 428,
+      "avg_price_per_sqft_suburban": 275,
+      "market_cap_rate_pct": [5.8, 7.2],
+      "notes": "High upside in urban infill (Midtown, Berry Hill, Wedgewood-Houston, East Nashville, Buchanan Arts)."
+    },
+    "Industrial / Flex": {
+      "avg_price_per_sqft_core": 190,
+      "avg_price_per_sqft_suburban": 126,
+      "market_cap_rate_pct": [5.2, 6.1],
+      "metro_vacancy_pct": 6.4,
+      "avg_asking_rent_psf": 11.70,
+      "notes": "Small-bay (<50,000 SF) infill flex remains heavily undersupplied despite big-box deliveries in Wilson County."
+    },
+    "Office": {
+      "avg_price_per_sqft_core": 350,
+      "avg_price_per_sqft_suburban": 195,
+      "market_cap_rate_pct": [7.5, 7.9],
+      "metro_vacancy_pct": 19.5,
+      "avg_gross_rent_psf": 38.50,
+      "notes": "Bifurcated market; Class B office trading at steep discounts creates prime Repurpose / Adaptive Reuse opportunities."
+    },
+    "Special Purpose / Repurpose": {
+      "avg_price_per_sqft_core": 310,
+      "avg_price_per_sqft_suburban": 180,
+      "market_cap_rate_pct": [7.0, 9.0],
+      "notes": "Auto shops, older warehouses, churches, and main-street shells in growth corridors."
+    },
+    "Multifamily / STR": {
+      "avg_price_per_sqft_core": 410,
+      "avg_price_per_sqft_suburban": 240,
+      "market_cap_rate_pct": [6.5, 9.5],
+      "davidson_noo_str_zones": ["DTC", "MUG", "MUG-A", "MUI", "MUL", "MUL-A", "CS", "SP (STR-permitted)"],
+      "regulatory_warning": "Metro Nashville Non-Owner-Occupied STR permits do NOT transfer on sale; always verify parcel zoning with Metro Codes."
+    }
+  },
+  "scoring_rubric": {
+    "comp_discount_max": 30,
+    "location_tier_max": 25,
+    "use_case_yield_max": 25,
+    "poster_credibility_max": 20,
+    "newsletter_threshold_score": 75
+  }
+}
