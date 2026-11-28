@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>MIDTN — Data Console</title>
+<style>
+:root{
+  --vellum:#E9E7DE; --vellum-deep:#DEDBCF; --ledger:#22392F; --ledger-lift:#2C4A3D;
+  --ink:#1A1D18; --ink-soft:#5A5F55; --rule:#B9B6A7; --oxide:#A03428; --sheet:#F5F4EF;
+  --ok:#2E9E5B; --warn:#B8860B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--vellum);color:var(--ink);
+  font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(1.25rem,4vw,2.5rem)}
+header{background:var(--ledger);color:#fff;padding:1.5rem 0 1.3rem}
+header .wrap{padding-top:0;padding-bottom:0}
+h1{font:700 1.25rem/1.2 ui-serif,Georgia,serif;margin:0 0 .3rem}
+.sub{font-size:.85rem;color:rgba(255,255,255,.66);margin:0}
+
+.guard{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--oxide);
+  border-radius:3px;padding:1rem 1.15rem;margin:1.6rem 0}
+.guard b{display:block;font:700 .7rem/1 ui-sans-serif;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--oxide);margin-bottom:.4rem}
+.guard p{margin:.35rem 0;font-size:.88rem;line-height:1.6;color:var(--ink-soft)}
+
+.bar{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;
+  background:var(--sheet);border:1px solid var(--rule);border-radius:3px;
+  padding:.9rem 1.15rem;margin:0 0 1.6rem}
+.stat{min-width:0}
+.stat dt{font:700 .62rem/1 ui-sans-serif;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 .25rem}
+.stat dd{margin:0;font:800 1.1rem/1 ui-sans-serif;color:var(--ledger);
+  font-variant-numeric:tabular-nums}
+.spacer{flex:1}
+
+button{appearance:none;font:600 .8rem/1 ui-sans-serif;cursor:pointer;
+  border-radius:2px;padding:.6rem .95rem;transition:.15s;border:1px solid var(--rule);
+  background:#fff;color:var(--ink)}
+button:hover:not(:disabled){border-color:var(--ledger);background:var(--ledger);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.go{background:var(--ledger);border-color:var(--ledger);color:#fff}
+button.go:hover:not(:disabled){background:var(--ledger-lift)}
+button.danger:hover:not(:disabled){background:var(--oxide);border-color:var(--oxide)}
+
+.grid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:1.15rem}
+.card h3{font:600 1rem/1.3 ui-serif,Georgia,serif;margin:0 0 .15rem}
+.card .meta{font:600 .64rem/1 ui-sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 .6rem}
+.card .why{font-size:.84rem;line-height:1.6;color:var(--ink-soft);margin:0 0 .85rem}
+.card .row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.pill{font:600 .64rem/1 ui-sans-serif;letter-spacing:.05em;padding:.3rem .5rem;
+  border-radius:2px;background:rgba(34,57,47,.09);color:var(--ledger)}
+.pill.warn{background:rgba(184,134,11,.14);color:#7a5c07}
+.res{margin-top:.85rem;font:600 .78rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  padding:.6rem .7rem;border-radius:2px;background:var(--sheet);
+  border:1px solid var(--rule);white-space:pre-wrap;word-break:break-word;display:none}
+.res.on{display:block}
+.res.ok{border-left:3px solid var(--ok)}
+.res.err{border-left:3px solid var(--oxide);color:var(--oxide)}
+.res.run{border-left:3px solid var(--warn)}
+
+.logbox{background:var(--ledger);color:#D8E6DD;border-radius:3px;padding:1rem 1.15rem;
+  margin-top:1.6rem;max-height:340px;overflow:auto;
+  font:500 .76rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
+.logbox .t{color:#7FA893}
+.logbox .e{color:#E58A7C}
+.logbox .s{color:#8FD4A8}
+
+table.prev{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:.7rem}
+table.prev th{text-align:left;font:700 .6rem/1 ui-sans-serif;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-soft);padding:.3rem .5rem .3rem 0;
+  border-bottom:1px solid var(--rule);white-space:nowrap}
+table.prev td{padding:.3rem .5rem .3rem 0;border-bottom:1px solid var(--vellum-deep);
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:190px}
+h2.sec{font:700 .72rem/1 ui-sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:2.2rem 0 .9rem;padding-bottom:.5rem;
+  border-bottom:1px solid var(--rule)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>MIDTN Data Console</h1>
+    <p class="sub">Manual sync against public county records &middot; Davidson &amp; Rutherford</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="guard">
+    <b>Nothing runs on its own</b>
+    <p>This page fires no request until you press a button. There is no timer, no polling, no sync on load. Close the tab and nothing continues.</p>
+    <p>Every source below is a public ArcGIS REST service published by Metro Nashville or the City of Murfreesboro. No key, no account, no credential is used or stored — which is why this page is safe to keep as a static file. It is marked <code>noindex</code> all the same.</p>
+  </div>
+
+  <div class="bar">
+    <div class="stat"><dt>Calls this session</dt><dd id="sCalls">0</dd></div>
+    <div class="stat"><dt>Rows retrieved</dt><dd id="sRows">0</dd></div>
+    <div class="stat"><dt>Errors</dt><dd id="sErr">0</dd></div>
+    <div class="stat"><dt>Last call</dt><dd id="sLast" style="font-size:.85rem">—</dd></div>
+    <div class="spacer"></div>
+    <button id="bPing" class="go">Test all connections</button>
+    <button id="bClear">Clear log</button>
+  </div>
+
+  <h2 class="sec">Connectivity</h2>
+  <div class="grid" id="gPing"></div>
+
+  <h2 class="sec">Sample pulls</h2>
+  <div class="grid" id="gPull"></div>
+
+  <h2 class="sec">Derived analysis</h2>
+  <div class="grid" id="gCalc"></div>
+
+  <h2 class="sec">Activity log</h2>
+  <div class="logbox" id="log">Ready. No calls made.</div>
+
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   Every endpoint below was probed live on 2026-08-12 and confirmed
+   working. All are CORS-open (access-control-allow-origin: *), so the
+   browser can query them directly — no backend, no proxy, no key.
+   ════════════════════════════════════════════════════════════════ */
+
+var SRC = {
+  dav_parcels: {
+    label: 'Davidson parcels (assessor)',
+    url: 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_view/FeatureServer/0',
+    rows: 286871,
+    why: 'SalePrice + OwnDate give the basis multiple. Zoning gives the NOOSTR gate. OwnCity vs PropCity flags absentee owners.'
+  },
+  dav_permits: {
+    label: 'Davidson permits issued',
+    url: 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Building_Permits_Issued_2/FeatureServer/0',
+    rows: 28567,
+    why: 'Permit velocity by corridor. Const_Cost lets you weight by dollars, so one large project does not read like twenty water heaters.'
+  },
+  dav_bza: {
+    label: 'Davidson BZA cases',
+    url: 'https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Board_of_Zoning_Appeals_Cases_view/FeatureServer/0',
+    rows: 81,
+    why: 'Forward-looking — BZA_DATE carries scheduled future hearings. Small table, high signal.'
+  },
+  ruth_parcels: {
+    label: 'Rutherford parcels (assessor)',
+    url: 'https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1',
+    rows: 122874,
+    why: 'Grantor and Grantee name both deed parties. AppraisalArea gives a ready-made submarket label. Carries no usable zoning.',
+    warn: 'STREETADDRESS and ZONING are 0% populated — use FormattedLocation, and join to the zoning layer.'
+  },
+  ruth_zoning: {
+    label: 'Murfreesboro zoning (current)',
+    url: 'https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/City_Zoning_inc_Historic_Zoning_WFL1/FeatureServer/45',
+    rows: 4346,
+    why: 'SubZoning carries real district codes — RS-15, RM-16, PRD, PCD, CL, RD, CF.'
+  },
+  ruth_zoning_2013: {
+    label: 'Murfreesboro zoning — Nov 2013 snapshot',
+    url: 'https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/City_Zoning_inc_Historic_Zoning_WFL1/FeatureServer/27',
+    rows: null,
+    why: 'One of 43 dated snapshots back to 2003. Diff against current to extract 13 years of real rezoning events — this is what replaces the synthetic heat map.'
+  },
+  tn_parcels: {
+    label: 'Tennessee statewide boundaries',
+    url: 'https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer/0',
+    rows: 2140056,
+    why: 'All 95 counties — Wilson, Williamson, Sumner, Coffee. Thin schema, no sale price. Coverage, not scoring.'
+  }
+};
+
+/* The 29 Davidson districts where a new NOOSTR permit can be issued. */
+var NOOSTR = ['MUN','MUN-A','MUL','MUL-A','MUG','MUG-A','MUI','MUI-A','OG',
+  'OR20','OR20-A','OR40','OR40-A','ORI','ORI-A','CN','CN-A','CL','CL-A',
+  'CS','CS-A','CA','CF','DTC','SCN','SCC','SCR'];
+
+var stats = {calls:0, rows:0, err:0};
+
+function log(msg, cls){
+  var el = document.getElementById('log');
+  var t = new Date().toLocaleTimeString('en-US',{hour12:false});
+  if(el.textContent === 'Ready. No calls made.') el.textContent = '';
+  var line = document.createElement('div');
+  line.innerHTML = '<span class="t">'+t+'</span>  <span class="'+(cls||'')+'">'+msg+'</span>';
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+
+function bump(k,n){ stats[k]+=(n||1); paint(); }
+function paint(){
+  document.getElementById('sCalls').textContent = stats.calls;
+  document.getElementById('sRows').textContent = stats.rows.toLocaleString();
+  document.getElementById('sErr').textContent = stats.err;
+}
+
+/* Single choke point for every outbound request. Everything is counted and
+   logged here, so the session totals above cannot drift from reality. */
+async function call(url, params){
+  var qs = new URLSearchParams(Object.assign({f:'json'}, params)).toString();
+  var full = url + '/query?' + qs;
+  bump('calls');
+  document.getElementById('sLast').textContent = new Date().toLocaleTimeString('en-US',{hour12:false});
+  var t0 = performance.now();
+  var res = await fetch(full);
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  var data = await res.json();
+  var ms = Math.round(performance.now() - t0);
+  if(data.error) throw new Error(data.error.message || 'ArcGIS error');
+  data.__ms = ms;
+  return data;
+}
+
+function setRes(id, text, cls){
+  var el = document.getElementById(id);
+  el.className = 'res on ' + (cls||'');
+  el.textContent = text;
+}
+function setHTML(id, html, cls){
+  var el = document.getElementById(id);
+  el.className = 'res on ' + (cls||'');
+  el.innerHTML = html;
+}
+
+function table(rows, cols){
+  if(!rows.length) return 'No rows returned.';
+  var h = '<table class="prev"><tr>' + cols.map(function(c){
+    return '<th>'+c[0]+'</th>'; }).join('') + '</tr>';
+  rows.forEach(function(r){
+    h += '<tr>' + cols.map(function(c){
+      var v = c[1](r);
+      return '<td title="'+String(v).replace(/"/g,'')+'">'+v+'</td>';
+    }).join('') + '</tr>';
+  });
+  return h + '</table>';
+}
+
+function d8(ms){
+  if(!ms) return '—';
+  var d = new Date(ms);
+  return d.toISOString().slice(0,10);
+}
+function money(n){ return n ? '$'+Math.round(n).toLocaleString() : '—'; }
+
+/* ── connectivity cards ── */
+(function(){
+  var g = document.getElementById('gPing');
+  Object.keys(SRC).forEach(function(k){
+    var s = SRC[k];
+    var d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = '<h3>'+s.label+'</h3>'
+      + '<p class="meta">'+(s.rows ? s.rows.toLocaleString()+' rows expected' : 'row count varies')+'</p>'
+      + '<p class="why">'+s.why+'</p>'
+      + (s.warn ? '<div class="row"><span class="pill warn">'+s.warn+'</span></div>' : '')
+      + '<div class="row" style="margin-top:.7rem"><button data-k="'+k+'">Count rows</button></div>'
+      + '<div class="res" id="r-'+k+'"></div>';
+    g.appendChild(d);
+  });
+  g.addEventListener('click', async function(e){
+    var b = e.target.closest('button[data-k]'); if(!b) return;
+    var k = b.dataset.k, s = SRC[k];
+    b.disabled = true;
+    setRes('r-'+k, 'Querying…', 'run');
+    log('COUNT  ' + s.label);
+    try{
+      var d = await call(s.url, {where:'1=1', returnCountOnly:'true'});
+      var n = d.count;
+      var drift = (s.rows && Math.abs(n - s.rows) / s.rows > 0.25)
+        ? '  ⚠ drifted from ' + s.rows.toLocaleString() + ' at last verify' : '';
+      setRes('r-'+k, n.toLocaleString() + ' rows  ·  ' + d.__ms + 'ms' + drift, 'ok');
+      log('  → ' + n.toLocaleString() + ' rows in ' + d.__ms + 'ms', 's');
+    }catch(err){
+      bump('err'); setRes('r-'+k, 'FAILED — ' + err.message, 'err');
+      log('  → FAILED: ' + err.message, 'e');
+    }
+    b.disabled = false;
+  });
+})();
+
+document.getElementById('bPing').addEventListener('click', async function(){
+  this.disabled = true;
+  log('── testing all connections ──');
+  var btns = document.querySelectorAll('#gPing button[data-k]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].click();
+    // Sequential, with a gap. These are public services run by a city; there is
+    // no reason to open seven parallel sockets at them.
+    await new Promise(function(r){ setTimeout(r, 450); });
+  }
+  this.disabled = false;
+});
+
+document.getElementById('bClear').addEventListener('click', function(){
+  document.getElementById('log').textContent = 'Ready. No calls made.';
+});
+
+/* ── sample pulls ── */
+var PULLS = [
+  {id:'p1', title:'Latest Davidson permits',
+   desc:'Ten most recent issued permits with construction cost and parcel.',
+   run: async function(){
+     var d = await call(SRC.dav_permits.url, {
+       where:'1=1', outFields:'Date_Issued,Permit_Type_Description,Address,Const_Cost',
+       orderByFields:'Date_Issued DESC', resultRecordCount:10, returnGeometry:'false'});
+     var r = d.features.map(function(f){return f.attributes;});
+     bump('rows', r.length);
+     return table(r, [['Issued',function(a){return d8(a.Date_Issued);}],
+                      ['Type',function(a){return (a.Permit_Type_Description||'').slice(0,22);}],
+                      ['Address',function(a){return (a.Address||'').slice(0,24);}],
+                      ['Cost',function(a){return money(a.Const_Cost);}]]);
+   }},
+  {id:'p2', title:'Upcoming BZA hearings',
+   desc:'Scheduled Board of Zoning Appeals cases not yet heard. Forward-looking.',
+   run: async function(){
+     var d = await call(SRC.dav_bza.url, {
+       where:'BZA_DATE > CURRENT_TIMESTAMP', outFields:'BZA_DATE,CASE_NUMBER,ZONEDIST,PURPOSE',
+       orderByFields:'BZA_DATE ASC', resultRecordCount:10, returnGeometry:'false'});
+     var r = d.features.map(function(f){return f.attributes;});
+     bump('rows', r.length);
+     if(!r.length) return 'No future hearings currently scheduled.';
+     return table(r, [['Hearing',function(a){return d8(a.BZA_DATE);}],
+                      ['Zone',function(a){return a.ZONEDIST||'—';}],
+                      ['Purpose',function(a){return (a.PURPOSE||'').slice(0,46);}]]);
+   }},
+  {id:'p3', title:'Rutherford recent sales',
+   desc:'Recent recorded sales with grantor, grantee and assessed value.',
+   run: async function(){
+     var d = await call(SRC.ruth_parcels.url, {
+       where:"SalePrice > 50000 AND SaleDate > DATE '2026-01-01'",
+       outFields:'FormattedLocation,SaleDate,SalePrice,TotalValue,Grantee,AppraisalArea',
+       orderByFields:'SaleDate DESC', resultRecordCount:10, returnGeometry:'false'});
+     var r = d.features.map(function(f){return f.attributes;});
+     bump('rows', r.length);
+     return table(r, [['Sold',function(a){return d8(a.SaleDate);}],
+                      ['Address',function(a){return (a.FormattedLocation||'—').slice(0,22);}],
+                      ['Price',function(a){return money(a.SalePrice);}],
+                      ['Assessed',function(a){return money(a.TotalValue);}],
+                      ['Area',function(a){return (a.AppraisalArea||'—').slice(0,16);}]]);
+   }},
+  {id:'p4', title:'Murfreesboro zoning inventory',
+   desc:'Every current district code and how many polygons carry it.',
+   run: async function(){
+     var d = await call(SRC.ruth_zoning.url, {
+       where:'1=1', outFields:'SubZoning', resultRecordCount:2000, returnGeometry:'false'});
+     var c = {};
+     d.features.forEach(function(f){
+       var z = f.attributes.SubZoning || '—'; c[z] = (c[z]||0)+1; });
+     bump('rows', d.features.length);
+     var rows = Object.keys(c).map(function(k){return {z:k,n:c[k]};})
+                  .sort(function(a,b){return b.n-a.n;}).slice(0,14);
+     return table(rows, [['District',function(r){return r.z;}],
+                         ['Polygons',function(r){return r.n.toLocaleString();}]]);
+   }}
+];
+
+/* ── derived analysis ── */
+var CALCS = [
+  {id:'c1', title:'NOOSTR eligibility — the gate',
+   desc:'What share of Davidson County sits in a district where a new non-owner-occupied STR permit can actually be issued.',
+   run: async function(){
+     var inl = NOOSTR.map(function(z){return "'"+z+"'";}).join(',');
+     var a = await call(SRC.dav_parcels.url, {where:'Zoning IN ('+inl+')', returnCountOnly:'true'});
+     var b = await call(SRC.dav_parcels.url, {where:'1=1', returnCountOnly:'true'});
+     var pct = (100*a.count/b.count).toFixed(1);
+     return 'Eligible parcels:  ' + a.count.toLocaleString()
+       + '\nAll parcels:       ' + b.count.toLocaleString()
+       + '\n\n' + pct + '% of Davidson County is NOOSTR-eligible by zoning.'
+       + '\n\nEverything outside these districts scores STR = 0. This is a gate,\nnot a factor — no pro forma survives it.';
+   }},
+  {id:'c2', title:'Long-hold owners in eligible zoning',
+   desc:'Owners who bought before 2012 in NOOSTR-eligible districts, under a $1.2M assessment. Long hold plus a gate that already passes.',
+   run: async function(){
+     var inl = NOOSTR.map(function(z){return "'"+z+"'";}).join(',');
+     var d = await call(SRC.dav_parcels.url, {
+       where:'Zoning IN ('+inl+") AND SalePrice > 20000 AND TotlAppr > 150000 AND TotlAppr < 1200000 AND OwnDate < DATE '2012-01-01'",
+       outFields:'PropAddr,Zoning,SalePrice,OwnDate,TotlAppr,OwnCity,PropCity,LUDesc',
+       orderByFields:'OwnDate ASC', resultRecordCount:12, returnGeometry:'false'});
+     var r = d.features.map(function(f){return f.attributes;});
+     bump('rows', r.length);
+     return table(r, [
+       ['Address',function(a){return (a.PropAddr||'—').slice(0,20);}],
+       ['Zone',function(a){return a.Zoning||'—';}],
+       ['Paid',function(a){return money(a.SalePrice);}],
+       ['Year',function(a){return d8(a.OwnDate).slice(0,4);}],
+       ['Assessed',function(a){return money(a.TotlAppr);}],
+       ['Ratio',function(a){
+          return (a.SalePrice>1000 && a.TotlAppr) ? (a.TotlAppr/a.SalePrice).toFixed(1)+'x' : '—';}],
+       ['Absentee',function(a){
+          var o=(a.OwnCity||'').toUpperCase().trim(), p=(a.PropCity||'').toUpperCase().trim();
+          return (o&&p&&o!==p) ? 'YES' : '';}]
+     ]);
+   }},
+  {id:'c3', title:'Permit velocity — trailing 90 days',
+   desc:'Permit count and total construction cost by type. Weighting by dollars, not counts, keeps twenty water heaters from outranking one project.',
+   run: async function(){
+     var d = await call(SRC.dav_permits.url, {
+       where:"Date_Issued > CURRENT_TIMESTAMP - INTERVAL '90' DAY",
+       outFields:'Permit_Type_Description,Const_Cost', resultRecordCount:2000, returnGeometry:'false'});
+     var agg = {};
+     d.features.forEach(function(f){
+       var a=f.attributes, t=(a.Permit_Type_Description||'—').slice(0,26);
+       agg[t] = agg[t] || {n:0,c:0};
+       agg[t].n++; agg[t].c += (a.Const_Cost||0);
+     });
+     bump('rows', d.features.length);
+     var rows = Object.keys(agg).map(function(k){
+       return {t:k, n:agg[k].n, c:agg[k].c}; })
+       .sort(function(a,b){return b.c-a.c;}).slice(0,12);
+     return table(rows, [['Permit type',function(r){return r.t;}],
+                         ['Count',function(r){return r.n.toLocaleString();}],
+                         ['Total cost',function(r){return money(r.c);}]])
+       + '<p style="margin:.6rem 0 0;font-size:.75rem;color:#5A5F55">Sampled '
+       + d.features.length.toLocaleString() + ' permits (2,000-row service cap).</p>';
+   }},
+  {id:'c4', title:'Rezoning history — diff two snapshots',
+   desc:'Compare the current zoning layer against the Nov 2013 snapshot to count districts that changed. This is the real input for the heat map.',
+   run: async function(){
+     var now = await call(SRC.ruth_zoning.url, {
+       where:'1=1', outFields:'SubZoning', resultRecordCount:2000, returnGeometry:'false'});
+     var then = await call(SRC.ruth_zoning_2013.url, {
+       where:'1=1', outFields:'SubZoning', resultRecordCount:2000, returnGeometry:'false'});
+     function tally(fs){ var c={}; fs.forEach(function(f){
+       var z=f.attributes.SubZoning||'—'; c[z]=(c[z]||0)+1; }); return c; }
+     var A = tally(now.features), B = tally(then.features);
+     bump('rows', now.features.length + then.features.length);
+     var keys = Object.keys(A).concat(Object.keys(B))
+       .filter(function(v,i,s){return s.indexOf(v)===i;});
+     var rows = keys.map(function(k){
+       return {z:k, a:A[k]||0, b:B[k]||0, d:(A[k]||0)-(B[k]||0)}; })
+       .filter(function(r){return r.d !== 0;})
+       .sort(function(x,y){return Math.abs(y.d)-Math.abs(x.d);}).slice(0,14);
+     return table(rows, [['District',function(r){return r.z;}],
+                         ['2013',function(r){return r.b.toLocaleString();}],
+                         ['Now',function(r){return r.a.toLocaleString();}],
+                         ['Change',function(r){return (r.d>0?'+':'')+r.d;}]])
+       + '<p style="margin:.6rem 0 0;font-size:.75rem;color:#5A5F55">'
+       + 'Polygon-count deltas, not parcel-level changes — a true diff needs geometry. '
+       + 'Directionally this is what districts are growing.</p>';
+   }}
+];
+
+function mountRunners(hostId, defs){
+  var g = document.getElementById(hostId);
+  defs.forEach(function(d){
+    var el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = '<h3>'+d.title+'</h3><p class="why">'+d.desc+'</p>'
+      + '<div class="row"><button class="go" data-r="'+d.id+'">Run</button></div>'
+      + '<div class="res" id="r-'+d.id+'"></div>';
+    g.appendChild(el);
+  });
+  g.addEventListener('click', async function(e){
+    var b = e.target.closest('button[data-r]'); if(!b) return;
+    var def = defs.filter(function(x){return x.id===b.dataset.r;})[0];
+    b.disabled = true;
+    setRes('r-'+def.id, 'Running…', 'run');
+    log('RUN    ' + def.title);
+    try{
+      var out = await def.run();
+      setHTML('r-'+def.id, out, 'ok');
+      log('  → done', 's');
+    }catch(err){
+      bump('err'); setRes('r-'+def.id, 'FAILED — ' + err.message, 'err');
+      log('  → FAILED: ' + err.message, 'e');
+    }
+    b.disabled = false;
+  });
+}
+mountRunners('gPull', PULLS);
+mountRunners('gCalc', CALCS);
+</script>
+</body>
+</html>

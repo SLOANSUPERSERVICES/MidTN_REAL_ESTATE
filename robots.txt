@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://sloansuperservices.github.io/MidTN_REAL_ESTATE/sitemap.xml

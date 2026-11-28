@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Middle Tennessee Investment Property Analysis | Cameron Sloan</title>
+<meta name="description" content="Free deal-analysis tools, live rezoning data and public-record signals for investment property in Rutherford and Davidson counties, Tennessee.">
+<link rel="canonical" href="https://sloansuperservices.github.io/MidTN_REAL_ESTATE/">
+<meta name="author" content="Cameron Sloan">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Middle Tennessee Deal Desk">
+<meta property="og:title" content="Engineered to your targets — Middle Tennessee investment real estate">
+<meta property="og:description" content="Free deal-analysis tools, live rezoning data and public-record signals for investors in Rutherford and Davidson counties.">
+<meta property="og:url" content="https://sloansuperservices.github.io/MidTN_REAL_ESTATE/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Middle Tennessee Deal Desk">
+<meta name="twitter:description" content="Deal-analysis tools, live rezoning data and public-record signals for Middle Tennessee investors.">
+
+<meta name="geo.region" content="US-TN">
+<meta name="geo.placename" content="Murfreesboro, Tennessee">
+<meta name="geo.position" content="35.8456;-86.3903">
+<meta name="ICBM" content="35.8456, -86.3903">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","@id":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#agent","name":"Cameron Sloan","description":"Investment real estate agent and former systems engineer serving Middle Tennessee. Short-term rental, rent-by-room and commercial property analysis.","url":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/","telephone":"+1-615-293-3438","email":"cameron_sloan@outlook.com","address":{"@type":"PostalAddress","streetAddress":"2630 Memorial Blvd","addressLocality":"Murfreesboro","addressRegion":"TN","postalCode":"37129","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":35.8456,"longitude":-86.3903},"parentOrganization":{"@type":"RealEstateAgent","name":"EXIT Realty Bob Lamb & Associates"},"areaServed":[{"@type":"City","name":"Murfreesboro"},{"@type":"City","name":"Nashville"},{"@type":"City","name":"Smyrna"},{"@type":"City","name":"La Vergne"},{"@type":"City","name":"Mount Juliet"},{"@type":"City","name":"Tullahoma"},{"@type":"AdministrativeArea","name":"Rutherford County"},{"@type":"AdministrativeArea","name":"Davidson County"},{"@type":"AdministrativeArea","name":"Williamson County"},{"@type":"AdministrativeArea","name":"Wilson County"}],"knowsAbout":["short-term rental zoning","non-owner-occupied STR permits","house hacking","rent by room","commercial master lease","property rezoning","building permits","real estate underwriting"],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"Real Estate License","identifier":"TN #355570"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#website","url":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/","name":"Middle Tennessee Deal Desk","description":"Deal analysis tools, public-record signals and rezoning data for Middle Tennessee investment property.","publisher":{"@id":"https://sloansuperservices.github.io/MidTN_REAL_ESTATE/#agent"},"inLanguage":"en-US"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   CONFIG — wire these up as the backend comes online.
+   Leave as null and forms fall back to a mailto: handoff.
+   ═══════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  // Netlify Function that writes to the Notion deal/investor DB.
+  // e.g. "/.netlify/functions/buybox"
+  BUYBOX_ENDPOINT: null,
+
+  // Market Leader lead-parse address (Admin > Lead Routing) so leads
+  // also land in the CRM. Set to null to skip.
+  CRM_PARSE_EMAIL: null,
+
+  AGENT_EMAIL: "cameron_sloan@outlook.com",
+  AGENT_PHONE: "615-293-3438"
+};
+
+</script>
+
+<style>
+/* ───────────────────────────────────────────────────────────────
+   TOKENS
+   Palette: surveyor's vellum + deep ledger green + oxide annotation red.
+   Drawn from the material world of the subject — plat drawings,
+   deed books, and green-bar accounting stock.
+   ─────────────────────────────────────────────────────────────── */
+:root{
+  --vellum:#E9E7DE;
+  --vellum-deep:#DEDBCF;
+  --ledger:#22392F;
+  --ledger-lift:#2C4A3D;
+  --ink:#1A1D18;
+  --ink-soft:#5A5F55;
+  --rule:#B9B6A7;
+  --oxide:#A03428;
+  --sheet:#F5F4EF;
+
+  --fs-display:clamp(2.5rem,6.2vw,5rem);
+  --fs-h2:clamp(1.5rem,3vw,2.25rem);
+  --maxw:1180px;
+  --pad:clamp(1.25rem,4vw,3rem);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+body{
+  background:var(--vellum);
+  color:var(--ink);
+  font-family:'Archivo',system-ui,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--oxide);outline-offset:3px}
+
+/* ── COMPLIANCE BAR ────────────────────────────────────────── */
+.licbar{
+  background:var(--ink);color:var(--vellum);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.63rem;letter-spacing:.09em;text-transform:uppercase;
+  padding:.55rem 0;
+}
+.licbar .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between}
+.licbar span{opacity:.82}
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.hero{
+  background:var(--ledger);color:var(--sheet);
+  padding-block:clamp(3.5rem,9vw,6.5rem);
+  position:relative;overflow:hidden;
+}
+.hero::before{ /* plat grid */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+  background-image:linear-gradient(rgba(233,231,222,.5) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(233,231,222,.5) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.hero .wrap{position:relative}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:#9DBFAE;margin-bottom:1.4rem;
+}
+.hero h1{
+  font-family:'Archivo',sans-serif;font-weight:800;
+  font-size:var(--fs-display);line-height:.98;letter-spacing:-.035em;
+  max-width:16ch;
+}
+.hero h1 em{
+  font-family:'Newsreader',serif;font-style:italic;font-weight:400;
+  letter-spacing:-.01em;color:#D9C89A;
+}
+.hero .lede{
+  font-family:'Newsreader',serif;font-size:clamp(1.05rem,2vw,1.35rem);
+  line-height:1.55;max-width:52ch;margin-top:1.6rem;color:#D6DED8;
+}
+
+/* record of credentials — a survey legend, not a stat row */
+.legend{
+  margin-top:2.8rem;border-top:1px solid rgba(233,231,222,.28);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+}
+.legend div{
+  padding:1.1rem 1.2rem 1.1rem 0;
+  border-right:1px solid rgba(233,231,222,.16);
+}
+.legend div:last-child{border-right:none}
+.legend dt{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  letter-spacing:.14em;text-transform:uppercase;color:#8FB09F;
+}
+.legend dd{font-size:.94rem;margin-top:.4rem;line-height:1.4;color:#EAF0EC}
+
+/* ── SECTIONS ──────────────────────────────────────────────── */
+.band{padding-block:clamp(3rem,7vw,5.5rem)}
+.band-sheet{background:var(--sheet)}
+.sechead{display:flex;align-items:baseline;gap:1rem;margin-bottom:.6rem}
+.sechead h2{
+  font-weight:700;font-size:var(--fs-h2);letter-spacing:-.025em;line-height:1.1;
+}
+.sechead .tag{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--oxide);white-space:nowrap;
+}
+.secsub{color:var(--ink-soft);max-width:60ch;margin-bottom:2.2rem;font-size:.97rem}
+
+/* ── SIGNATURE: THE UNDERWRITING SHEET ─────────────────────── */
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--ink);margin-bottom:0}
+.tab{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.09em;
+  text-transform:uppercase;padding:.85rem 1.35rem;background:transparent;
+  border:1px solid var(--rule);border-bottom:none;margin-right:-1px;
+  cursor:pointer;color:var(--ink-soft);transition:background .15s,color .15s;
+}
+.tab:hover{background:var(--vellum-deep)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+
+.sheet{
+  border:2px solid var(--ink);border-top:none;background:var(--sheet);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+}
+@media (max-width:820px){.sheet{grid-template-columns:1fr}}
+
+.sheet-in{padding:clamp(1.25rem,3vw,2rem);border-right:1px solid var(--rule)}
+@media (max-width:820px){.sheet-in{border-right:none;border-bottom:1px solid var(--rule)}}
+.sheet-out{padding:clamp(1.25rem,3vw,2rem);background:var(--vellum)}
+
+.panel-title{
+  font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-soft);
+  padding-bottom:.55rem;border-bottom:1px solid var(--rule);margin-bottom:1.1rem;
+}
+
+.fld{margin-bottom:.85rem}
+.fld label{
+  display:block;font-size:.76rem;font-weight:500;
+  color:var(--ink-soft);margin-bottom:.25rem;
+}
+.fld input,.fld select{
+  width:100%;font-family:'JetBrains Mono',monospace;font-size:.9rem;
+  padding:.5rem .6rem;background:#fff;color:var(--ink);
+  border:1px solid var(--rule);border-radius:0;
+}
+.fld input:focus,.fld select:focus{border-color:var(--ink)}
+.fld-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+@media (max-width:420px){.fld-row{grid-template-columns:1fr}}
+
+/* ledger output rows */
+.led{width:100%;border-collapse:collapse}
+.led tr{border-bottom:1px solid var(--rule)}
+.led tr:nth-child(even){background:rgba(34,57,47,.035)}
+.led th{
+  text-align:left;font-family:'Archivo',sans-serif;font-weight:500;
+  font-size:.82rem;color:var(--ink-soft);padding:.5rem .3rem .5rem 0;
+}
+.led td{
+  text-align:right;font-family:'JetBrains Mono',monospace;
+  font-size:.94rem;font-weight:500;padding:.5rem 0;white-space:nowrap;
+}
+.led tr.key{border-bottom:2px solid var(--ink);border-top:2px solid var(--ink);background:transparent}
+.led tr.key th{font-weight:700;color:var(--ink);font-size:.88rem}
+.led tr.key td{font-size:1.15rem;font-weight:700}
+.pos{color:#1F5C42}
+.neg{color:var(--oxide)}
+
+/* surveyor's red annotation */
+.annot{
+  margin-top:1.4rem;border-left:2px solid var(--oxide);
+  padding:.7rem 0 .7rem .9rem;
+  font-family:'Newsreader',serif;font-size:.95rem;line-height:1.5;
+  color:var(--ink);
+}
+.annot b{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--oxide);
+  display:block;margin-bottom:.3rem;
+}
+
+.gate{
+  margin-top:1.1rem;font-size:.74rem;color:var(--ink-soft);
+  border-top:1px dashed var(--rule);padding-top:.8rem;
+}
+
+/* ── SUBMARKETS ────────────────────────────────────────────── */
+.mkts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0;border:1px solid var(--rule)}
+.mkt{padding:1.4rem;border-right:1px solid var(--rule);background:var(--sheet)}
+.mkt:last-child{border-right:none}
+@media (max-width:700px){.mkt{border-right:none;border-bottom:1px solid var(--rule)}}
+.mkt h3{font-size:1.02rem;font-weight:700;letter-spacing:-.015em}
+.mkt .co{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oxide);margin-bottom:.35rem}
+.mkt p{font-size:.85rem;color:var(--ink-soft);margin-top:.5rem;line-height:1.5}
+.mkt .thesis{font-family:'Newsreader',serif;font-style:italic;font-size:.9rem;color:var(--ink);margin-top:.7rem;border-top:1px solid var(--rule);padding-top:.6rem}
+
+/* ── BUY BOX ───────────────────────────────────────────────── */
+.buybox{background:var(--ledger);color:var(--sheet)}
+.buybox .sechead h2{color:var(--sheet)}
+.buybox .secsub{color:#B9CBC1}
+.buybox .sechead .tag{color:#D9C89A}
+.bb-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem}
+@media (max-width:700px){.bb-grid{grid-template-columns:1fr}}
+.buybox label{color:#B9CBC1;font-size:.76rem;font-weight:500;display:block;margin-bottom:.25rem}
+.buybox input,.buybox select,.buybox textarea{
+  width:100%;font-family:'JetBrains Mono',monospace;font-size:.88rem;
+  padding:.55rem .65rem;background:rgba(245,244,239,.06);color:var(--sheet);
+  border:1px solid rgba(233,231,222,.3);border-radius:0;
+}
+.buybox input:focus,.buybox select:focus,.buybox textarea:focus{border-color:#D9C89A;background:rgba(245,244,239,.11)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.15rem}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{
+  display:block;font-family:'JetBrains Mono',monospace;font-size:.68rem;
+  letter-spacing:.05em;padding:.45rem .75rem;cursor:pointer;
+  border:1px solid rgba(233,231,222,.3);color:#B9CBC1;transition:.15s;
+}
+.chip input:checked+span{background:#D9C89A;color:var(--ledger);border-color:#D9C89A;font-weight:700}
+.chip input:focus-visible+span{outline:2.5px solid #D9C89A;outline-offset:2px}
+
+.consent{
+  margin-top:1.6rem;font-size:.7rem;line-height:1.55;color:#9DB3A7;
+  border-top:1px solid rgba(233,231,222,.2);padding-top:1rem;
+}
+.consent label{display:flex;gap:.6rem;align-items:flex-start;color:#9DB3A7;font-size:.7rem;margin-bottom:.7rem}
+.consent input[type=checkbox]{width:auto;flex:none;margin-top:.15rem;accent-color:#D9C89A}
+
+.btn{
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;
+  letter-spacing:.11em;text-transform:uppercase;
+  padding:.95rem 2rem;background:#D9C89A;color:var(--ledger);
+  border:none;cursor:pointer;transition:.15s;
+}
+.btn:hover{background:#E8DAB4}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.formmsg{margin-top:.9rem;font-size:.82rem;font-family:'JetBrains Mono',monospace}
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+footer{background:var(--ink);color:#A8ACA3;padding-block:2.75rem;font-size:.76rem;line-height:1.65}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.8rem;margin-bottom:1.8rem}
+footer strong{color:var(--vellum);font-size:.86rem;display:block;margin-bottom:.4rem}
+footer a{color:#C6CAC0}
+.legal{border-top:1px solid rgba(233,231,222,.16);padding-top:1.3rem;font-size:.68rem;color:#7E837A}
+.legal p{margin-bottom:.55rem}
+
+/* ══ PAGE NAV ══ */
+.pagenav{position:sticky;top:0;z-index:50;background:var(--ledger);
+  border-bottom:1px solid rgba(255,255,255,.14)}
+.pagenav .wrap{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.pagenav .wrap::-webkit-scrollbar{display:none}
+.pnav{flex:0 0 auto;appearance:none;background:none;border:0;cursor:pointer;
+  color:rgba(255,255,255,.62);font:600 .78rem/1 ui-sans-serif,system-ui;
+  letter-spacing:.09em;text-transform:uppercase;padding:1.05rem 1.35rem;
+  border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.pnav:hover{color:rgba(255,255,255,.9)}
+.pnav[aria-selected="true"]{color:#fff;border-bottom-color:var(--oxide)}
+.view[hidden]{display:none}
+
+/* ══ DEMO BANNER ══ */
+.demobar{background:var(--oxide);color:#fff;padding:.7rem var(--pad);
+  font:600 .82rem/1.45 ui-sans-serif,system-ui;text-align:center}
+.demobar strong{font-weight:800;letter-spacing:.04em}
+
+/* ══ SIGNALS ══ */
+.sigfilter{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.6rem}
+.sigchip{appearance:none;cursor:pointer;background:transparent;
+  border:1px solid var(--rule);border-radius:2px;color:var(--ink-soft);
+  font:600 .74rem/1 ui-sans-serif,system-ui;letter-spacing:.06em;
+  text-transform:uppercase;padding:.5rem .8rem;transition:.15s}
+.sigchip:hover{border-color:var(--ledger);color:var(--ink)}
+.sigchip[aria-pressed="true"]{background:var(--ledger);border-color:var(--ledger);color:#fff}
+.sigrow{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;
+  align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.sigrow:last-child{border-bottom:0}
+.sigsev{width:3px;align-self:stretch;border-radius:2px;background:var(--rule)}
+.sigsev.hi{background:var(--oxide)}
+.sigsev.md{background:#B8860B}
+.sigsev.lo{background:var(--ledger-lift)}
+.sigmeta{font:600 .68rem/1 ui-sans-serif,system-ui;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft);margin:0 0 .4rem}
+.sigttl{font:600 1.02rem/1.35 ui-serif,Georgia,serif;margin:0 0 .35rem;color:var(--ink)}
+.sigtake{font-size:.9rem;line-height:1.55;color:var(--ink-soft);margin:.5rem 0 0;
+  padding-left:.8rem;border-left:2px solid var(--oxide)}
+.sigtake b{color:var(--ink);font-weight:700}
+.sigdist{font:700 .72rem/1 ui-sans-serif,system-ui;color:var(--ink-soft);
+  white-space:nowrap;padding-top:.15rem}
+
+/* ══ MAP ══ */
+.maplay{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:900px){.maplay{grid-template-columns:1fr 290px}}
+.mapbox{position:relative;background:var(--sheet);border:1px solid var(--rule);
+  border-radius:3px;overflow:hidden}
+.mapsvg{display:block;width:100%;height:auto}
+.mapctl{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;
+  padding:1.2rem;align-self:start}
+.ctlgrp{margin:0 0 1.4rem}
+.ctlgrp:last-child{margin-bottom:0}
+.ctllab{font:700 .7rem/1 ui-sans-serif,system-ui;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-soft);margin:0 0 .6rem;display:block}
+.ctlsel{width:100%;font:inherit;font-size:.88rem;padding:.55rem .6rem;
+  border:1px solid var(--rule);border-radius:2px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
+.ctlval{font:800 1.5rem/1 ui-sans-serif,system-ui;color:var(--ledger)}
+.ctlval small{font:600 .72rem/1 ui-sans-serif,system-ui;color:var(--ink-soft);
+  letter-spacing:.06em;text-transform:uppercase}
+.ramp{display:flex;height:10px;border-radius:2px;overflow:hidden;margin:.55rem 0 .3rem}
+.ramp i{flex:1}
+.rampx{display:flex;justify-content:space-between;
+  font:600 .64rem/1 ui-sans-serif,system-ui;color:var(--ink-soft);
+  letter-spacing:.05em;text-transform:uppercase}
+.keyrow{display:flex;align-items:center;gap:.55rem;font-size:.8rem;
+  color:var(--ink-soft);margin:.45rem 0}
+.keysw{width:13px;height:13px;border-radius:2px;flex:0 0 auto;border:1px solid rgba(0,0,0,.15)}
+.mapstat{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.3rem;
+  padding-top:1.2rem;border-top:1px solid var(--rule)}
+.mapstat div{min-width:0}
+.mapstat dt{font:700 .64rem/1 ui-sans-serif,system-ui;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft);margin:0 0 .25rem}
+.mapstat dd{margin:0;font:800 1.15rem/1 ui-sans-serif,system-ui;color:var(--ledger)}
+.cell{cursor:pointer;transition:opacity .12s}
+.cell:hover{opacity:.72}
+.roadlbl{font:600 8px/1 ui-sans-serif,system-ui;fill:var(--ink-soft);
+  letter-spacing:.06em;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ledger);color:#fff;
+  padding:.6rem .75rem;border-radius:3px;font-size:.78rem;line-height:1.5;
+  max-width:230px;opacity:0;transition:opacity .12s;z-index:5}
+.tip.on{opacity:1}
+.tip b{display:block;font-size:.84rem;margin-bottom:.25rem}
+.tip span{color:rgba(255,255,255,.72)}
+.weights{margin-top:1.6rem;font-size:.85rem}
+.weights table{width:100%;border-collapse:collapse}
+.weights td{padding:.4rem 0;border-bottom:1px solid var(--rule);color:var(--ink-soft)}
+.weights td:last-child{text-align:right;font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+
+/* ══ PODCAST ══ */
+.eplist{margin-top:1.8rem}
+.ep{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;padding:1.3rem 0;
+  border-bottom:1px solid var(--rule);align-items:start}
+.epno{font:800 1.7rem/1 ui-sans-serif,system-ui;color:var(--rule);
+  font-variant-numeric:tabular-nums}
+.epttl{font:600 1.08rem/1.35 ui-serif,Georgia,serif;margin:0 0 .3rem}
+.epmeta{font:600 .68rem/1 ui-sans-serif,system-ui;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft);margin:0 0 .55rem}
+.epsum{font-size:.9rem;line-height:1.6;color:var(--ink-soft);margin:0}
+.epsum ul{margin:.5rem 0 0;padding-left:1.1rem}
+.epsum li{margin:.2rem 0}
+.subrow{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.subbtn{display:inline-block;border:1px solid var(--rule);border-radius:2px;
+  padding:.6rem .95rem;font:600 .78rem/1 ui-sans-serif,system-ui;
+  color:var(--ink);text-decoration:none;transition:.15s}
+.subbtn:hover{border-color:var(--ledger);background:var(--ledger);color:#fff}
+
+/* ══ KEYWORD THEMES ══ */
+.themegrid{display:grid;gap:1.1rem;grid-template-columns:1fr;margin-top:1.6rem}
+@media(min-width:760px){.themegrid{grid-template-columns:1fr 1fr}}
+.theme{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:1.2rem}
+.theme h3{font:600 1rem/1.3 ui-serif,Georgia,serif;margin:0 0 .2rem}
+.theme .w{font:600 .66rem/1 ui-sans-serif,system-ui;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.kw{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem}
+.kw span{font:600 .72rem/1 ui-sans-serif,system-ui;padding:.32rem .5rem;
+  border-radius:2px;background:rgba(34,57,47,.08);color:var(--ledger)}
+.kw span.neg{background:rgba(160,52,40,.1);color:var(--oxide)}
+.note{background:rgba(160,52,40,.07);border-left:3px solid var(--oxide);
+  padding:1rem 1.1rem;margin:1.4rem 0 0;font-size:.9rem;line-height:1.6}
+.note b{display:block;margin-bottom:.3rem;color:var(--oxide);
+  font:700 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.08em;text-transform:uppercase}
+
+
+/* ══ DESKS ══ */
+.deskbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2rem}
+.deskbtn{appearance:none;cursor:pointer;background:transparent;
+  border:1px solid var(--rule);border-radius:2px;color:var(--ink-soft);
+  font:600 .74rem/1 ui-sans-serif,system-ui;letter-spacing:.06em;
+  text-transform:uppercase;padding:.55rem .85rem;transition:.15s}
+.deskbtn:hover{border-color:var(--ledger);color:var(--ink)}
+.deskbtn[aria-pressed="true"]{background:var(--ledger);border-color:var(--ledger);color:#fff}
+.col{border-top:2px solid var(--ledger);padding-top:1.4rem;margin-bottom:3rem}
+.col[hidden]{display:none}
+.colhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.7rem;margin:0 0 .3rem}
+.colname{font:800 .74rem/1 ui-sans-serif,system-ui;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--oxide)}
+.coldate{font:600 .7rem/1 ui-sans-serif,system-ui;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.colttl{font:600 clamp(1.35rem,3vw,1.85rem)/1.25 ui-serif,Georgia,serif;
+  margin:.1rem 0 1rem;max-width:38ch}
+.colbody{max-width:64ch}
+.colbody p{font-size:.97rem;line-height:1.72;margin:0 0 1.05rem;color:var(--ink)}
+.colbody h4{font:700 .72rem/1 ui-sans-serif,system-ui;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);margin:1.9rem 0 .7rem}
+.colbody b{font-weight:700}
+.colbody .num{font-variant-numeric:tabular-nums}
+.pull{border-left:3px solid var(--oxide);padding:.15rem 0 .15rem 1rem;
+  margin:1.4rem 0;font:600 1.05rem/1.55 ui-serif,Georgia,serif;color:var(--ink)}
+.deskfoot{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--rule);
+  font-size:.8rem;line-height:1.6;color:var(--ink-soft)}
+.dtable{width:100%;border-collapse:collapse;margin:1.1rem 0;font-size:.88rem}
+.dtable th{text-align:left;font:700 .66rem/1 ui-sans-serif,system-ui;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
+  padding:0 0 .5rem;border-bottom:1px solid var(--rule)}
+.dtable td{padding:.5rem 0;border-bottom:1px solid var(--rule);color:var(--ink)}
+.dtable td:last-child,.dtable th:last-child{text-align:right;
+  font-variant-numeric:tabular-nums}
+
+</style>
+</head>
+<body>
+
+<!-- ══ TREC / brokerage compliance bar ══ -->
+<div class="licbar">
+  <div class="wrap">
+    <span>Cameron Sloan &nbsp;·&nbsp; TN Lic. #355570</span>
+    <span>EXIT Realty Bob Lamb &amp; Associates &nbsp;·&nbsp; Independent Member Broker</span>
+    <span>Murfreesboro, TN</span>
+  </div>
+</div>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Investment Real Estate · Middle Tennessee</p>
+    <h1>Engineered to your targets. <em>Real estate investing, run like a system.</em></h1>
+    <p class="lede" style="font-weight:600;color:var(--ink)">I don't just list investment property &mdash; I operate it.</p>
+    <p class="lede">Twelve years as a systems engineer, applied to Middle Tennessee real estate. House hacking, master-leased commercial, and a short-term rental company I built and ran myself, across Rutherford, Davidson, Williamson and Wilson counties. Run your numbers below on the same models I use on my own deals.</p>
+
+    <dl class="legend">
+      <div><dt>Started</dt><dd>House hack — bought, renovated, leased by the room</dd></div>
+      <div><dt>Then</dt><dd>Master leasing commercial properties</dd></div>
+      <div><dt>Built</dt><dd>Short-term rental operating company</dd></div>
+      <div><dt>Background</dt><dd>B.S. + M.S. engineering, MTSU · 12 yrs in the field</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="pagenav" aria-label="Sections">
+  <div class="wrap">
+    <button class="pnav" role="tab" aria-selected="true"  data-v="desk">Run the numbers</button>
+    <button class="pnav" role="tab" aria-selected="false" data-v="signals">Signals</button>
+    <button class="pnav" role="tab" aria-selected="false" data-v="map">Rezoning map</button>
+    <button class="pnav" role="tab" aria-selected="false" data-v="desks">Desks</button>
+    <button class="pnav" role="tab" aria-selected="false" data-v="blog">Blog</button>
+    <button class="pnav" role="tab" aria-selected="false" data-v="pod">Podcast</button>
+  </div>
+</nav>
+
+<div class="view" id="v-desk">
+
+<!-- ══ SIGNATURE: DEAL MODELS ══ -->
+<section class="band" id="desk">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Run the numbers</h2>
+      <span class="tag">Live · No signup</span>
+    </div>
+    <p class="secsub">Three models, matching the three ways money actually gets made here. Change any input and the pro forma recomputes. Nothing is stored and nothing is emailed to you.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true"  data-m="str">Short-term rental</button>
+      <button class="tab" role="tab" aria-selected="false" data-m="room">Rent by room</button>
+      <button class="tab" role="tab" aria-selected="false" data-m="comm">Commercial / master lease</button>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-in">
+        <p class="panel-title" id="inTitle">Assumptions</p>
+        <div id="inputs"></div>
+      </div>
+      <div class="sheet-out">
+        <p class="panel-title">Pro forma — annual</p>
+        <table class="led"><tbody id="out"></tbody></table>
+        <div class="annot" id="annot"></div>
+        <p class="gate" id="gate"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SUBMARKETS ══ -->
+<section class="band band-sheet">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Where I actually work</h2>
+      <span class="tag">Four counties</span>
+    </div>
+    <p class="secsub">Each of these behaves differently. Treating Middle Tennessee as one market is the fastest way to overpay.</p>
+
+    <div class="mkts">
+      <div class="mkt">
+        <p class="co">Rutherford</p>
+        <h3>Murfreesboro / Smyrna</h3>
+        <p>MTSU drives a rent-by-room market most investors underwrite as ordinary single-family. Industrial and flex along the Memorial and Church corridors.</p>
+        <p class="thesis">Rent-by-room and adaptive reuse.</p>
+      </div>
+      <div class="mkt">
+        <p class="co">Davidson</p>
+        <h3>Nashville</h3>
+        <p>Short-term rental economics live or die on permit eligibility, which is set by zoning and owner-occupancy — not by the listing photos.</p>
+        <p class="thesis">Permit first, pro forma second.</p>
+      </div>
+      <div class="mkt">
+        <p class="co">Williamson</p>
+        <h3>Franklin / Brentwood</h3>
+        <p>Compressed cap rates and long holds. Value shows up in lease structure and rollover timing more than in going-in yield.</p>
+        <p class="thesis">Underwrite the lease, not the building.</p>
+      </div>
+      <div class="mkt">
+        <p class="co">Wilson</p>
+        <h3>Mt. Juliet / Lebanon</h3>
+        <p>Rooftop growth ahead of commercial services. Permit velocity in a half-mile radius is the leading indicator worth watching.</p>
+        <p class="thesis">Buy in front of the permits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /v-desk -->
+
+
+<!-- ══════════ SIGNALS ══════════ -->
+<div class="view" id="v-signals" hidden>
+<section class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Signals</h2>
+      <span class="tag">Public record · Updated daily</span>
+    </div>
+    <p class="secsub">Rezoning applications, permit activity, deed transfers and distress filings across Rutherford, Davidson, Wilson and Williamson counties. Everything here comes from public records — Register of Deeds, Assessor, Metro Open Data, and published planning commission agendas. Free, no signup, no email required.</p>
+
+    <div class="sigfilter" id="sigFilter"></div>
+    <div id="sigList"></div>
+
+    <div class="note">
+      <b>Why this is free</b>
+      This data is public and you can pull it yourself. Most investors don't, because it lives across a dozen county portals in a dozen formats. What I add is the aggregation and the commentary — and the commentary is where I'd rather be judged.
+    </div>
+  </div>
+</section>
+
+<section class="band band-sheet">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>What I search for</h2>
+      <span class="tag">Scoring vocabulary</span>
+    </div>
+    <p class="secsub">Every listing that comes through gets scored against these themes. Published openly — the value isn't the list, it's that the weights get tuned against deals that actually closed.</p>
+    <div class="themegrid" id="themeGrid"></div>
+
+    <div class="note">
+      <b>The Nashville permit trap</b>
+      A Davidson County listing advertising that a short-term rental permit &ldquo;conveys&rdquo; is advertising something that cannot happen. Metro Code is explicit: permits are not transferable or assignable, and any ownership change cancels the permit — including a transfer from a person to an LLC. What matters is whether the parcel sits in one of the 29 zoning districts where a new non-owner-occupied permit can be issued at all. Outside those districts, no permit is available at any price.
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ══════════ REZONING MAP ══════════ -->
+<div class="view" id="v-map" hidden>
+<div class="demobar" id="srcBar" style="background:var(--ledger-lift)">
+  <strong>LIVE DATA.</strong> Built from 4,346 current City of Murfreesboro zoning polygons compared against the 3,670-polygon snapshot of 29 November 2017. Likelihood is a model estimate, not a prediction of any commission vote.
+</div>
+<section class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Rezoning likelihood — Murfreesboro</h2>
+      <span class="tag">Model surface</span>
+    </div>
+    <p class="secsub">Green is already zoned commercial. The heat scale is a model estimate of where commercial zoning is most likely to extend next, built from two measured quantities: how much commercial zoning already surrounds a cell, and how much commercial acreage has actually been added within a half mile since 2017. Drag the threshold to filter. Hover any cell for its numbers.</p>
+
+    <div class="maplay">
+      <div class="mapbox" id="mapBox">
+        <svg class="mapsvg" id="mapSvg" viewBox="0 0 600 520" role="img"
+             aria-label="Rezoning likelihood surface for Murfreesboro"></svg>
+        <div class="tip" id="mapTip"></div>
+      </div>
+
+      <div class="mapctl">
+        <div class="ctlgrp">
+          <label class="ctllab" for="mLayer">Layer</label>
+          <select class="ctlsel" id="mLayer">
+            <option value="comm">Commercial rezoning</option>
+            <option value="mf">Multifamily rezoning</option>
+            <option value="permit">Change intensity</option>
+          </select>
+        </div>
+
+        <div class="ctlgrp">
+          <label class="ctllab" for="mThresh">Minimum likelihood</label>
+          <input type="range" id="mThresh" min="0" max="95" value="0" step="5">
+          <div class="ctlval"><span id="mThreshV">0</span>%<br><small id="mShown">all cells shown</small></div>
+        </div>
+
+        <div class="ctlgrp">
+          <span class="ctllab">Scale</span>
+          <div class="ramp" id="ramp"></div>
+          <div class="rampx"><span>Low</span><span>High</span></div>
+          <div class="keyrow"><i class="keysw" style="background:#2E9E5B"></i> Already rezoned</div>
+          <div class="keyrow"><i class="keysw" style="background:#DEDBCF"></i> Below threshold</div>
+        </div>
+
+        <dl class="mapstat">
+          <div><dt>Cells shown</dt><dd id="sShown">—</dd></div>
+          <div><dt>Median</dt><dd id="sMed">—</dd></div>
+          <div><dt>Already rezoned</dt><dd id="sDone">—</dd></div>
+          <div><dt>Commercial added</dt><dd id="sTop" style="font-size:.9rem">—</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="weights">
+      <p class="ctllab" style="margin-top:1.8rem">What the estimate is built from</p>
+      <table>
+        <tr><td>Commercial zoning within &frac12; mile (measured)</td><td>62%</td></tr>
+        <tr><td>Commercial acreage added since 2017 (measured)</td><td>38%</td></tr>
+      </table>
+      <p style="font-size:.8rem;line-height:1.6;color:var(--ink-soft);margin:.8rem 0 0">Both inputs are counted directly from published zoning polygons. Traffic counts, parcel size, sewer availability and interchange proximity are not yet wired in &mdash; they are listed in the build notes as the next additions, and their absence is why this is a coarse screen rather than a parcel-level answer.</p>
+    </div>
+
+    <div class="note">
+      <b>Methodology and its limits</b>
+      Cells are a quarter-mile grid covering 1,019 populated cells across Murfreesboro; 138 are already majority-commercial. The grid is deliberately not parcel boundaries &mdash; the inputs describe corridor behaviour, and drawing them as lots would imply a precision they do not have.
+      <br><br>
+      Two data problems were found building this and are worth stating. The city&rsquo;s zoning service holds snapshots back to 2003, but layers before November 2017 store generalised districts averaging about 70 acres, while later layers store parcel-level polygons averaging about 1.5 acres. Comparing across that boundary shows roughly 3,000 rezonings in three months that never occurred, so 2017 is the oldest baseline used here. Separately, the historical layers name the district field <code>CODE</code> while current layers name it <code>SubZoning</code>; requesting the wrong one returns zero rows rather than an error.
+      <br><br>
+      Rezoning is decided by a planning commission and city council. No model predicts a vote. Treat a high score as a reason to look, never as a reason to buy, and verify any specific parcel with the Planning Department at 615-893-6114. Nothing here is a representation about any property.</div>
+  </div>
+</section>
+</div>
+
+
+<!-- ══════════ DESKS ══════════ -->
+<div class="view" id="v-desks" hidden>
+<section class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>The desks</h2>
+      <span class="tag">Weekly · Fridays</span>
+    </div>
+    <p class="secsub">Three lanes, three columns a week. Multifamily covers the 2&ndash;20 unit operator. Short-term rental leads with regulation, because the permit gate decides everything downstream of it. Development &amp; code explains the process &mdash; what a rezoning actually requires and where projects die.</p>
+
+    <div class="deskbar" id="deskBar">
+      <button class="deskbtn" aria-pressed="true"  data-d="mf">Multifamily</button>
+      <button class="deskbtn" aria-pressed="false" data-d="str">Short-term rental</button>
+      <button class="deskbtn" aria-pressed="false" data-d="dev">Development &amp; code</button>
+    </div>
+
+    <!-- ───── MULTIFAMILY ───── -->
+    <article class="col" id="c-mf">
+      <div class="colhead">
+        <span class="colname">The Multifamily Desk</span>
+        <span class="coldate">Week of August 10, 2026</span>
+      </div>
+      <h3 class="colttl">Five units on Monroe Street, and what small infill tells you about Rutherford</h3>
+      <div class="colbody">
+
+        <p>The application worth reading this month isn't a large one. It's <b>0.41 acres on Monroe Street and East Castle Street</b>, asking to move from RD and City Core Overlay to PRD &mdash; five apartment units alongside a duplex that stays. Application 2026-404.</p>
+
+        <p>Five units doesn't move a market. But this is the shape of nearly every deal a 2&ndash;20 unit operator will actually get to buy in Murfreesboro over the next few years: small parcels near the core, adding a handful of units through a planned district rather than by right. If you're waiting for a 40-unit value-add at a discount, you are waiting for something that trades between institutions before it reaches a listing.</p>
+
+        <div class="pull">Small infill is not a consolation prize in this market. It is the market.</div>
+
+        <h4>What to check on a deal like this</h4>
+
+        <p>A PRD is a negotiated district. What you get isn't defined by a table in the ordinance &mdash; it's defined by the plan the commission approves. That cuts both ways. There's room to propose something a base district wouldn't allow, and there's no guarantee you get it.</p>
+
+        <p>The practical consequence for an investor: <b>you cannot underwrite unit count until the PRD is approved.</b> A contract on a parcel contingent on rezoning is a different instrument from a contract on a parcel that's already zoned, and it should be priced differently.</p>
+
+        <h4>The basis question</h4>
+
+        <p>Before making any offer, pull the seller's last deed. Ask price divided by what they actually paid is the single most useful number you can compute for free, and it changes what "motivated" means.</p>
+
+        <table class="dtable">
+          <tr><th>Basis multiple</th><th>What it usually means</th><th>Room</th></tr>
+          <tr><td>Under 1.3&times;</td><td>Bought recently, near peak</td><td>Little</td></tr>
+          <tr><td>1.3&ndash;2.5&times;</td><td>Normal hold, some appreciation</td><td>Some</td></tr>
+          <tr><td>Over 2.5&times;</td><td>Long hold, large embedded gain</td><td>Real</td></tr>
+        </table>
+
+        <p>A seller at 1.1&times; who calls themselves motivated may be telling the truth and still be unable to discount &mdash; they may not clear the note. A seller at 3&times; can take a haircut and still book a win. Same word, opposite negotiation.</p>
+
+        <h4>The rent-by-room read</h4>
+
+        <p>For anything within reach of MTSU, the number that decides the strategy is not square footage. It's <b>baths divided by bedrooms</b>. A 5BR/1BA is a bad rent-by-room asset at any price &mdash; one bathroom is the constraint the whole property runs through. A 4BR/3BA works. Under 0.5 is a pass regardless of how the price per square foot looks.</p>
+
+        <p>Adding a bath is often the highest-return renovation available on these properties, and it's rarely priced into the ask.</p>
+
+        <h4>Before you offer</h4>
+
+        <p>Pull the deed for basis. Confirm the zoning district from the city, not the listing. If a rezoning is required, ask the Planning Department what stage the application is at &mdash; 615-893-6114. And walk the bathroom count.</p>
+      </div>
+      <p class="deskfoot">The Multifamily Desk &middot; Compiled from Murfreesboro Planning Commission public hearing notices and public records, and reviewed by Cameron Sloan, TN Lic. #355570. Application details as published by the City of Murfreesboro; verify current status with the Planning Department. Nothing here is investment advice or a representation about any specific property.</p>
+    </article>
+
+    <!-- ───── STR ───── -->
+    <article class="col" id="c-str" hidden>
+      <div class="colhead">
+        <span class="colname">The Short-Term Rental Desk</span>
+        <span class="coldate">Week of August 10, 2026</span>
+      </div>
+      <h3 class="colttl">The permit does not convey. It has never conveyed.</h3>
+      <div class="colbody">
+
+        <p>A listing crossed the desk this week advertising that its short-term rental permit conveys to the buyer. In Davidson County, that is not a thing that can happen, and a buyer who underwrites on it has underwritten a property that may never legally operate.</p>
+
+        <p>Metro Code is unambiguous. A short-term rental permit <b>is not transferable or assignable</b> to another person or another address. Any change in ownership cancels it. That includes transferring the property from yourself to your own LLC &mdash; a step plenty of investors take at closing without realising it terminates the permit.</p>
+
+        <div class="pull">There is no such thing as buying a Nashville STR permit. You can only buy a property where a new one might be issued to you.</div>
+
+        <h4>The gate check</h4>
+
+        <p>The question is never "does this property have a permit." It's <b>"can a permit be issued to me at this address."</b> For non-owner-occupied, the answer is determined by zoning district, and the list is finite.</p>
+
+        <p>New NOOSTR permits are available as a use permitted with conditions in: MUN and MUN-A, MUL and MUL-A, MUG and MUG-A, MUI and MUI-A, OG, OR20 through OR40-A, ORI and ORI-A, CN and CN-A, CL and CL-A, CS and CS-A, CA, CF, DTC North, DTC South, DTC-West, DTC Central, SCN, SCC and SCR.</p>
+
+        <p>They are <b>not permitted in standard residential districts.</b> If the parcel isn't on that list, the pro forma is fiction no matter how good the comps look. Parcel zoning is free to look up through Metro's open data &mdash; check it before you check anything else.</p>
+
+        <h4>Four more constraints people miss</h4>
+
+        <p>Non-owner-occupied is <b>capped at four sleeping rooms.</b> A six-bedroom house does not become a six-bedroom STR.</p>
+
+        <p>Permits <b>expire after 365 days</b> and must be renewed. This is an annual operating task, not a one-time approval.</p>
+
+        <p><b>Three violations can trigger revocation.</b> If you're buying a property with an operating history, that history matters.</p>
+
+        <p>A <b>local responsible party within 25 miles</b> is required. If you're an out-of-market buyer, that's a real operating cost you need to have solved before closing, not after.</p>
+
+        <h4>Across the county line</h4>
+
+        <p>None of the above applies outside Davidson County. Rutherford, Wilson, Williamson and Coffee each set their own rules, and Murfreesboro sets its own separately from unincorporated Rutherford. Carrying Nashville logic into a Murfreesboro deal is one of the more expensive mistakes available in this market.</p>
+
+        <p>Tullahoma is further out again &mdash; a different economy anchored by Arnold and UTSI, with its own regulatory posture and a comp set that has nothing to do with Nashville.</p>
+
+        <h4>The question to ask before you offer</h4>
+
+        <p>Not "what did it gross last year." Ask: <b>what district is this parcel in, and can a permit be issued to me there.</b> Everything else is downstream of that answer.</p>
+      </div>
+      <p class="deskfoot">The Short-Term Rental Desk &middot; Compiled from Metro Nashville Codes and public records, and reviewed by Cameron Sloan, TN Lic. #355570. Regulations change; verify current requirements with Metro Codes before relying on any of this. Nothing here is legal or investment advice.</p>
+    </article>
+
+    <!-- ───── DEVELOPMENT ───── -->
+    <article class="col" id="c-dev" hidden>
+      <div class="colhead">
+        <span class="colname">The Development &amp; Code Desk</span>
+        <span class="coldate">Week of August 10, 2026</span>
+      </div>
+      <h3 class="colttl">Where Murfreesboro projects die: sewer allocation, and the order you do things in</h3>
+      <div class="colbody">
+
+        <p>Most rezoning applications that fail in Murfreesboro don't fail on the merits. They fail on sequencing &mdash; the applicant did the right things in the wrong order and lost a season.</p>
+
+        <p>Here's the order the city actually runs, and it's worth knowing before you option a parcel.</p>
+
+        <h4>The sequence</h4>
+
+        <p>It starts with a <b>due-diligence meeting</b>. This is the conceptual conversation &mdash; annexation, rezoning, general site and subdivision development. You call the Planning Department and ask for a planner. 615-893-6114. It costs nothing and it is the cheapest hour you will spend on any project.</p>
+
+        <p>Then a <b>pre-application meeting</b>, required once you're past concept. This one needs a dimensioned conceptual site plan showing structures, vehicle and pedestrian access, parking, landscaping, drainage areas and a site data table. You cannot request it until the due-diligence meeting has happened.</p>
+
+        <p>Then <b>detailed review</b>, at which plans should be <b>90&ndash;95% complete</b>. This catches people. It is not a checkpoint where you bring a sketch &mdash; you bring something nearly final, which means you've spent real engineering money before the city has told you yes.</p>
+
+        <p>Then <b>submittal</b>, on or before the Initial Submittal Date published on the Plan Review Calendar. Applications are accepted monthly. Miss the date and you wait for the next cycle.</p>
+
+        <div class="pull">Miss a monthly submittal date and you haven't lost a day. You've lost a month.</div>
+
+        <h4>Where deals die</h4>
+
+        <p>Here's the gate that catches people: <b>if a variance to the Sewer Allocation Ordinance is required, it must be granted before you submit site plans.</b> Not alongside. Before.</p>
+
+        <p>An applicant who has spent months getting plans to 90&ndash;95%, budgeted for the submittal date, and then discovers a sewer allocation variance is needed does not submit that month. Or the month after. Sewer capacity is the constraint that decides what is physically buildable on a parcel, and it is invisible from the listing, invisible from the zoning map, and invisible from the assessor's record.</p>
+
+        <p><b>Ask about sewer at the due-diligence meeting.</b> First meeting, before you have money in the ground. It is one question and it can save a year.</p>
+
+        <h4>Two bodies, not one</h4>
+
+        <p>The <b>Planning Commission</b> reviews rezonings, site plans, preliminary and final plats, and ordinance amendments. It meets at 6:00 PM in Council Chambers at City Hall, 111 W. Vine Street.</p>
+
+        <p>The <b>Board of Zoning Appeals</b> is a different body doing a different job: appeals of administrative decisions, variances, and special use permits.</p>
+
+        <p>Bringing a variance request to the Planning Commission, or a rezoning to the BZA, wastes a cycle. And unincorporated Rutherford County has its own BZA with its own rules &mdash; city and county are not interchangeable.</p>
+
+        <h4>Reading the district codes</h4>
+
+        <p>The applications in front of the commission tell you where the city is going, if you can read the shorthand.</p>
+
+        <table class="dtable">
+          <tr><th>Code</th><th>District</th></tr>
+          <tr><td>RS-10, RS-15</td><td>Single-family residential</td></tr>
+          <tr><td>RD</td><td>Residential duplex</td></tr>
+          <tr><td>RM-16</td><td>Residential multifamily</td></tr>
+          <tr><td>CL</td><td>Commercial local</td></tr>
+          <tr><td>CCO</td><td>City Core Overlay</td></tr>
+          <tr><td>PRD / PCD / PND</td><td>Planned residential / commercial / institutional</td></tr>
+        </table>
+
+        <p>The planned districts are the interesting ones. A PCD or PRD is negotiated &mdash; what's permitted is what the approved plan says, not what a table in the ordinance says. That's flexibility, and it's also uncertainty you carry until approval.</p>
+
+        <p>One pattern worth knowing: <b>rezoning can run simultaneous with annexation.</b> Land coming into the city can be zoned as it arrives. For anyone looking at parcels on the edge of the city limits, that's the mechanism &mdash; and the reason the fringe moves faster than people expect.</p>
+
+        <h4>The call to make first</h4>
+
+        <p>Planning Department, 615-893-6114, and ask for a due-diligence meeting. Bring the parcel number. Ask about sewer allocation in the first ten minutes.</p>
+      </div>
+      <p class="deskfoot">The Development &amp; Code Desk &middot; Compiled from the City of Murfreesboro Planning Department&rsquo;s published process documentation and Planning Commission notices, and reviewed by Cameron Sloan, TN Lic. #355570. Process and code change; the city&rsquo;s posted documents are reference copies and are not warranted as current. Verify everything with the Planning Department before relying on it. Nothing here is legal, engineering or investment advice.</p>
+    </article>
+
+    <div class="note">
+      <b>How these are produced</b>
+      Each desk drafts from public records &mdash; Register of Deeds transfers, assessor data, permit filings and published planning commission agendas &mdash; on a weekly schedule. Every column is read and approved by Cameron Sloan before it publishes. The desks compile; the editor is accountable.
+    </div>
+  </div>
+</section>
+</div>
+
+
+<!-- ══════════ BLOG ══════════ -->
+<div class="view" id="v-blog" hidden>
+<section class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Latest from the desks</h2>
+      <span class="tag">Weekly</span>
+    </div>
+    <p class="secsub">Each piece lives at its own address so it can be linked, shared and found in search &mdash; and so the numbers in it can be checked against the records they came from.</p>
+    <div class="eplist">
+      <div class="ep">
+        <span class="epno">01</span>
+        <div>
+          <p class="epttl"><a href="blog/permit-does-not-convey.html" style="color:inherit">The permit that doesn&rsquo;t convey, and twelve hearings that tell you where Nashville is going</a></p>
+          <p class="epmeta">Development &amp; Code &middot; August 13, 2026</p>
+          <p class="epsum">A Nashville short-term rental permit cannot transfer with the sale &mdash; and only 8.3% of Davidson County can legally host one at all.
+          <ul>
+            <li>Why &ldquo;permit conveys&rdquo; is not a thing that can happen</li>
+            <li>The August 20 BZA docket, and what the district mix says</li>
+            <li>Commercial rehab out-spent new construction by 69% last month</li>
+            <li>Rutherford sale-to-assessment ratios from 0.91&times; to 1.36&times;</li>
+          </ul></p>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:1.6rem"><a href="blog/" style="font:600 .8rem/1 ui-sans-serif,system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--ledger)">All posts &rarr;</a></p>
+  </div>
+</section>
+</div>
+
+<!-- ══════════ PODCAST ══════════ -->
+<div class="view" id="v-pod" hidden>
+<section class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>The Middle Tennessee Deal Desk</h2>
+      <span class="tag">Weekly · Fridays</span>
+    </div>
+    <p class="secsub">Twelve minutes on what moved this week: the deals worth a closer look, what the county filings signalled, and the one I passed on and why. Same data as the newsletter, said out loud.</p>
+
+    <div class="subrow">
+      <a class="subbtn" href="#" data-sub="apple">Apple Podcasts</a>
+      <a class="subbtn" href="#" data-sub="spotify">Spotify</a>
+      <a class="subbtn" href="#" data-sub="rss">RSS feed</a>
+    </div>
+
+    <div class="eplist" id="epList"></div>
+
+    <div class="note">
+      <b>Episode structure</b>
+      Every episode follows the same five beats: the week's number, three deals with the arithmetic, one regulatory item, one pass and the reason, and a listener buy box. Predictable structure is what makes a weekly show sustainable to produce and easy to skim.
+    </div>
+  </div>
+</section>
+</div>
+
+
+<!-- ══ BUY BOX ══ -->
+<section class="band buybox" id="buybox">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Send me your buy box</h2>
+      <span class="tag">Deal matching</span>
+    </div>
+    <p class="secsub">Tell me what you'd actually close on. When something crosses my desk that fits — on or off market — you hear about it before it's public. You'll also get the monthly Middle Tennessee market report and the weekly deal note.</p>
+
+    <div class="bb-grid">
+      <div><label for="f_name">Name</label><input id="f_name" autocomplete="name"></div>
+      <div><label for="f_email">Email</label><input id="f_email" type="email" autocomplete="email"></div>
+      <div><label for="f_phone">Phone</label><input id="f_phone" type="tel" autocomplete="tel"></div>
+      <div><label for="f_cap">Target return</label>
+        <select id="f_cap">
+          <option>Cash flow first</option><option>Appreciation first</option>
+          <option>Forced appreciation / value-add</option><option>1031 replacement</option>
+        </select>
+      </div>
+      <div><label for="f_min">Price floor</label><input id="f_min" inputmode="numeric" placeholder="150000"></div>
+      <div><label for="f_max">Price ceiling</label><input id="f_max" inputmode="numeric" placeholder="900000"></div>
+
+      <div style="grid-column:1/-1">
+        <label>Asset types</label>
+        <div class="chips" id="f_types">
+          <label class="chip"><input type="checkbox" value="Short-term rental"><span>Short-term rental</span></label>
+          <label class="chip"><input type="checkbox" value="Rent by room"><span>Rent by room</span></label>
+          <label class="chip"><input type="checkbox" value="Small multifamily"><span>Small multifamily</span></label>
+          <label class="chip"><input type="checkbox" value="Retail / office"><span>Retail / office</span></label>
+          <label class="chip"><input type="checkbox" value="Industrial / flex"><span>Industrial / flex</span></label>
+          <label class="chip"><input type="checkbox" value="Adaptive reuse"><span>Adaptive reuse</span></label>
+          <label class="chip"><input type="checkbox" value="Land"><span>Land</span></label>
+        </div>
+      </div>
+
+      <div style="grid-column:1/-1">
+        <label>Counties</label>
+        <div class="chips" id="f_counties">
+          <label class="chip"><input type="checkbox" value="Rutherford"><span>Rutherford</span></label>
+          <label class="chip"><input type="checkbox" value="Davidson"><span>Davidson</span></label>
+          <label class="chip"><input type="checkbox" value="Williamson"><span>Williamson</span></label>
+          <label class="chip"><input type="checkbox" value="Wilson"><span>Wilson</span></label>
+          <label class="chip"><input type="checkbox" value="Sumner"><span>Sumner</span></label>
+        </div>
+      </div>
+
+      <div style="grid-column:1/-1"><label for="f_notes">Anything else I should know</label><textarea id="f_notes" rows="3" placeholder="Financing in place, 1031 clock, partners, deal size you've done before…"></textarea></div>
+    </div>
+
+    <div class="consent">
+      <label><input type="checkbox" id="f_consent">
+        I consent to receive marketing communications from Cameron Sloan and EXIT Realty Bob Lamb &amp; Associates, including property updates, market reports and promotional materials, delivered via email, SMS/text message and/or telephone (which may use automated technology or a prerecorded/artificial voice). Message and data rates may apply. Consent is not a condition of submitting this inquiry. You may opt out at any time by replying STOP to text messages, using the unsubscribe link in emails, or contacting EXIT Realty Bob Lamb &amp; Associates.
+      </label>
+      <button class="btn" id="f_submit">Send buy box</button>
+      <p class="formmsg" id="f_msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong>Cameron Sloan</strong>
+        Sales Representative · TN License #355570<br>
+        Mobile <a href="tel:+16152933438">(615) 293-3438</a><br>
+        <a href="mailto:cameron_sloan@outlook.com">cameron_sloan@outlook.com</a>
+      </div>
+      <div>
+        <strong>EXIT Realty Bob Lamb &amp; Associates</strong>
+        Independent Member Broker<br>
+        2630 Memorial Blvd<br>
+        Murfreesboro, TN 37129<br>
+        Office <a href="tel:+16158965656">(615) 896-5656</a>
+      </div>
+      <div>
+        <strong>More</strong>
+        <a href="https://www.exitboblamb.com">Brokerage site</a><br>
+        <a href="https://cameronsloan.mastersonnetwork.com/map">Property search (IDX)</a><br>
+        <a href="https://c.exitrealty.com/c/Camslo">Digital business card</a>
+      </div>
+    </div>
+    <div class="legal">
+      <p><strong style="display:inline;color:#A8ACA3">Calculators are estimates only.</strong> Figures are generated from assumptions you enter and do not constitute an appraisal, investment advice, tax advice, or legal advice. Short-term rental income depends on permit eligibility, which varies by jurisdiction, zoning and owner-occupancy status and is not guaranteed. Consult your own CPA, attorney and lender before acquiring property.</p>
+      <p>Listing data, where displayed, is courtesy of RealTracs as distributed by MLS GRID. All data is obtained from various sources and may not have been verified by broker or MLS GRID. All information should be independently reviewed and verified for accuracy.</p>
+      <p>Equal Housing Opportunity. Each EXIT office is independently owned and operated. EXIT Realty is a registered trademark of EXIT Realty Corp. International. Not intended to solicit property already listed or under contract.</p>
+      <p>© <span id="yr"></span> Cameron Sloan · EXIT Realty Bob Lamb &amp; Associates</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ═══ formatting ═══ */
+const $ = id => document.getElementById(id);
+const usd = n => (n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString();
+const pct = n => (isFinite(n)? n.toFixed(2) : '—')+'%';
+const x2  = n => (isFinite(n)? n.toFixed(2) : '—')+'×';
+const num = v => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return isFinite(n)?n:0; };
+
+/* Standard amortizing payment. r = annual %, yrs = term. */
+function pmt(principal, ratePct, yrs){
+  if(principal<=0||yrs<=0) return 0;
+  const r = ratePct/100/12, n = yrs*12;
+  if(r===0) return principal/n;
+  return principal * (r*Math.pow(1+r,n)) / (Math.pow(1+r,n)-1);
+}
+
+/* ═══ MODEL DEFINITIONS ═══ */
+const MODELS = {
+
+str:{
+  title:'Short-term rental — assumptions',
+  fields:[
+    ['price','Purchase price','450000','row'],
+    ['down','Down payment %','25','row'],
+    ['rate','Interest rate %','7.0','row'],
+    ['term','Term (yrs)','30','row'],
+    ['furnish','Furnishing + setup','35000','row'],
+    ['close','Closing costs','9000','row'],
+    ['adr','Average daily rate','245','row'],
+    ['occ','Occupancy %','62','row'],
+    ['clean','Cleaning fee / turn','145','row'],
+    ['cleancost','Cleaning cost / turn','110','row'],
+    ['los','Avg length of stay (nights)','2.6','row'],
+    ['mgmt','Management %','0','row'],
+    ['tax','Property tax / yr','3600','row'],
+    ['ins','Insurance / yr','2800','row'],
+    ['util','Utilities + internet / yr','4800','row'],
+    ['hoa','HOA + other / yr','0','row'],
+    ['maint','Maintenance + reserves / yr','4500','row']
+  ],
+  compute(v){
+    const nights = 365*(v.occ/100);
+    const turns  = v.los>0 ? nights/v.los : 0;
+    const rentRev  = v.adr*nights;
+    const cleanRev = v.clean*turns;
+    const gross    = rentRev+cleanRev;
+    const cleanExp = v.cleancost*turns;
+    const mgmtExp  = gross*(v.mgmt/100);
+    const fixed    = v.tax+v.ins+v.util+v.hoa+v.maint;
+    const opex     = cleanExp+mgmtExp+fixed;
+    const noi      = gross-opex;
+    const loan     = v.price*(1-v.down/100);
+    const ds       = pmt(loan,v.rate,v.term)*12;
+    const cf       = noi-ds;
+    const cashIn   = v.price*(v.down/100)+v.furnish+v.close;
+
+    /* Break-even occupancy: solve for occ where NOI = debt service.
+       Per-night contribution margin, net of variable cleaning + mgmt. */
+    const perNight = v.adr + (v.los>0 ? (v.clean-v.cleancost)/v.los : 0);
+    const marginPN = perNight*(1-v.mgmt/100);
+    const beNights = marginPN>0 ? (fixed+ds)/marginPN : Infinity;
+    const beOcc    = beNights/365*100;
+
+    return {
+      rows:[
+        ['Nights booked',        Math.round(nights).toLocaleString()],
+        ['Rental revenue',       usd(rentRev)],
+        ['Cleaning revenue',     usd(cleanRev)],
+        ['Gross revenue',        usd(gross)],
+        ['Operating expenses',   usd(-opex)],
+        ['Net operating income', usd(noi)],
+        ['Debt service',         usd(-ds)],
+        ['KEY|Cash flow',        usd(cf), cf>=0?'pos':'neg'],
+        ['Total cash invested',  usd(cashIn)],
+        ['Cash-on-cash',         pct(cashIn>0?cf/cashIn*100:NaN), cf>=0?'pos':'neg'],
+        ['Cap rate (on price)',  pct(v.price>0?noi/v.price*100:NaN)],
+        ['DSCR',                 x2(ds>0?noi/ds:NaN), (noi/ds)>=1.25?'pos':'neg'],
+        ['Break-even occupancy', pct(beOcc), beOcc<v.occ?'pos':'neg']
+      ],
+      annot: beOcc>=v.occ
+        ? `Break-even occupancy of ${pct(beOcc)} is at or above your ${pct(v.occ)} assumption. This deal has no margin for a soft season — it needs a lower basis, more nights, or a higher rate.`
+        : `You have ${(v.occ-beOcc).toFixed(1)} points of occupancy cushion before this goes cash-flow negative. That's the number to stress, not the headline yield.`,
+      gate:'Metro Nashville: permit eligibility is a gate, not a variable. A property that cannot pull a non-owner-occupied STRP will not produce these numbers regardless of how it underwrites.'
+    };
+  }
+},
+
+room:{
+  title:'Rent by room — assumptions',
+  fields:[
+    ['price','Purchase price','340000','row'],
+    ['down','Down payment %','5','row'],
+    ['rate','Interest rate %','6.75','row'],
+    ['term','Term (yrs)','30','row'],
+    ['rehab','Rehab + furnishing','28000','row'],
+    ['close','Closing costs','7000','row'],
+    ['rooms','Rentable rooms','4','row'],
+    ['rent','Rent per room / mo','775','row'],
+    ['owner','Rooms you occupy','0','row'],
+    ['vac','Vacancy + credit loss %','8','row'],
+    ['tax','Property tax / yr','2400','row'],
+    ['ins','Insurance / yr','2100','row'],
+    ['util','Utilities + internet / yr','5400','row'],
+    ['maint','Maintenance + reserves / yr','3400','row']
+  ],
+  compute(v){
+    const let_ = Math.max(0, v.rooms-v.owner);
+    const gross = let_*v.rent*12;
+    const eff   = gross*(1-v.vac/100);
+    const opex  = v.tax+v.ins+v.util+v.maint;
+    const noi   = eff-opex;
+    const loan  = v.price*(1-v.down/100);
+    const ds    = pmt(loan,v.rate,v.term)*12;
+    const cf    = noi-ds;
+    const cashIn= v.price*(v.down/100)+v.rehab+v.close;
+    const rtp   = v.price>0 ? (let_*v.rent)/v.price*100 : NaN;
+    const housing = v.owner>0 ? -cf/12 : NaN;
+
+    const rows=[
+      ['Rooms let',            String(let_)],
+      ['Gross scheduled rent', usd(gross)],
+      ['Effective rent',       usd(eff)],
+      ['Operating expenses',   usd(-opex)],
+      ['Net operating income', usd(noi)],
+      ['Debt service',         usd(-ds)],
+      ['KEY|Cash flow',        usd(cf), cf>=0?'pos':'neg'],
+      ['Total cash invested',  usd(cashIn)],
+      ['Cash-on-cash',         pct(cashIn>0?cf/cashIn*100:NaN), cf>=0?'pos':'neg'],
+      ['Rent-to-price (mo)',   pct(rtp), rtp>=0.8?'pos':'neg']
+    ];
+    if(v.owner>0) rows.push(['Your net housing cost / mo', usd(housing), housing<=0?'pos':'neg']);
+
+    return {
+      rows,
+      annot: v.owner>0
+        ? `Occupying ${v.owner} room${v.owner>1?'s':''}, your own housing costs ${usd(housing)}/mo. That figure — not cash-on-cash — is what makes a house hack work, and it's how I bought my first property.`
+        : `At ${pct(rtp)} monthly rent-to-price you're ${rtp>=0.8?'above':'below'} the 0.8% line where rent-by-room usually stops covering turnover and management drag.`,
+      gate:'Verify occupancy limits and any unrelated-occupant caps in the local zoning code before underwriting a room count. Murfreesboro, Smyrna and Metro each handle this differently.'
+    };
+  }
+},
+
+comm:{
+  title:'Commercial / master lease — assumptions',
+  fields:[
+    ['price','Purchase price','1250000','row'],
+    ['sf','Rentable SF','9500','row'],
+    ['rentsf','Rent per SF / yr','16.50','row'],
+    ['vac','Vacancy %','7','row'],
+    ['opexsf','Operating expense per SF / yr','4.25','row'],
+    ['reimb','Expense reimbursement %','75','row'],
+    ['down','Down payment %','30','row'],
+    ['rate','Interest rate %','7.25','row'],
+    ['term','Amortization (yrs)','25','row'],
+    ['close','Closing + due diligence','32000','row'],
+    ['mlrent','Master lease — your cost / SF','0','row'],
+    ['mlsub','Master lease — sublease / SF','0','row']
+  ],
+  compute(v){
+    const gpr    = v.sf*v.rentsf;
+    const eff    = gpr*(1-v.vac/100);
+    const opex   = v.sf*v.opexsf;
+    const recov  = opex*(v.reimb/100)*(1-v.vac/100);
+    const noi    = eff+recov-opex;
+    const loan   = v.price*(1-v.down/100);
+    const ds     = pmt(loan,v.rate,v.term)*12;
+    const cf     = noi-ds;
+    const cashIn = v.price*(v.down/100)+v.close;
+    const cap    = v.price>0 ? noi/v.price*100 : NaN;
+    const dscr   = ds>0 ? noi/ds : NaN;
+    const psf    = v.sf>0 ? v.price/v.sf : NaN;
+    const beOcc  = gpr>0 ? ((opex-recov/(1-v.vac/100)+ds)/gpr)*100 : NaN;
+
+    const rows=[
+      ['Gross potential rent',  usd(gpr)],
+      ['Effective gross income',usd(eff+recov)],
+      ['Operating expenses',    usd(-opex)],
+      ['Net operating income',  usd(noi)],
+      ['Debt service',          usd(-ds)],
+      ['KEY|Cash flow',         usd(cf), cf>=0?'pos':'neg'],
+      ['Going-in cap rate',     pct(cap)],
+      ['DSCR',                  x2(dscr), dscr>=1.25?'pos':'neg'],
+      ['Cash-on-cash',          pct(cashIn>0?cf/cashIn*100:NaN), cf>=0?'pos':'neg'],
+      ['Price per SF',          usd(psf)],
+      ['Break-even occupancy',  pct(beOcc), beOcc<(100-v.vac)?'pos':'neg']
+    ];
+
+    let annot;
+    if(v.mlrent>0 && v.mlsub>0){
+      const spread = (v.mlsub-v.mlrent)*v.sf*(1-v.vac/100);
+      rows.push(['Master lease spread / yr', usd(spread), spread>=0?'pos':'neg']);
+      annot = `Master lease spread of ${usd(spread)}/yr on ${v.sf.toLocaleString()} SF — controlling the asset with no down payment. This is how I got into commercial, and it's the play almost nobody in this market runs.`;
+    } else {
+      annot = dscr>=1.25
+        ? `DSCR of ${x2(dscr)} clears most lender thresholds. The exposure that isn't on this sheet is rollover — when leases expire relative to your loan maturity.`
+        : `DSCR of ${x2(dscr)} is below the 1.25× most lenders want. Either the basis is too high or the rent roll is too thin to finance as structured.`;
+    }
+    return { rows, annot, gate:'Enter a master lease cost and sublease rate per SF to model controlling the asset without buying it.' };
+  }
+}
+};
+
+/* ═══ RENDER ═══ */
+let mode = 'str';
+const vals = {};
+
+function build(){
+  const m = MODELS[mode];
+  $('inTitle').textContent = m.title;
+  vals[mode] = vals[mode] || Object.fromEntries(m.fields.map(f=>[f[0],f[2]]));
+
+  let html='', i=0;
+  while(i<m.fields.length){
+    const a=m.fields[i], b=m.fields[i+1];
+    const fld = f => `<div class="fld"><label for="i_${f[0]}">${f[1]}</label>
+      <input id="i_${f[0]}" data-k="${f[0]}" inputmode="decimal" value="${vals[mode][f[0]]}"></div>`;
+    html += b ? `<div class="fld-row">${fld(a)}${fld(b)}</div>` : fld(a);
+    i+=2;
+  }
+  $('inputs').innerHTML = html;
+  $('inputs').querySelectorAll('input').forEach(el=>{
+    el.addEventListener('input', ()=>{ vals[mode][el.dataset.k]=el.value; calc(); });
+  });
+  calc();
+}
+
+function calc(){
+  const m = MODELS[mode];
+  const v = Object.fromEntries(Object.entries(vals[mode]).map(([k,x])=>[k,num(x)]));
+  const r = m.compute(v);
+
+  $('out').innerHTML = r.rows.map(row=>{
+    const key = row[0].startsWith('KEY|');
+    const label = key ? row[0].slice(4) : row[0];
+    const cls = row[2] ? ` class="${row[2]}"` : '';
+    return `<tr${key?' class="key"':''}><th>${label}</th><td${cls}>${row[1]}</td></tr>`;
+  }).join('');
+
+  $('annot').innerHTML = `<b>Read this first</b>${r.annot}`;
+  $('gate').textContent = r.gate;
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected','false'));
+    t.setAttribute('aria-selected','true');
+    mode = t.dataset.m;
+    build();
+  });
+});
+build();
+
+/* ═══ BUY BOX SUBMIT ═══ */
+$('f_submit').addEventListener('click', async ()=>{
+  const msg = $('f_msg');
+  const grab = id => [...$(id).querySelectorAll('input:checked')].map(c=>c.value);
+
+  const payload = {
+    name:$('f_name').value.trim(), email:$('f_email').value.trim(),
+    phone:$('f_phone').value.trim(), objective:$('f_cap').value,
+    priceMin:$('f_min').value.trim(), priceMax:$('f_max').value.trim(),
+    assetTypes:grab('f_types'), counties:grab('f_counties'),
+    notes:$('f_notes').value.trim(),
+    consent:$('f_consent').checked,
+    submittedAt:new Date().toISOString(),
+    source:'investor-landing'
+  };
+
+  if(!payload.name || !payload.email){ msg.textContent='Name and email are required.'; msg.className='formmsg neg'; return; }
+  if(!payload.consent){ msg.textContent='Please confirm the consent checkbox to continue.'; msg.className='formmsg neg'; return; }
+
+  $('f_submit').disabled = true;
+  msg.className='formmsg'; msg.textContent='Sending…';
+
+  if(CONFIG.BUYBOX_ENDPOINT){
+    try{
+      const res = await fetch(CONFIG.BUYBOX_ENDPOINT,{
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+      });
+      if(!res.ok) throw new Error(res.status);
+      msg.textContent='Got it. You\u2019ll hear from me within one business day.';
+      msg.className='formmsg pos';
+      return;
+    }catch(e){
+      msg.textContent='Couldn\u2019t reach the server. Opening email instead\u2026';
+      $('f_submit').disabled=false;
+    }
+  }
+
+  /* Fallback: hand off to email so no lead is ever lost. */
+  const body = Object.entries(payload)
+    .filter(([k])=>!['submittedAt','source','consent'].includes(k))
+    .map(([k,val])=>`${k}: ${Array.isArray(val)?val.join(', '):val}`).join('\n');
+  window.location.href =
+    `mailto:${CONFIG.AGENT_EMAIL}?subject=${encodeURIComponent('Buy box — '+payload.name)}&body=${encodeURIComponent(body)}`;
+  msg.textContent='Opening your email client…';
+  $('f_submit').disabled=false;
+});
+/* ══════════ VIEW SWITCHING ══════════ */
+(function(){
+  var navs = [].slice.call(document.querySelectorAll('.pnav'));
+  var views = {desk:'v-desk', signals:'v-signals', map:'v-map', desks:'v-desks', blog:'v-blog', pod:'v-pod'};
+  function show(v){
+    navs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.v===v); });
+    Object.keys(views).forEach(function(k){
+      var el = document.getElementById(views[k]);
+      if(el) el.hidden = (k!==v);
+    });
+    // Draw defensively: a failure inside one view must not stop the switch.
+    try{ if(v==='map') drawMap(); }catch(err){ console.error('map draw failed:',err); }
+    // replaceState throws a SecurityError on file:// in some browsers. Losing
+    // the hash is cosmetic; losing the tab switch is not.
+    try{ if(history.replaceState) history.replaceState(null,'','#'+v); }catch(err){}
+    try{ window.scrollTo({top:0,behavior:'instant'}); }catch(err){ window.scrollTo(0,0); }
+  }
+  navs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.v); }); });
+  var h = (location.hash||'').replace('#','');
+  if(views[h]) show(h);
+})();
+
+/* ══════════ SIGNALS ══════════
+   Replace SIGNALS[] from the Notion Signals database, or from the nightly
+   county job. Shape is intentionally flat so a fetch() can drop straight in. */
+var SIGNALS = [
+  {type:'Rezoning', sev:'hi', date:'Aug 6', dist:'Rutherford',
+   title:'Commercial rezoning application — 231 S corridor, ~40 ac',
+   take:'Third application inside a half mile in fourteen months. <b>Corridor momentum is the strongest single predictor of the next approval</b> — when three go through, the fourth is arguing from precedent rather than from scratch. Adjacent ag-zoned land is where this gets priced in late.'},
+  {type:'Permit', sev:'md', date:'Aug 5', dist:'Davidson',
+   title:'Permit filings up sharply in one mixed-use district, trailing 90 days',
+   take:'Permit velocity leads assessed value by roughly two reassessment cycles. Worth checking whether any of these parcels are NOOSTR-eligible before the permit data shows up in comps.'},
+  {type:'Distress', sev:'hi', date:'Aug 4', dist:'Rutherford',
+   title:'Substitute trustee notices published — multiple parcels',
+   take:'Cross-reference every one against last sale price. <b>A 1.1× basis on a distressed parcel means the seller likely cannot discount</b>; a 3× basis means they can. Same notice, completely different negotiation.'},
+  {type:'Deed', sev:'lo', date:'Aug 2', dist:'Wilson',
+   title:'Assemblage pattern — three adjoining parcels, common grantee',
+   take:'One buyer taking adjoining lots is usually a rezoning play forming. The parcels that did not sell are the ones with leverage once the assemblage needs them.'},
+  {type:'Rezoning', sev:'md', date:'Jul 30', dist:'Rutherford',
+   title:'Planning commission deferred a mixed-use request',
+   take:'Deferral is not denial. Deferred items return with conditions attached, and the interim is the quietest window to underwrite the adjacent land.'},
+  {type:'Permit', sev:'lo', date:'Jul 28', dist:'Williamson',
+   title:'New sewer extension approved along a growth corridor',
+   take:'Sewer availability is a small weight in the model and an enormous one in reality — it is frequently the binary that decides whether commercial is physically possible.'}
+];
+
+(function(){
+  var wrap = document.getElementById('sigList');
+  var filt = document.getElementById('sigFilter');
+  if(!wrap || !filt) return;
+  var types = ['All'].concat(SIGNALS.map(function(s){return s.type;})
+    .filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active = 'All';
+
+  function render(){
+    var rows = SIGNALS.filter(function(s){ return active==='All' || s.type===active; });
+    wrap.innerHTML = rows.map(function(s){
+      return '<div class="sigrow">'
+        + '<i class="sigsev '+s.sev+'"></i>'
+        + '<div><p class="sigmeta">'+s.type+' · '+s.date+'</p>'
+        + '<p class="sigttl">'+s.title+'</p>'
+        + '<p class="sigtake">'+s.take+'</p></div>'
+        + '<span class="sigdist">'+s.dist+'</span></div>';
+    }).join('') || '<p class="secsub">Nothing in this category right now.</p>';
+  }
+  filt.innerHTML = types.map(function(t){
+    return '<button class="sigchip" aria-pressed="'+(t==='All')+'" data-t="'+t+'">'+t+'</button>';
+  }).join('');
+  filt.addEventListener('click', function(e){
+    var b = e.target.closest('.sigchip'); if(!b) return;
+    active = b.dataset.t;
+    [].forEach.call(filt.children, function(c){
+      c.setAttribute('aria-pressed', c.dataset.t===active); });
+    render();
+  });
+  render();
+})();
+
+/* ══════════ KEYWORD THEMES ══════════ */
+var THEMES = [
+  {n:'Seller motivation', w:'Highest signal',
+   k:['motivated seller','must sell','bring all offers','estate sale','probate','relocating','owner financing','priced to sell','as-is']},
+  {n:'Short-term rental', w:'Gated by zoning',
+   k:['NOOSTR','non-owner occupied','STR permit','active Airbnb','nightly rental','furnished turnkey','mid-term rental'],
+   neg:['HOA restricts rentals','rental cap','12 month minimum']},
+  {n:'House hack / rent by room', w:'Underserved',
+   k:['house hack','rent by room','separate entrance','in-law suite','ADU','garage apartment','separately metered','duplex','fourplex']},
+  {n:'Value-add & repurpose', w:'Upside',
+   k:['below market rents','month to month','value add','needs TLC','deferred maintenance','vacant','could be converted','master lease','NNN']}
+];
+(function(){
+  var g = document.getElementById('themeGrid'); if(!g) return;
+  g.innerHTML = THEMES.map(function(t){
+    var pos = t.k.map(function(x){return '<span>'+x+'</span>';}).join('');
+    var neg = (t.neg||[]).map(function(x){return '<span class="neg">'+x+'</span>';}).join('');
+    return '<div class="theme"><h3>'+t.n+'</h3><span class="w">'+t.w+'</span>'
+      + '<div class="kw">'+pos+neg+'</div></div>';
+  }).join('');
+})();
+
+/* ══════════ REZONING SURFACE ══════════ */
+var MAP_MODE = 'live';
+
+/* ══ REAL SURFACE ══
+   Built from City of Murfreesboro published zoning polygons:
+     current  = layer 45  (4,346 parcel-level polygons)
+     baseline = layer 15, Zoning_2017_1129 (3,670 polygons)
+
+   Two traps were found building this and are worth recording:
+
+   1. SCHEMA DRIFT. The current layers name the district field `SubZoning`;
+      the historical layers name it `CODE`. Requesting the wrong one returns
+      zero features rather than an error — a silent empty result.
+
+   2. A DATA MODEL CHANGE around Nov 2017. Layers before that date hold
+      generalised district polygons averaging ~70 acres; layers after hold
+      parcel-level polygons averaging ~1.5 acres. Diffing across that boundary
+      shows roughly 3,000 "rezonings" in three months that never happened.
+      2017-11-29 is therefore the oldest baseline that can honestly be
+      compared to today. The service holds snapshots back to 2003; they are
+      not usable for this purpose.
+
+   Likelihood is a MODEL ESTIMATE from two observed quantities — adjacency to
+   existing commercial zoning, and commercial acreage actually added within a
+   half mile since 2017. It is not a prediction of any commission vote. */
+
+var SURFACE = {"m":{"west":-86.518006346145,"east":-86.32927777951781,"south":35.76130954626639,"north":35.95306563848872,"cols":43,"rows":53,"cell_m":402,"src_now":"Zoning layer 45 (current)","src_past":"Zoning_2017_1129 (layer 15)","polys_now":4346,"polys_past":3670},"c":[[9,19,0,60,0,0.0],[8,19,0,73,0,0.0],[8,18,0,56,0,0.0],[9,18,0,57,0,0.0],[24,42,0,16,0,0.0],[30,40,55,0,1,12.0],[30,39,55,1,1,12.1],[31,6,3,0,0,0.0],[25,4,55,0,1,5.8],[9,11,55,0,1,0.3],[6,10,55,0,1,97.3],[8,12,55,0,1,69.1],[30,21,25,29,0,43.8],[30,22,24,15,0,44.7],[36,30,3,0,0,0.0],[35,30,3,37,0,0.0],[5,23,55,0,1,22.4],[26,48,0,0,0,0.0],[27,47,0,0,0,0.0],[28,48,0,0,0,0.0],[27,48,0,0,0,0.0],[27,49,0,0,0,0.0],[28,49,0,0,0,0.0],[26,49,0,0,0,0.0],[28,50,0,0,0,0.0],[27,50,0,0,0,0.0],[27,52,0,0,0,0.0],[35,6,9,0,0,14.9],[19,15,5,16,0,1.5],[9,36,0,1,0,0.0],[9,37,17,1,0,67.1],[9,35,0,54,0,0.0],[8,35,0,55,0,0.0],[8,36,0,20,0,0.0],[7,37,18,39,0,67.1],[6,37,22,96,0,67.1],[15,8,55,13,1,0.0],[15,9,1,55,0,0.0],[15,10,1,38,0,0.0],[16,9,1,67,0,0.0],[17,13,8,31,0,2.8],[16,11,1,55,0,0.3],[17,10,1,45,0,0.0],[2,28,64,0,1,203.3],[3,28,60,40,0,203.3],[25,22,12,32,0,0.5],[25,23,15,19,0,0.6],[26,22,26,31,0,45.1],[10,45,55,0,1,1.8],[18,35,4,0,0,0.0],[7,30,0,55,0,0.0],[8,30,0,0,0,0.0],[15,14,55,0,1,2.8],[6,30,10,10,0,0.0],[37,26,1,18,0,0.0],[38,26,1,41,0,0.0],[39,26,1,35,0,0.0],[13,14,4,30,0,0.2],[36,32,2,26,0,0.0],[16,29,33,17,0,30.5],[30,38,13,10,0,4.2],[31,38,12,9,0,4.2],[32,39,8,0,0,4.1],[31,39,14,12,0,12.1],[32,40,6,0,0,4.1],[37,38,0,0,0,0.0],[37,37,0,0,0,0.0],[36,38,0,0,0,0.0],[37,40,0,0,0,0.0],[36,39,0,0,0,0.0],[38,36,0,47,0,0.0],[37,36,0,0,0,0.0],[36,41,0,0,0,0.0],[37,41,0,0,0,0.0],[35,41,0,0,0,0.0],[36,40,0,0,0,0.0],[36,42,0,0,0,0.0],[36,37,0,0,0,0.0],[36,36,0,0,0,0.0],[35,34,0,0,0,0.0],[35,35,0,0,0,0.0],[36,35,0,0,0,0.0],[37,35,0,1,0,0.0],[36,34,0,0,0,0.0],[36,33,0,6,0,0.0],[35,33,0,0,0,0.0],[35,32,2,1,0,0.0],[37,32,3,27,0,0.0],[38,32,3,0,0,0.0],[38,30,3,13,0,0.0],[37,31,3,4,0,0.0],[38,31,3,40,0,0.0],[39,30,4,55,0,0.0],[39,29,3,55,0,0.0],[37,28,3,20,0,0.0],[39,28,3,0,0,0.0],[38,27,1,0,0,0.0],[37,25,0,0,0,0.0],[37,20,18,40,0,4.4],[35,15,6,0,0,1.2],[23,30,15,0,0,0.2],[24,31,9,0,0,0.1],[23,31,13,0,0,0.1],[25,31,5,0,0,5.8],[27,31,55,18,1,5.8],[27,30,11,46,0,5.8],[29,29,55,9,1,5.9],[30,28,16,0,0,0.1],[31,28,12,40,0,0.1],[31,29,9,76,0,0.1],[32,29,3,47,0,0.0],[32,30,3,27,0,0.0],[33,30,1,8,0,0.0],[35,31,2,0,0,0.0],[34,30,2,41,0,0.0],[37,30,3,13,0,0.0],[37,29,3,55,0,0.0],[36,28,3,49,0,0.0],[36,27,1,74,0,0.0],[37,27,1,0,0,0.0],[36,25,0,0,0,0.0],[36,23,4,0,0,1.9],[37,22,55,0,1,3.2],[37,21,21,15,0,3.2],[37,19,18,29,0,2.5],[37,18,13,40,0,2.5],[37,17,55,16,1,1.3],[37,16,2,1,0,1.3],[36,16,3,15,0,1.4],[36,15,3,12,0,0.3],[38,15,2,0,0,0.2],[35,18,5,0,0,3.4],[35,19,8,0,0,3.5],[36,19,13,33,0,2.6],[35,17,4,0,0,2.3],[34,17,3,0,0,1.1],[34,16,4,0,0,1.2],[34,14,4,0,0,0.2],[35,16,5,1,0,2.3],[36,18,9,26,0,2.6],[36,20,12,25,0,4.4],[36,14,1,0,0,0.2],[35,13,6,1,0,0.2],[33,13,55,8,1,106.2],[33,17,3,9,0,1.0],[33,20,6,8,0,0.1],[29,20,24,8,0,43.9],[30,20,23,40,0,43.9],[31,20,55,9,1,0.1],[32,20,6,23,0,0.1],[29,21,55,1,1,44.1],[32,19,55,0,1,1.0],[33,19,7,2,0,1.1],[33,18,6,14,0,1.0],[34,10,0,55,0,0.0],[34,13,6,55,0,0.2],[33,15,29,0,0,107.2],[32,16,6,0,0,1.0],[31,17,3,0,0,0.9],[32,15,33,0,0,107.2],[31,18,6,35,0,0.9],[31,19,55,5,1,0.9],[30,18,7,0,0,0.2],[30,17,4,1,0,0.1],[28,18,4,0,0,0.1],[28,19,10,13,0,0.1],[28,20,21,21,0,43.8],[30,19,12,22,0,0.2],[33,21,7,0,0,0.1],[33,22,4,38,0,0.1],[34,22,4,20,0,0.0],[35,22,5,5,0,3.2],[36,21,55,19,1,3.2],[39,19,55,0,1,8.7],[17,38,77,0,1,258.2],[9,38,16,0,0,67.1],[35,21,9,3,0,3.2],[14,24,31,55,0,58.5],[26,23,28,0,0,45.2],[30,24,21,0,0,44.7],[7,16,0,55,0,0.0],[17,28,27,0,0,32.9],[34,21,7,0,0,0.0],[5,27,24,0,0,57.4],[4,27,29,0,0,57.9],[13,24,24,56,0,71.5],[7,14,2,66,0,0.0],[13,10,1,0,0,0.0],[32,3,0,0,0,0.0],[24,29,16,20,0,0.1],[18,24,55,0,1,2.6],[23,24,17,0,0,0.3],[30,23,21,0,0,44.7],[25,8,9,31,0,0.0],[28,8,5,54,0,0.0],[25,7,10,16,0,3.3],[25,6,12,35,0,3.9],[28,3,6,0,0,3.2],[26,5,55,3,1,5.8],[29,23,26,0,0,45.0],[23,22,10,5,0,0.2],[28,27,55,0,1,0.2],[29,24,26,20,0,45.0],[15,15,7,50,0,2.8],[36,29,3,11,0,0.0],[33,27,3,17,0,0.1],[6,20,12,22,0,22.4],[20,34,5,0,0,0.0],[20,33,6,0,0,0.0],[26,33,2,7,0,5.8],[25,33,1,8,0,5.8],[26,32,2,9,0,5.8],[23,26,15,0,0,0.1],[32,26,5,28,0,0.1],[28,26,15,38,0,1.0],[34,26,2,55,0,0.0],[25,26,55,0,1,0.1],[27,26,17,0,0,1.0],[26,26,23,0,0,1.1],[33,26,2,47,0,0.1],[23,20,1,0,0,0.2],[21,29,15,12,0,0.1],[30,29,13,10,0,0.1],[28,24,28,25,0,45.0],[21,28,12,0,0,0.1],[27,29,14,1,0,5.8],[24,28,55,0,1,0.2],[25,28,17,0,0,0.1],[29,28,17,10,0,0.1],[34,28,55,7,1,0.0],[34,27,3,54,0,0.0],[31,27,8,8,0,0.1],[35,27,3,3,0,0.0],[29,27,12,38,0,0.1],[31,25,8,0,0,0.1],[24,22,9,13,0,0.2],[17,21,17,0,0,0.2],[31,21,9,18,0,0.1],[16,19,1,3,0,0.0],[23,28,21,6,0,0.2],[35,28,4,24,0,0.0],[29,26,13,45,0,1.0],[28,25,19,52,0,1.3],[29,25,17,21,0,1.3],[32,21,6,7,0,0.1],[27,10,4,55,0,0.1],[36,22,6,27,0,3.2],[19,25,32,0,0,10.1],[29,35,13,0,0,0.2],[30,30,13,0,0,0.1],[27,27,15,0,0,0.1],[16,17,1,0,0,1.1],[25,27,19,6,0,0.1],[17,20,11,0,0,0.1],[8,37,16,37,0,67.1],[21,36,0,12,0,0.0],[19,21,24,38,0,0.1],[12,30,30,0,0,48.3],[26,12,55,4,1,0.2],[26,8,55,4,1,0.0],[29,34,55,0,1,0.1],[19,27,6,7,0,10.1],[23,16,20,55,0,41.2],[15,29,55,0,1,78.7],[23,17,55,0,1,41.2],[15,28,55,15,1,81.1],[32,24,5,55,0,0.1],[11,29,55,21,1,48.3],[10,29,7,55,0,0.1],[11,13,9,0,0,0.0],[18,27,20,21,0,33.0],[3,27,30,48,0,57.9],[6,21,14,38,0,22.4],[16,13,8,0,0,2.8],[29,37,12,0,0,0.1],[29,36,55,0,1,0.1],[10,30,55,10,1,0.1],[6,9,55,0,1,101.2],[21,30,17,0,0,0.2],[40,1,1,0,0,0.0],[26,10,55,19,1,0.1],[33,6,2,0,0,0.0],[28,23,55,7,1,45.0],[25,40,55,0,1,0.0],[7,29,0,0,0,0.0],[30,36,10,0,0,0.1],[25,12,9,54,0,0.2],[34,29,2,43,0,0.0],[14,18,0,55,0,0.0],[31,22,8,5,0,0.1],[24,7,14,31,0,3.3],[23,3,5,0,0,2.6],[28,6,6,0,0,3.3],[29,3,0,0,0,0.0],[26,7,8,13,0,3.3],[15,11,1,0,0,0.3],[10,43,7,0,0,1.8],[11,12,9,0,0,0.0],[16,42,0,0,0,0.0],[25,11,12,50,0,0.2],[30,41,13,0,0,12.0],[5,25,10,0,0,14.2],[34,12,8,55,0,0.0],[35,12,8,0,0,0.0],[29,42,10,52,0,12.0],[38,19,55,7,1,8.7],[29,10,0,0,0,0.0],[35,20,7,47,0,4.4],[8,27,0,0,0,0.0],[34,6,3,0,0,0.0],[7,26,0,13,0,0.0],[12,43,6,36,0,1.8],[35,37,0,0,0,0.0],[33,31,0,38,0,0.0],[30,37,55,0,1,0.1],[29,32,15,55,0,5.8],[9,24,4,2,0,15.8],[40,26,55,25,1,0.0],[14,23,26,67,0,58.5],[30,27,11,6,0,0.1],[16,22,55,15,1,58.5],[27,17,2,0,0,0.1],[26,25,25,0,0,1.4],[26,11,13,0,0,0.2],[25,10,7,55,0,0.1],[40,28,1,0,0,0.0],[15,13,7,31,0,2.8],[28,44,0,0,0,0.0],[24,10,8,49,0,0.1],[21,34,4,55,0,0.0],[19,33,55,0,1,0.0],[31,41,12,0,0,12.0],[13,42,55,0,1,0.0],[29,41,55,2,1,12.0],[36,31,2,20,0,0.0],[34,39,0,46,0,0.0],[12,6,0,100,0,0.0],[13,13,4,55,0,0.2],[16,14,55,0,1,2.8],[32,31,4,69,0,0.0],[9,39,18,0,0,67.1],[12,12,1,16,0,0.0],[27,3,11,55,0,5.8],[39,40,0,55,0,0.0],[40,5,0,55,0,0.0],[15,22,55,6,1,58.5],[14,20,5,10,0,0.0],[11,19,0,0,0,0.0],[10,12,15,34,0,0.0],[21,40,0,54,0,0.0],[26,4,14,63,0,5.8],[31,35,55,0,1,0.2],[26,3,55,22,1,5.8],[39,27,1,0,0,0.0],[40,2,1,0,0,0.0],[15,24,55,0,1,60.8],[27,46,0,0,0,0.0],[20,16,10,55,0,29.2],[30,45,0,0,0,0.0],[29,40,12,14,0,12.0],[25,3,55,0,1,5.8],[17,14,8,0,0,2.8],[33,38,0,0,0,0.0],[40,18,14,55,0,6.2],[40,16,0,0,0,0.0],[32,9,2,50,0,0.0],[5,10,45,0,0,97.3],[6,6,13,0,0,32.1],[7,8,40,65,0,74.8],[6,5,2,0,0,3.9],[5,8,40,0,0,101.2],[41,0,1,0,0,0.0],[41,2,1,0,0,0.0],[5,29,29,0,0,86.8],[27,4,14,32,0,5.8],[32,7,2,56,0,0.0],[13,9,1,42,0,0.0],[6,23,15,43,0,22.4],[34,38,0,12,0,0.0],[15,25,44,40,0,82.9],[9,22,1,0,0,2.6],[10,31,10,55,0,0.0],[5,33,1,100,0,2.7],[19,28,4,0,0,10.0],[28,46,0,55,0,0.0],[1,8,0,0,0,0.0],[22,14,22,0,0,29.8],[26,21,21,43,0,44.2],[16,8,1,55,0,0.0],[17,12,8,7,0,1.6],[11,44,6,0,0,1.8],[35,38,0,0,0,0.0],[33,25,55,0,1,0.1],[12,31,16,55,0,0.0],[2,29,65,0,1,210.4],[38,20,55,0,1,10.5],[37,24,1,0,0,1.8],[35,25,1,0,0,0.0],[38,28,3,0,0,0.0],[34,25,2,32,0,0.0],[33,24,2,0,0,0.0],[35,29,4,25,0,0.0],[32,22,3,7,0,0.0],[32,25,5,44,0,0.1],[32,27,6,0,0,0.1],[32,28,5,0,0,0.0],[33,28,3,50,0,0.0],[33,29,2,9,0,0.0],[33,36,2,0,0,0.0],[32,32,4,2,0,0.0],[30,26,55,0,1,1.0],[32,42,5,0,0,4.1],[34,40,0,61,0,0.0],[30,44,0,0,0,0.0],[28,41,10,0,0,12.0],[21,42,0,0,0,0.0],[22,42,0,0,0,0.0],[22,40,0,0,0,0.0],[20,40,0,0,0,0.0],[24,34,0,0,0,0.0],[25,32,2,5,0,5.8],[30,35,55,0,1,0.2],[31,37,12,0,0,0.1],[33,37,2,0,0,0.0],[34,37,0,0,0,0.0],[29,30,55,0,1,5.8],[28,28,15,9,0,0.1],[30,25,11,0,0,1.0],[31,24,9,55,0,0.1],[31,23,6,0,0,0.1],[32,23,2,0,0,0.0],[29,22,55,7,1,45.0],[27,23,55,0,1,45.0],[27,20,22,0,0,43.8],[27,21,24,1,0,44.1],[26,24,31,0,0,45.3],[27,25,55,7,1,1.3],[28,15,5,0,0,0.1],[28,2,9,0,0,0.0],[27,7,9,55,0,3.3],[27,8,6,54,0,0.0],[30,10,0,0,0,0.0],[25,5,11,0,0,5.8],[23,6,10,0,0,0.6],[24,6,17,0,0,3.9],[25,9,9,55,0,0.1],[22,10,0,0,0,0.0],[23,11,0,0,0,0.0],[24,9,10,5,0,0.1],[18,17,0,0,0,1.1],[15,18,0,11,0,0.0],[15,20,5,8,0,0.0],[15,21,8,54,0,0.1],[16,21,14,22,0,0.1],[16,23,55,0,1,58.6],[17,22,38,0,0,58.5],[6,27,9,0,0,0.0],[5,26,6,0,0,14.2],[8,29,0,0,0,0.0],[9,30,4,0,0,0.0],[9,29,3,0,0,0.0],[17,25,48,0,0,83.1],[16,25,55,7,1,83.0],[15,23,31,55,0,58.5],[13,15,4,0,0,0.2],[14,16,5,33,0,1.3],[15,16,6,0,0,2.5],[16,18,0,0,0,0.0],[18,22,55,0,1,0.2],[20,23,55,0,1,0.2],[23,23,55,0,1,0.2],[19,23,55,0,1,0.2],[18,23,55,0,1,0.4],[21,23,55,0,1,0.1],[20,22,55,0,1,0.1],[19,24,55,0,1,2.5],[22,24,55,0,1,0.3],[17,24,55,1,1,61.0],[16,24,55,13,1,61.0],[20,24,55,0,1,0.2],[20,25,21,0,0,0.2],[18,25,55,0,1,24.7],[19,22,43,55,0,0.1],[18,21,28,1,0,0.2],[19,16,3,0,0,1.2],[16,15,7,48,0,2.8],[20,15,11,2,0,29.2],[21,16,55,2,1,40.6],[18,10,0,0,0,0.0],[18,9,0,0,0,0.0],[16,10,1,49,0,0.0],[14,11,1,42,0,0.0],[14,13,6,55,0,1.3],[12,13,1,0,0,0.0],[10,8,0,0,0,0.0],[7,10,55,0,1,74.8],[13,19,0,0,0,0.0],[12,19,0,0,0,0.0],[13,20,3,0,0,0.0],[10,20,1,0,0,2.6],[10,25,3,7,0,13.2],[8,26,0,0,0,0.0],[10,26,4,0,0,13.2],[12,25,3,55,0,13.2],[11,25,3,0,0,13.2],[11,27,22,55,0,61.4],[25,21,8,0,0,0.5],[27,19,8,0,0,0.1],[34,5,3,0,0,0.0],[35,4,8,0,0,14.9],[36,5,8,54,0,14.9],[36,6,8,55,0,14.9],[40,0,1,0,0,0.0],[39,0,1,0,0,0.0],[39,1,1,0,0,0.0],[38,3,5,55,0,14.9],[37,5,55,0,1,14.9],[27,15,4,0,0,0.1],[28,14,6,0,0,0.1],[21,15,55,0,1,40.6],[13,23,17,55,0,59.3],[9,26,3,0,0,13.2],[7,25,2,0,0,0.0],[7,36,0,55,0,0.0],[10,39,0,0,0,0.0],[10,38,0,29,0,0.0],[10,36,0,55,0,0.0],[5,31,30,74,0,72.8],[6,31,10,16,0,0.0],[7,31,0,57,0,0.0],[2,27,35,55,0,57.9],[1,27,28,55,0,57.9],[3,26,55,11,1,14.7],[5,24,18,55,0,22.6],[10,22,1,21,0,2.6],[17,7,2,49,0,0.0],[21,14,13,0,0,29.2],[23,18,10,0,0,12.0],[24,23,10,0,0,0.3],[20,30,14,0,0,0.2],[21,31,16,0,0,0.1],[21,32,55,0,1,0.1],[20,32,9,0,0,0.1],[11,30,55,0,1,48.3],[13,33,0,55,0,0.0],[11,31,15,55,0,0.0],[18,26,33,0,0,32.7],[18,28,19,0,0,32.8],[20,28,55,0,1,0.1],[21,27,9,0,0,0.1],[22,28,55,3,1,0.2],[23,27,16,0,0,0.2],[28,12,7,0,0,0.2],[24,16,55,0,1,41.2],[21,26,11,0,0,0.0],[25,25,25,0,0,0.4],[25,24,25,0,0,0.7],[23,21,4,0,0,0.2],[22,20,7,0,0,0.2],[25,20,4,0,0,0.2],[24,19,3,0,0,11.4],[26,20,19,0,0,44.0],[27,22,27,41,0,44.9],[22,16,22,10,0,41.2],[6,13,6,55,0,0.0],[4,10,43,0,0,97.0],[1,28,61,55,0,203.3],[3,29,62,0,1,210.4],[1,29,63,0,0,210.4],[1,32,81,0,0,152.7],[24,8,11,14,0,0.0],[29,2,0,0,0,0.0],[35,9,3,55,0,0.0],[19,34,9,0,0,0.0],[12,37,0,0,0,0.0],[7,32,0,55,0,0.0],[26,47,0,0,0,0.0],[27,45,0,51,0,0.0],[29,45,0,0,0,0.0],[38,39,0,41,0,0.0],[37,34,0,0,0,0.0],[38,34,0,0,0,0.0],[31,16,5,0,0,0.9],[29,15,26,0,0,106.2],[31,14,55,0,1,106.2],[30,9,0,0,0,0.0],[22,9,0,0,0,0.0],[23,9,3,2,0,0.0],[12,8,0,13,0,0.0],[10,9,8,55,0,0.0],[8,11,55,0,1,69.1],[15,26,55,56,0,139.1],[6,22,55,0,1,22.4],[7,22,12,41,0,25.1],[9,21,1,11,0,2.6],[8,22,3,0,0,6.9],[9,15,0,55,0,0.0],[9,12,55,0,1,0.3],[8,13,15,55,0,0.0],[7,18,0,55,0,0.0],[5,20,15,6,0,22.4],[5,21,18,0,0,22.4],[3,25,55,0,1,14.2],[1,31,80,0,0,195.9],[4,33,1,55,0,2.7],[6,36,0,57,0,0.0],[10,44,55,0,1,1.8],[29,43,7,0,0,7.9],[38,37,0,55,0,0.0],[36,4,55,0,1,14.9],[12,10,0,57,0,0.0],[4,9,41,0,0,100.9],[4,8,55,0,1,100.9],[22,29,55,0,1,0.1],[28,21,55,0,1,44.1],[28,22,55,53,1,45.0],[27,18,3,0,0,0.1],[33,14,55,0,1,106.2],[26,9,7,55,0,0.1],[12,20,0,0,0,0.0],[4,28,55,0,0,203.3],[6,26,2,55,0,0.0],[11,28,25,55,0,60.5],[10,28,9,53,0,12.3],[27,32,10,46,0,5.8],[27,33,5,6,0,5.8],[27,28,18,2,0,0.1],[26,29,10,0,0,5.8],[22,26,15,0,0,0.1],[17,18,0,0,0,0.0],[12,18,0,46,0,0.0],[13,18,0,53,0,0.0],[14,19,0,48,0,0.0],[35,40,0,0,0,0.0],[36,17,7,0,0,1.4],[20,26,13,0,0,0.2],[20,29,11,0,0,0.1],[32,35,6,53,0,0.1],[32,36,6,55,0,0.1],[18,15,3,0,0,2.6],[27,13,55,0,1,0.2],[26,13,55,12,1,0.2],[26,14,14,0,0,0.7],[25,13,8,51,0,0.2],[13,16,4,4,0,0.2],[10,21,1,43,0,2.6],[12,22,0,55,0,0.0],[11,22,1,55,0,2.6],[10,23,1,43,0,3.6],[10,24,4,44,0,15.8],[27,5,15,0,0,5.8],[29,5,0,0,0,0.0],[27,6,9,0,0,3.9],[34,4,2,0,0,0.0],[29,39,14,22,0,12.1],[28,1,12,0,0,0.0],[28,4,7,0,0,3.2],[29,4,0,7,0,0.0],[16,20,10,0,0,0.0],[15,19,1,6,0,0.0],[34,20,5,0,0,0.0],[16,16,5,4,0,2.5],[15,12,6,0,0,1.6],[12,26,16,56,0,61.4],[12,27,24,55,0,61.4],[23,10,0,0,0,0.0],[14,10,1,54,0,0.0],[13,11,0,55,0,0.0],[12,11,0,55,0,0.0],[10,37,0,55,0,0.0],[35,36,0,0,0,0.0],[36,24,1,0,0,1.8],[36,26,1,0,0,0.0],[35,26,2,0,0,0.0],[29,13,29,0,0,106.2],[28,16,2,0,0,0.1],[28,13,8,0,0,0.2],[25,14,13,0,0,0.7],[26,15,11,0,0,0.7],[26,16,8,0,0,0.7],[29,18,8,4,0,0.2],[29,17,3,47,0,0.1],[6,14,2,55,0,0.0],[9,20,1,55,0,2.6],[8,20,4,55,0,6.9],[7,20,11,61,0,25.1],[7,21,13,74,0,25.1],[8,21,3,55,0,6.9],[13,17,0,55,0,0.0],[12,17,0,55,0,0.0],[11,18,0,89,0,0.0],[9,25,3,0,0,13.2],[8,25,0,0,0,0.0],[8,23,4,55,0,6.9],[8,24,3,55,0,6.9],[11,39,0,0,0,0.0],[12,44,6,0,0,1.8],[22,41,0,0,0,0.0],[20,42,0,0,0,0.0],[23,36,0,55,0,0.0],[24,36,0,16,0,0.0],[26,27,19,0,0,0.2],[26,28,18,0,0,0.1],[25,29,10,0,0,5.8],[25,30,8,0,0,5.8],[26,30,7,0,0,5.8],[24,30,12,20,0,0.1],[26,31,4,0,0,5.8],[24,32,2,0,0,0.0],[24,33,0,0,0,0.0],[26,34,0,0,0,0.0],[25,34,0,0,0,0.0],[32,33,6,0,0,0.1],[20,31,15,0,0,0.1],[22,25,22,0,0,0.1],[18,16,2,0,0,2.3],[17,17,1,0,0,1.1],[18,18,0,0,0,0.0],[19,18,2,0,0,0.0],[17,19,1,0,0,0.1],[19,20,14,0,0,0.1],[20,19,1,97,0,0.1],[19,17,2,0,0,0.0],[20,17,8,0,0,29.2],[19,19,1,0,0,0.1],[32,17,4,36,0,1.0],[27,24,55,0,1,45.0],[24,26,55,0,1,0.1],[24,27,55,0,1,0.2],[28,29,55,17,1,5.9],[23,29,55,0,1,0.1],[22,30,55,0,1,0.2],[28,31,18,0,0,5.8],[30,31,55,0,1,0.1],[30,32,55,0,1,0.1],[28,7,6,55,0,3.3],[27,9,5,55,0,0.1],[6,24,16,55,0,22.4],[17,16,5,0,0,2.5],[14,17,1,0,0,1.1],[15,17,1,0,0,1.1],[10,11,11,55,0,0.0],[11,11,7,70,0,0.0],[26,6,55,0,1,3.9],[12,23,0,55,0,1.0],[12,24,3,55,0,13.2],[13,25,21,55,0,71.5],[14,25,38,59,0,72.9],[20,35,3,0,0,0.0],[29,38,12,0,0,4.2],[11,38,0,0,0,0.0],[31,40,11,0,0,12.0],[10,40,0,1,0,0.0],[23,40,0,0,0,0.0],[19,26,19,0,0,10.2],[19,29,4,0,0,7.7],[38,29,3,55,0,0.0],[9,28,5,55,0,12.2],[9,27,5,82,0,13.2],[33,7,2,0,0,0.0],[37,15,2,0,0,0.2],[35,14,4,0,0,0.2],[39,15,2,0,0,0.0],[38,16,2,50,0,1.3],[33,16,4,0,0,1.0],[34,15,5,0,0,1.2],[34,18,3,0,0,1.0],[34,19,6,0,0,1.0],[14,12,5,0,0,0.2],[32,14,34,0,0,106.2],[29,19,12,0,0,0.2],[12,14,2,0,0,0.0],[12,15,1,0,0,0.0],[29,31,17,0,0,5.8],[28,32,17,0,0,5.8],[23,32,5,0,0,0.1],[23,33,3,0,0,0.0],[28,33,13,0,0,5.9],[22,33,3,0,0,0.0],[27,34,7,0,0,0.0],[22,34,3,0,0,0.0],[24,35,0,0,0,0.0],[25,35,0,0,0,0.0],[28,35,12,0,0,0.2],[26,35,0,0,0,0.0],[22,35,0,0,0,0.0],[23,35,0,0,0,0.0],[27,35,6,0,0,0.1],[22,32,5,0,0,0.1],[23,34,3,0,0,0.0],[28,36,11,0,0,0.1],[22,36,0,0,0,0.0],[27,36,4,0,0,0.1],[26,36,0,0,0,0.0],[19,36,57,0,0,258.2],[25,36,0,0,0,0.0],[20,36,0,0,0,0.0],[21,37,0,0,0,0.0],[22,37,0,0,0,0.0],[28,37,11,0,0,0.1],[25,37,0,0,0,0.0],[24,37,0,0,0,0.0],[20,37,0,0,0,0.0],[26,37,0,0,0,0.0],[27,37,4,0,0,0.1],[23,38,0,0,0,0.0],[27,38,4,0,0,0.1],[22,38,0,0,0,0.0],[23,37,0,0,0,0.0],[26,38,0,0,0,0.0],[28,38,11,65,0,4.2],[24,38,0,0,0,0.0],[25,39,0,0,0,0.0],[24,39,0,0,0,0.0],[28,39,12,0,0,12.1],[27,39,5,0,0,8.0],[26,39,0,0,0,0.0],[22,39,0,0,0,0.0],[24,40,0,0,0,0.0],[23,41,0,0,0,0.0],[37,4,55,0,1,14.9],[37,39,0,0,0,0.0],[7,27,0,0,0,0.0],[5,30,29,0,0,72.8],[5,28,29,0,0,84.3],[9,23,1,0,0,3.6],[11,26,55,0,1,61.4],[6,28,9,0,0,0.0],[6,29,8,0,0,0.0],[0,27,14,56,0,0.5],[34,31,1,0,0,0.0],[33,32,0,0,0,0.0],[33,33,1,0,0,0.0],[37,33,0,0,0,0.0],[34,34,0,0,0,0.0],[34,32,1,0,0,0.0],[32,34,5,0,0,0.1],[38,35,0,49,0,0.0],[33,35,2,0,0,0.0],[11,9,7,55,0,0.0],[11,8,0,16,0,0.0],[24,13,12,0,0,29.4],[24,14,18,0,0,29.9],[23,14,21,0,0,29.8],[31,36,10,0,0,0.1],[17,9,1,0,0,0.0],[17,26,44,34,0,91.0],[13,28,55,0,1,60.5],[12,28,55,0,1,60.5],[14,28,55,0,1,71.1],[16,27,55,0,1,33.0],[13,29,55,25,1,48.3],[12,29,55,0,1,48.3],[4,29,57,0,1,205.7],[32,37,8,0,0,0.1],[34,36,0,0,0,0.0],[33,39,0,0,0,0.0],[33,40,0,0,0,0.0],[32,38,7,0,0,4.1],[1,30,75,0,1,196.4],[11,20,1,0,0,2.6],[26,50,0,0,0,0.0],[34,33,0,0,0,0.0],[28,5,8,0,0,3.2],[29,11,25,0,0,106.2],[7,28,0,0,0,0.0],[22,23,55,0,1,0.2],[12,9,0,62,0,0.0],[20,27,7,0,0,0.3],[39,34,0,12,0,0.0],[11,43,6,0,0,1.8],[2,31,82,0,0,195.9],[12,7,0,30,0,0.0],[22,11,0,0,0,0.0],[7,39,55,0,1,67.1],[41,12,0,100,0,0.0],[13,8,1,0,0,0.0],[35,5,10,59,0,14.9],[7,19,0,70,0,0.0],[1,26,17,64,0,14.7],[40,17,12,0,0,6.2],[17,35,14,0,0,0.0],[5,34,0,84,0,0.0],[27,12,6,0,0,0.2],[19,7,0,59,0,0.0],[8,34,0,100,0,0.0],[25,1,8,65,0,2.0],[6,8,43,17,0,101.2],[7,34,0,61,0,0.0],[26,44,0,0,0,0.0],[12,33,0,61,0,0.0],[29,16,3,0,0,0.1],[30,4,0,0,0,0.0],[30,6,0,0,0,0.0],[30,5,0,0,0,0.0],[39,12,0,61,0,0.0],[30,15,23,0,0,106.2],[31,13,55,0,1,106.2],[30,11,22,0,0,106.2],[18,7,0,65,0,0.0],[18,19,1,0,0,0.1],[20,18,2,77,0,0.0],[4,31,56,0,1,191.2],[22,15,55,0,1,41.2],[13,44,1,90,0,0.0],[21,18,6,0,0,11.4],[21,19,4,0,0,11.5],[20,20,13,0,0,0.1],[22,18,10,0,0,12.0],[22,17,19,0,0,41.2],[21,17,13,55,0,40.6],[21,41,0,0,0,0.0],[5,7,14,0,0,32.1],[4,7,55,0,1,32.1],[31,8,2,0,0,0.0],[33,5,2,0,0,0.0],[32,6,2,0,0,0.0],[31,49,0,0,0,0.0],[16,28,31,48,0,32.8],[17,27,27,61,0,33.0],[28,45,0,34,0,0.0],[35,39,0,0,0,0.0],[25,41,0,0,0,0.0],[24,41,55,0,1,0.0],[25,42,0,38,0,0.0],[25,44,0,0,0,0.0],[26,40,0,0,0,0.0],[27,41,6,0,0,7.9],[27,42,4,0,0,7.9],[26,42,0,55,0,0.0],[26,41,0,0,0,0.0],[17,8,1,0,0,0.0],[36,0,0,0,0,0.0],[4,26,55,0,1,14.7],[36,1,0,0,0,0.0],[11,24,4,55,0,15.8],[11,23,1,57,0,3.6],[19,8,0,62,0,0.0],[24,20,1,0,0,0.2],[9,40,20,64,0,67.1],[32,4,1,0,0,0.0],[34,9,2,55,0,0.0],[12,45,7,0,0,1.8],[31,34,15,0,0,0.1],[8,39,18,0,0,67.1],[35,2,3,0,0,0.0],[36,8,0,71,0,0.0],[5,22,55,12,1,22.4],[42,2,0,0,0,0.0],[2,30,76,0,1,196.4],[14,14,6,55,0,1.3],[32,18,7,55,0,1.0],[30,33,55,0,1,0.1],[3,7,13,0,0,32.1],[15,39,79,0,0,258.2],[25,19,5,0,0,11.4],[25,17,10,0,0,12.0],[18,14,4,0,0,2.6],[3,31,66,0,1,195.9],[10,41,0,55,0,0.0],[12,21,0,55,0,0.0],[37,23,11,0,0,1.9],[34,24,2,0,0,0.0],[12,42,1,0,0,0.0],[29,33,55,0,1,5.9],[31,31,14,0,0,0.1],[20,38,0,0,0,0.0],[3,30,65,0,1,196.4],[8,40,21,7,0,67.1],[39,14,0,98,0,0.0],[32,5,2,0,0,0.0],[31,4,1,0,0,0.0],[31,5,2,0,0,0.0],[31,10,0,0,0,0.0],[41,14,0,100,0,0.0],[37,0,0,0,0,0.0],[4,23,19,58,0,22.4],[9,41,20,60,0,67.1],[8,41,21,55,0,67.1],[3,4,0,91,0,0.0],[3,6,12,0,0,32.1],[2,5,3,57,0,3.9],[17,11,1,59,0,0.3],[27,43,5,55,0,7.9],[26,43,0,60,0,0.0],[39,35,0,57,0,0.0],[35,3,9,0,0,14.9],[41,1,1,0,0,0.0],[18,11,1,0,0,0.3],[18,8,0,17,0,0.0],[39,13,0,56,0,0.0],[40,12,0,63,0,0.0],[38,14,0,0,0,0.2],[11,17,0,80,0,0.0],[5,32,8,60,0,29.6],[6,33,0,55,0,0.0],[6,34,0,61,0,0.0],[2,26,18,65,0,14.7],[8,28,0,77,0,0.0],[11,10,7,63,0,0.0],[11,6,0,55,0,0.0],[11,7,0,0,0,0.0],[37,8,0,55,0,0.0],[36,9,0,63,0,0.0],[14,15,6,58,0,1.3],[16,12,6,58,0,1.6],[2,7,14,0,0,26.4],[3,8,11,0,0,32.1],[6,7,16,0,0,32.1],[33,8,3,0,0,0.0],[34,8,3,0,0,0.0],[33,9,3,0,0,0.0],[40,27,1,0,0,0.0],[40,19,55,0,1,6.2],[39,18,16,56,0,8.7],[19,14,6,0,0,1.5],[20,14,15,0,0,29.2],[6,17,0,58,0,0.0],[22,27,13,100,0,0.2]]};
+var SMETA = SURFACE.m;
+var COLS = SMETA.cols, ROWS = SMETA.rows;
+var CELL = 11, PAD = 14;
+
+var CELLS = SURFACE.c.map(function(a){
+  return {x:a[0], y:a[1], comm:a[2], mf:a[3], done:!!a[4], chg:a[5],
+          permit:Math.round(Math.min(100, a[2]*0.55 + a[5]*1.6))};
+});
+
+/* Real landmarks, for orientation only. */
+var MARKS = [
+  {name:'Downtown square', lat:35.8456, lon:-86.3903},
+  {name:'MTSU',            lat:35.8486, lon:-86.3647},
+  {name:'Medical Center',  lat:35.8607, lon:-86.4200}
+];
+function toCell(lat, lon){
+  return {cx:(lon-SMETA.west)/(SMETA.east-SMETA.west)*COLS,
+          cy:(lat-SMETA.south)/(SMETA.north-SMETA.south)*ROWS};
+}
+
+/* Vellum → amber → oxide. Deliberately not red-green: ~8% of men are
+   red-green colourblind, and this audience skews heavily male. */
+function heat(v){
+  var stops = [[222,219,207],[214,196,150],[206,158,86],[186,110,58],[160,52,40]];
+  var t = Math.max(0, Math.min(1, v/100)) * (stops.length-1);
+  var i = Math.floor(t), f = t-i;
+  if(i >= stops.length-1) return 'rgb('+stops[stops.length-1].join(',')+')';
+  var a = stops[i], b = stops[i+1];
+  return 'rgb('+a.map(function(c,k){return Math.round(c+(b[k]-c)*f);}).join(',')+')';
+}
+
+var mapDrawn = false;
+function drawMap(){
+  var svg = document.getElementById('mapSvg'); if(!svg) return;
+  var layer = document.getElementById('mLayer').value;
+  var thresh = +document.getElementById('mThresh').value;
+  var parts = [], shown = 0, done = 0, vals = [], chgTotal = 0;
+
+  var W = PAD*2 + COLS*CELL, H = PAD*2 + ROWS*CELL;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+  CELLS.forEach(function(c, i){
+    var v = c[layer];
+    var vis = v >= thresh;
+    var fill = c.done ? '#2E9E5B' : (vis ? heat(v) : '#DEDBCF');
+    var op = (vis || c.done) ? 1 : 0.28;
+    if(vis){ shown++; vals.push(v); }
+    if(c.done) done++;
+    chgTotal += c.chg;
+    // SVG y grows downward; grid y grows north. Flip.
+    var px = PAD + c.x*CELL;
+    var py = PAD + (ROWS-1-c.y)*CELL;
+    parts.push('<rect class="cell" x="'+px+'" y="'+py+'" width="'+(CELL-1)+'" height="'+(CELL-1)+
+      '" rx="1" fill="'+fill+'" opacity="'+op+'" data-i="'+i+'"></rect>');
+  });
+
+  MARKS.forEach(function(m){
+    var p = toCell(m.lat, m.lon);
+    var px = PAD + p.cx*CELL, py = PAD + (ROWS-p.cy)*CELL;
+    parts.push('<circle cx="'+px+'" cy="'+py+'" r="3.2" fill="none" stroke="#1A1D18" stroke-width="1.4" opacity=".65"/>');
+    parts.push('<text class="roadlbl" x="'+(px+6)+'" y="'+(py+3)+'">'+m.name+'</text>');
+  });
+
+  svg.innerHTML = parts.join('');
+
+  document.getElementById('mThreshV').textContent = thresh;
+  document.getElementById('mShown').textContent = thresh===0 ? 'all cells shown' : 'at or above';
+  document.getElementById('sShown').textContent = shown;
+  document.getElementById('sDone').textContent = done;
+  vals.sort(function(a,b){return a-b;});
+  document.getElementById('sMed').textContent = vals.length ? vals[Math.floor(vals.length/2)]+'%' : '—';
+  document.getElementById('sTop').textContent = Math.round(chgTotal).toLocaleString()+' ac since 2017';
+
+  if(!mapDrawn){ wireTip(); mapDrawn = true; }
+}
+
+function wireTip(){
+  var box = document.getElementById('mapBox');
+  var tip = document.getElementById('mapTip');
+  var svg = document.getElementById('mapSvg');
+  function place(e, c){
+    var r = box.getBoundingClientRect();
+    var layer = document.getElementById('mLayer').value;
+    var lbl = {comm:'Commercial likelihood', mf:'Multifamily likelihood',
+               permit:'Change intensity'}[layer];
+    tip.innerHTML = '<b>' + (c.done ? 'Already commercial' : 'Not commercial') + '</b>'
+      + lbl + ': <b style="display:inline">' + c[layer] + '%</b><br>'
+      + '<span>' + (c.chg > 0
+          ? '+' + c.chg.toFixed(1) + ' commercial acres within ½ mi since 2017'
+          : 'no commercial acreage added nearby since 2017') + '</span>';
+    var x = e.clientX-r.left+14, y = e.clientY-r.top+14;
+    if(x > r.width-245) x -= 260;
+    tip.style.left = x+'px'; tip.style.top = y+'px';
+    tip.classList.add('on');
+  }
+  svg.addEventListener('mousemove', function(e){
+    var t = e.target.closest('.cell');
+    if(!t){ tip.classList.remove('on'); return; }
+    place(e, CELLS[+t.dataset.i]);
+  });
+  svg.addEventListener('mouseleave', function(){ tip.classList.remove('on'); });
+}
+
+(function(){
+  var ramp = document.getElementById('ramp');
+  if(ramp){
+    var s='';
+    for(var i=0;i<=10;i++) s += '<i style="background:'+heat(i*10)+'"></i>';
+    ramp.innerHTML = s;
+  }
+  ['mLayer','mThresh'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('input', drawMap);
+  });
+  var bar = document.getElementById('demoBar');
+  if(bar && MAP_MODE === 'live') bar.remove();
+})();
+
+/* ══════════ PODCAST ══════════
+   Replace EPISODES[] with a parse of your podcast RSS feed. */
+var EPISODES = [
+  {n:'04', date:'Aug 8, 2026', len:'12 min',
+   t:'Three rezonings in fourteen months on 231 South',
+   s:'Why corridor momentum beats any single parcel analysis, and the ag-zoned land that gets priced in last.',
+   b:['Rutherford multifamily at $147/SF, DOM stretching to 61','A duplex near MTSU and the bath-to-bed math','The one I passed on — 1.1× basis, no room to move']},
+  {n:'03', date:'Aug 1, 2026', len:'11 min',
+   t:'The permit that does not convey',
+   s:'A Davidson listing claimed the STR permit transfers. It cannot. What actually determines whether your buyer can operate.',
+   b:['The 29 NOOSTR districts, and what sits outside them','Why person-to-LLC cancels a permit','Two Rutherford deals where STR was never on the table']},
+  {n:'02', date:'Jul 25, 2026', len:'13 min',
+   t:'Basis multiple — the number nobody computes',
+   s:'Ask price over what the seller actually paid. Free from deed records, and it tells you whether "motivated" means anything.',
+   b:['A 3.4× basis and what it bought in negotiation','Reading substitute trustee notices','Tullahoma is not a Nashville suburb']},
+  {n:'01', date:'Jul 18, 2026', len:'10 min',
+   t:'What this show is',
+   s:'Twelve years engineering, one house hack, a master-lease portfolio and an STR company. The arithmetic, weekly.',
+   b:['The three lanes: STR, rent-by-room, commercial','Why I publish what I passed on','How to send me your buy box']}
+];
+(function(){
+  var el = document.getElementById('epList'); if(!el) return;
+  el.innerHTML = EPISODES.map(function(e){
+    return '<div class="ep"><span class="epno">'+e.n+'</span><div>'
+      + '<p class="epttl">'+e.t+'</p>'
+      + '<p class="epmeta">'+e.date+' · '+e.len+'</p>'
+      + '<p class="epsum">'+e.s+'<ul>'
+      + e.b.map(function(x){return '<li>'+x+'</li>';}).join('')
+      + '</ul></p></div></div>';
+  }).join('');
+})();
+
+
+/* ══════════ DESK COLUMN SWITCHER ══════════ */
+(function(){
+  var bar = document.getElementById('deskBar'); if(!bar) return;
+  var cols = {mf:'c-mf', str:'c-str', dev:'c-dev'};
+  bar.addEventListener('click', function(e){
+    var b = e.target.closest('.deskbtn'); if(!b) return;
+    var d = b.dataset.d;
+    [].forEach.call(bar.children, function(c){
+      c.setAttribute('aria-pressed', c.dataset.d===d); });
+    Object.keys(cols).forEach(function(k){
+      var el = document.getElementById(cols[k]);
+      if(el) el.hidden = (k!==d);
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

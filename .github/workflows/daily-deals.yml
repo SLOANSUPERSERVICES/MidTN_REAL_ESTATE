@@ -1,0 +1,55 @@
+name: Daily deal scan
+
+# Runs every morning at 6:15am Central and publishes the report to the site.
+#
+# Why GitHub Actions and not a task on your PC:
+#   - your computer does not have to be on
+#   - nothing to install, no Python to maintain
+#   - free on a public repo
+#   - it commits straight to the site, so publishing is the same step as running
+#
+# Cost: zero. No AI model is called. The job pulls public county records and
+# renders HTML with plain Python.
+
+on:
+  schedule:
+    # 11:15 UTC = 6:15am CDT / 5:15am CST. GitHub cron is UTC only and does
+    # not follow daylight saving, so this drifts by an hour in winter.
+    - cron: "15 11 * * *"
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write           # needed to commit the generated report
+
+concurrency:
+  group: daily-deals
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # No pip install: daily_deals.py and datasources.py use only the
+      # standard library. One less thing to break unattended.
+
+      - name: Run the scan
+        run: python daily_deals.py
+
+      - name: Commit the report
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing new today — no commit."
+            exit 0
+          fi
+          git config user.name  "MIDTN deal scanner"
+          git config user.email "actions@github.com"
+          git add blog/deals deals_state.json
+          git commit -m "Daily deal scan $(date -u +%Y-%m-%d)"
+          git push

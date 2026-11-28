@@ -1,0 +1,19 @@
+# Only needed if/when you add the buy-box function on Netlify.
+# The landing page itself lives on GitHub Pages — nothing here deploys it.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# No build step. A single static file needs no bundler, and skipping the
+# build keeps deploy credit usage minimal.
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
