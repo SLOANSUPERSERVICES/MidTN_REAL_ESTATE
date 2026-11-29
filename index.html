@@ -150,6 +150,15 @@ a{color:inherit}
 }
 .licbar .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between}
 .licbar span{opacity:.82}
+/* On a phone this bar wrapped to three lines and spent the top fifth of the
+   first screen on credentials, before the visitor knew what the site was.
+   TREC wants the licensee and the firm on advertising; the city is in the
+   footer and on every report, so it is the line that goes. */
+@media(max-width:620px){
+  .licbar{font-size:.58rem;letter-spacing:.06em;padding:.4rem 0}
+  .licbar .wrap{justify-content:flex-start;gap:.15rem .7rem}
+  .licbar span:last-child,.licbar .licx{display:none}
+}
 
 /* ── HERO ──────────────────────────────────────────────────── */
 .hero{
@@ -352,8 +361,45 @@ footer a{color:#C6CAC0}
 /* ══ PAGE NAV ══ */
 .pagenav{position:sticky;top:0;z-index:50;background:var(--ledger);
   border-bottom:1px solid rgba(255,255,255,.14)}
-.pagenav .wrap{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.pagenav .wrap{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .pagenav .wrap::-webkit-scrollbar{display:none}
+/* The strip is wider than a phone, so it scrolls — but the scrollbar is hidden
+   on iOS, which leaves no sign there is more. The fade is the only cue a phone
+   user gets that Blog and Podcast exist at all. */
+.pagenav::after{content:'';position:absolute;right:0;top:0;bottom:1px;width:2.6rem;
+  pointer-events:none;
+  background:linear-gradient(to right,rgba(47,79,58,0),var(--ledger) 70%)}
+@media(min-width:1000px){.pagenav::after{display:none}}
+.pnav{scroll-snap-align:start}
+/* A tab or anchor must not drop its heading underneath the sticky strip —
+   without this the view looks like it opened halfway down. */
+.view,.band,.thesis{scroll-margin-top:4.4rem}
+/* Matches .pnav so the Studio link is not styled inline in the markup. */
+.pnav-link{flex:0 0 auto;display:inline-flex;align-items:center;
+  padding:1.05rem 1.35rem;font:600 .78rem/1 ui-sans-serif,system-ui;
+  letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.62);
+  text-decoration:none;border-bottom:2px solid transparent;
+  scroll-snap-align:start;transition:color .15s}
+.pnav-link:hover{color:rgba(255,255,255,.9)}
+/* Declared after the base .pnav rules so it actually wins. Tighter tabs show
+   about four at once instead of two, so the strip reads as a row to scroll
+   rather than a single cut-off label. */
+@media(max-width:900px){
+  .pnav,.pnav-link{padding:.6rem .68rem;font-size:.67rem;letter-spacing:.03em}
+  /* Seven labels will not fit one phone-width row, and a scrolling strip hid
+     Blog, Podcast and Studio behind a gesture nobody makes. Wrapping costs a
+     little height and makes every section discoverable at a glance, which is
+     the better trade on the device most of the traffic arrives on. */
+  .pagenav .wrap{flex-wrap:wrap;overflow-x:visible;scroll-snap-type:none;
+    row-gap:0}
+  .pagenav::after{display:none}
+  .pnav,.pnav-link{flex:0 0 auto}
+  .view,.band,.thesis{scroll-margin-top:5.6rem}
+  .lblg{display:none}
+}
+.lbsm{display:none}
+@media(max-width:900px){.lbsm{display:inline}}
 .pnav{flex:0 0 auto;appearance:none;background:none;border:0;cursor:pointer;
   color:rgba(255,255,255,.62);font:600 .78rem/1 ui-sans-serif,system-ui;
   letter-spacing:.09em;text-transform:uppercase;padding:1.05rem 1.35rem;
@@ -628,7 +674,17 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 .hero .lede{max-width:58ch}
 .herotool{margin:2rem 0 0;max-width:46rem}
 .herotool .lookrow input{font-size:1.05rem;padding:.85rem .9rem}
-.herotool .lookrow button{padding:.85rem 1.5rem;font-size:.88rem}
+/* The hero background is ledger green, so a ledger-green button disappears
+   into it and the primary action read as a plain text link. Oxide is the only
+   accent that carries against this panel. */
+.herotool .lookrow button{padding:.85rem 1.5rem;font-size:.88rem;
+  background:var(--oxide)}
+.herotool .lookrow button:hover:not(:disabled){filter:brightness(1.1);
+  background:var(--oxide)}
+@media(max-width:620px){
+  .herotool .lookrow select{flex:0 0 auto}
+  .herotool .lookrow button{flex:1 1 auto;padding:.9rem 1rem}
+}
 .tryline{font-size:.84rem;color:var(--ink-soft);margin:.75rem 0 0}
 button.try{appearance:none;background:none;border:0;border-bottom:1px dotted var(--rule);
   color:var(--ledger);cursor:pointer;font:inherit;font-size:.84rem;padding:0 0 1px;margin:0 .55rem 0 0}
@@ -670,7 +726,7 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
 <div class="licbar">
   <div class="wrap">
     <span>Cameron Sloan &nbsp;·&nbsp; TN Lic. #355570</span>
-    <span>EXIT Realty Bob Lamb &amp; Associates &nbsp;·&nbsp; Independent Member Broker</span>
+    <span>EXIT Realty Bob Lamb &amp; Associates<span class="licx"> &nbsp;·&nbsp; Independent Member Broker</span></span>
     <span>Murfreesboro, TN</span>
   </div>
 </div>
@@ -713,13 +769,13 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
 
 <nav class="pagenav" aria-label="Sections">
   <div class="wrap">
-    <button class="pnav" role="tab" aria-selected="true"  data-v="desk">Run the numbers</button>
+    <button class="pnav" role="tab" aria-selected="true"  data-v="desk"><span class="lblg">Run the numbers</span><span class="lbsm">Numbers</span></button>
     <button class="pnav" role="tab" aria-selected="false" data-v="signals">Signals</button>
-    <button class="pnav" role="tab" aria-selected="false" data-v="map">Rezoning map</button>
+    <button class="pnav" role="tab" aria-selected="false" data-v="map"><span class="lblg">Rezoning map</span><span class="lbsm">Map</span></button>
     <button class="pnav" role="tab" aria-selected="false" data-v="desks">Desks</button>
     <button class="pnav" role="tab" aria-selected="false" data-v="blog">Blog</button>
     <button class="pnav" role="tab" aria-selected="false" data-v="pod">Podcast</button>
-    <a href="studio/" style="flex:0 0 auto;display:inline-flex;align-items:center;padding:.85rem 1.05rem;font:600 .78rem/1 'Archivo',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#F5F4EF;opacity:.88;text-decoration:none;border-bottom:2px solid transparent">Scout Studio</a>
+    <a class="pnav-link" href="studio/"><span class="lblg">Scout Studio</span><span class="lbsm">Studio</span></a>
   </div>
 </nav>
 
@@ -830,34 +886,6 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
 </section>
 
 <!-- ══ WHO ══ -->
-<section class="band band-sheet" id="who">
-  <div class="wrap">
-    <div class="sechead">
-      <h2>Who is behind this</h2>
-      <span class="tag">TN Lic. #355570</span>
-    </div>
-    <div class="who">
-      <div>
-        <p>Twelve years as a systems engineer before real estate, with a B.S. and M.S. in
-        engineering from MTSU. I started by house hacking a property I renovated and leased by the
-        room, moved into master leasing commercial space, and built and ran a short-term rental
-        operating company.</p>
-        <p>That order matters. I underwrote these assets as an owner before I ever listed one, and
-        the tools on this site are the ones I built for my own deals &mdash; the basis multiple, the
-        zoning gate, the master-lease spread. Nothing here is a template I bought.</p>
-        <p>I work with investors across Rutherford, Davidson, Williamson and Wilson counties.</p>
-      </div>
-      <dl class="legend">
-        <div><dt>Started</dt><dd>House hack &mdash; bought, renovated, leased by the room</dd></div>
-        <div><dt>Then</dt><dd>Master leasing commercial properties</dd></div>
-        <div><dt>Built</dt><dd>Short-term rental operating company</dd></div>
-        <div><dt>Now</dt><dd>EXIT Realty Bob Lamb &amp; Associates</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SIGNATURE: DEAL MODELS ══ -->
 <section class="band" id="desk">
   <div class="wrap">
     <div class="sechead">
@@ -888,6 +916,34 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
 </section>
 
 <!-- ══ SUBMARKETS ══ -->
+<section class="band band-sheet" id="who">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Who is behind this</h2>
+      <span class="tag">TN Lic. #355570</span>
+    </div>
+    <div class="who">
+      <div>
+        <p>Twelve years as a systems engineer before real estate, with a B.S. and M.S. in
+        engineering from MTSU. I started by house hacking a property I renovated and leased by the
+        room, moved into master leasing commercial space, and built and ran a short-term rental
+        operating company.</p>
+        <p>That order matters. I underwrote these assets as an owner before I ever listed one, and
+        the tools on this site are the ones I built for my own deals &mdash; the basis multiple, the
+        zoning gate, the master-lease spread. Nothing here is a template I bought.</p>
+        <p>I work with investors across Rutherford, Davidson, Williamson and Wilson counties.</p>
+      </div>
+      <dl class="legend">
+        <div><dt>Started</dt><dd>House hack &mdash; bought, renovated, leased by the room</dd></div>
+        <div><dt>Then</dt><dd>Master leasing commercial properties</dd></div>
+        <div><dt>Built</dt><dd>Short-term rental operating company</dd></div>
+        <div><dt>Now</dt><dd>EXIT Realty Bob Lamb &amp; Associates</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SIGNATURE: DEAL MODELS ══ -->
 <section class="band band-sheet">
   <div class="wrap">
     <div class="sechead">
