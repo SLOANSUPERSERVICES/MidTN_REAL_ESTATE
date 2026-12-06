@@ -42,6 +42,14 @@ jobs:
       - name: Run the scan
         run: python daily_deals.py
 
+      # Freddie Mac's survey CSV sends no CORS header, so the browser cannot
+      # read it. Fetching it here and committing the result lets the page read
+      # it same-origin. A miss is not fatal — the page keeps the last figure
+      # with its own survey date attached.
+      - name: Refresh the mortgage rate
+        run: python fetch_rates.py
+        continue-on-error: true
+
       - name: Commit the report
         run: |
           if [ -z "$(git status --porcelain)" ]; then
@@ -50,6 +58,6 @@ jobs:
           fi
           git config user.name  "MIDTN deal scanner"
           git config user.email "actions@github.com"
-          git add blog/deals deals_state.json
+          git add blog/deals deals_state.json rates.json
           git commit -m "Daily deal scan $(date -u +%Y-%m-%d)"
           git push

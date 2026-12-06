@@ -513,7 +513,47 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 .epttl a:hover{border-color:var(--ledger);color:var(--ledger)}
 @media(max-width:760px){.cast{grid-template-columns:1fr;gap:1.1rem}}
 
+.pbrate dd{color:var(--oxide)}
+.pbrate dt span{display:block;font-size:.68rem;opacity:.75;margin-top:.1rem}
+.pbrate .up{color:#c2704f}
+.pbrate .dn{color:#7fa88b}
+
+/* ══ QUALIFY TABLE ══ */
+.qctl{display:flex;gap:1.3rem;flex-wrap:wrap;margin:0 0 1.2rem}
+.qctl label{font:600 .76rem/1.5 ui-sans-serif,system-ui;color:var(--ink-soft);
+  display:flex;flex-direction:column;gap:.3rem}
+.qctl select{font:500 .9rem ui-sans-serif,system-ui;padding:.45rem .6rem;
+  border:1px solid var(--rule);border-radius:2px;background:var(--sheet);
+  color:var(--ink)}
+.sechead{flex-wrap:wrap}
+.sechead .tag{white-space:nowrap}
+.qwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;
+  border:1px solid var(--rule)}
+/* The table is deliberately wider than a phone and scrolls inside its own
+   box; without this the box itself stretches the page. */
+.qtab{display:table}
+.qtab{border-collapse:collapse;width:100%;min-width:40rem;background:var(--sheet)}
+.qtab th{font:600 .7rem/1.3 ui-sans-serif,system-ui;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--ink-soft);text-align:right;
+  padding:.7rem .85rem;border-bottom:2px solid var(--ink);white-space:nowrap}
+.qtab th:first-child{text-align:left}
+.qtab td{padding:.6rem .85rem;text-align:right;font-variant-numeric:tabular-nums;
+  font-size:.92rem;border-bottom:1px solid var(--rule)}
+.qtab td:first-child{text-align:left;font-weight:600}
+.qtab tbody tr:hover{background:rgba(47,79,58,.045)}
+.qtab .qinc{font-weight:700;color:var(--ledger)}
+.qtab tr.jumbo td:first-child::after{content:'jumbo';display:inline-block;
+  margin-left:.45rem;padding:.1rem .35rem;border-radius:2px;background:#f3e4da;
+  color:var(--oxide);font:600 .6rem/1.4 ui-sans-serif,system-ui;
+  letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .qtab .qinc{color:#8fb89c}
+  :root:not([data-theme=light]) .qtab tbody tr:hover{background:rgba(255,255,255,.04)}
+}
+
 /* ══ IN-LAW SUITES / ADU ══ */
+.aduarea{margin:0 0 1rem}
+
 #aduFilters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem}
 #aduFilters button{appearance:none;background:var(--sheet);
   border:1px solid var(--rule);border-radius:2px;padding:.5rem .9rem;
@@ -804,6 +844,7 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
 
 <div class="proofbar">
   <div class="wrap">
+    <div class="pbrate"><dd id="pbRate">—</dd><dt id="pbRateLbl">30-year fixed</dt></div>
     <div><dd id="pbParcels">409,747</dd><dt>parcels indexed</dt></div>
     <div><dd id="pbComm">29</dd><dt>funded road projects tracked</dt></div>
     <div><dd id="pbPerm">28,567</dd><dt>building permits</dt></div>
@@ -961,6 +1002,81 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
 </section>
 
 <!-- ══ SUBMARKETS ══ -->
+<section class="band" id="qualify">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>What it takes to qualify</h2>
+      <span class="tag" id="qRateTag">live rate</span>
+    </div>
+    <p class="secsub">Income, debt capacity and cash required at every loan size
+    from $150,000 to $1 million. Recalculated against this week&rsquo;s Freddie
+    Mac survey rate, so it does not go stale between visits. Rutherford County
+    tax and Murfreesboro insurance are built in.</p>
+
+    <div class="qctl">
+      <label>Down payment
+        <select id="qDown">
+          <option value="0.03">3%</option>
+          <option value="0.05">5%</option>
+          <option value="0.10" selected>10%</option>
+          <option value="0.20">20%</option>
+        </select>
+      </label>
+      <label>Other monthly debt
+        <select id="qDebt">
+          <option value="0">$0</option>
+          <option value="300">$300</option>
+          <option value="600" selected>$600</option>
+          <option value="1000">$1,000</option>
+          <option value="1500">$1,500</option>
+        </select>
+      </label>
+      <label>Taxes
+        <select id="qTax">
+          <option value="0.0056035" selected>Inside Murfreesboro</option>
+          <option value="0.00372125">Unincorporated county</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="qwrap">
+      <table class="qtab" id="qTab">
+        <thead><tr>
+          <th>Loan</th><th>Price</th><th>Monthly payment</th>
+          <th>Income needed</th><th>Max other debt</th><th>Cash to close</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <details class="adunote">
+      <summary>What is in these numbers, and what a lender will do differently</summary>
+      <p><b>Income</b> is whichever of two tests binds harder: housing at 33% of
+      gross, or housing plus your other debt at 45% of gross. Lenders run both.
+      Automated underwriting will sometimes approve past 45% with strong credit
+      and reserves, and sometimes stop short of it &mdash; treat this as the
+      middle of the range, not a cutoff.</p>
+      <p><b>The payment</b> is principal, interest, Rutherford County and city
+      taxes at the 25% residential assessment ratio, homeowners insurance at the
+      Murfreesboro average, and mortgage insurance where the down payment is
+      under 20%. It excludes HOA dues, which are real money in a lot of
+      subdivisions here and are not in any public dataset.</p>
+      <p><b>Cash to close</b> is the down payment, roughly 3% in buyer closing
+      costs, two months of taxes and insurance prepaid into escrow, and two
+      months of payment held in reserve. A seller credit, a lender credit or a
+      down-payment assistance programme all move this, usually down.</p>
+      <p><b>Above $855,400</b> the loan exceeds the 2027 conforming limit and
+      becomes a jumbo, which generally means 20% down, stricter credit and six
+      to twelve months of reserves rather than two. Those rows are marked, and
+      their cash figure is understated.</p>
+      <p><b>This is not a pre-approval and not a quote.</b> The rate is Freddie
+      Mac&rsquo;s national weekly survey average for strong credit at 20% down.
+      Your rate depends on your credit, the property and the day. Get a real
+      pre-approval from a lender before you shop.</p>
+    </details>
+  </div>
+</section>
+
 <section class="band band-sheet" id="who">
   <div class="wrap">
     <div class="sechead">
@@ -1084,6 +1200,33 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
     turns out to be the better question anyway.</p>
 
     <div class="adustat" id="aduStat"></div>
+
+    <div class="qctl aduarea">
+      <label>Area
+        <select id="aduCity">
+          <optgroup label="Everywhere"><option value="all" selected>All areas</option></optgroup>
+          <optgroup label="Rutherford County">
+            <option value="rut:*">Anywhere in Rutherford</option>
+            <option value="rut:MURFREESBORO">Murfreesboro</option>
+            <option value="rut:SMYRNA">Smyrna</option>
+            <option value="rut:LA VERGNE">La Vergne</option>
+            <option value="rut:EAGLEVILLE">Eagleville</option>
+            <option value="rut:CHRISTIANA">Christiana</option>
+          </optgroup>
+          <optgroup label="Davidson County">
+            <option value="dav:*">Anywhere in Davidson</option>
+            <option value="dav:NASHVILLE">Nashville</option>
+            <option value="dav:ANTIOCH">Antioch</option>
+            <option value="dav:MADISON">Madison</option>
+            <option value="dav:HERMITAGE">Hermitage</option>
+            <option value="dav:OLD HICKORY">Old Hickory</option>
+            <option value="dav:GOODLETTSVILLE">Goodlettsville</option>
+            <option value="dav:JOELTON">Joelton</option>
+            <option value="dav:WHITES CREEK">Whites Creek</option>
+          </optgroup>
+        </select>
+      </label>
+    </div>
 
     <div class="filters" id="aduFilters">
       <button data-t="permit" aria-pressed="true">Permitted second unit</button>
@@ -2510,6 +2653,131 @@ function wireTip(){
 })();
 
 
+/* ══════════ QUALIFY TABLE ══════════
+   Income, debt capacity and cash at every loan size, recomputed in the page so
+   it tracks the rate rather than being a snapshot someone has to remember to
+   update. Falls back to the last published survey rate if rates.json is
+   unreachable, and says which it used either way.
+
+   Tax is Tennessee's 25% residential assessment ratio applied to the combined
+   Rutherford and Murfreesboro rate; insurance is the Murfreesboro average per
+   dollar of dwelling coverage, with coverage taken as 80% of price because
+   land is not insured. */
+(function(){
+  var tab = document.getElementById('qTab');
+  if(!tab) return;
+  var body = tab.querySelector('tbody'),
+      tag  = document.getElementById('qRateTag');
+
+  var INS_PER_DOLLAR = 4085 / 400000,   // Murfreesboro average annual premium
+      COVERAGE       = 0.80,            // dwelling coverage as a share of price
+      FRONT = 0.33, BACK = 0.45,
+      CLOSING = 0.03,
+      CONFORMING = 855400,              // FHFA one-unit limit, 2027
+      FALLBACK = 7.21;
+
+  var rate = FALLBACK, rateNote = 'survey rate';
+
+  /* Mortgage insurance roughly tracks loan-to-value. Rounded tiers, because
+     the real number depends on credit score and the insurer. */
+  function miRate(down){
+    if(down >= 0.20) return 0;
+    if(down >= 0.15) return 0.0032;
+    if(down >= 0.10) return 0.005;
+    if(down >= 0.05) return 0.0073;
+    return 0.009;
+  }
+
+  function usd(v){ return '$' + Math.round(v).toLocaleString(); }
+
+  function paint(){
+    var down = parseFloat(document.getElementById('qDown').value),
+        other = parseFloat(document.getElementById('qDebt').value),
+        taxRate = parseFloat(document.getElementById('qTax').value),
+        mi = miRate(down),
+        m = rate / 100 / 12,
+        rows = '';
+
+    for(var loan = 150000; loan <= 1000000; loan += 50000){
+      var price = loan / (1 - down),
+          pi    = loan * m / (1 - Math.pow(1 + m, -360)),
+          tax   = price * taxRate / 12,
+          ins   = price * COVERAGE * INS_PER_DOLLAR / 12,
+          mins  = loan * mi / 12,
+          piti  = pi + tax + ins + mins;
+
+      /* A lender runs both ratios and the tighter one governs. */
+      var income  = Math.max(piti / FRONT, (piti + other) / BACK),
+          maxDebt = income * BACK - piti,
+          cash    = price * down + price * CLOSING + (tax + ins) * 2 + piti * 2;
+
+      rows += '<tr' + (loan > CONFORMING ? ' class="jumbo"' : '') + '>'
+            + '<td>' + usd(loan) + '</td>'
+            + '<td>' + usd(price) + '</td>'
+            + '<td>' + usd(piti) + '</td>'
+            + '<td class="qinc">' + usd(income * 12) + '</td>'
+            + '<td>' + usd(maxDebt) + '</td>'
+            + '<td>' + usd(cash) + '</td></tr>';
+    }
+    body.innerHTML = rows;
+    /* Keep this short — the section header is a flex row and a long tag
+       pushed the page 12px wider than a phone. Provenance goes in the title
+       and is spelled out in the note below the table. */
+    tag.textContent = rate.toFixed(2) + '% 30-yr';
+    tag.title = rateNote;
+  }
+
+  ['qDown','qDebt','qTax'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', paint);
+  });
+
+  fetch('rates.json').then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if(typeof d.rate30 === 'number'){
+        rate = d.rate30;
+        rateNote = 'Freddie Mac, week of ' + d.survey_date;
+      }
+    })
+    .catch(function(){ rateNote = 'last published survey rate'; })
+    .then(paint);
+})();
+
+/* ══════════ TODAY'S RATE ══════════
+   rates.json is refreshed by the daily workflow from Freddie Mac's weekly
+   survey. It is a national average of lender quotes for strong credit at 20%
+   down — not a quote, and the label says so rather than implying we price
+   loans. If the file is missing the tile simply does not appear; a stale or
+   invented rate on an agent's site is worse than no rate. */
+(function(){
+  var el = document.getElementById('pbRate');
+  if(!el) return;
+  fetch('rates.json').then(function(r){
+    if(!r.ok) throw 0; return r.json();
+  }).then(function(d){
+    if(typeof d.rate30 !== 'number') throw 0;
+    el.textContent = d.rate30.toFixed(2) + '%';
+    var lbl = document.getElementById('pbRateLbl');
+    var wk = d.change_week, arrow = '';
+    if(typeof wk === 'number' && wk !== 0){
+      arrow = '<span class="' + (wk > 0 ? 'up' : 'dn') + '">'
+            + (wk > 0 ? '\u25b2 ' : '\u25bc ')
+            + Math.abs(wk).toFixed(2) + ' on the week</span>';
+    } else if(wk === 0){
+      arrow = '<span>flat on the week</span>';
+    }
+    var d2 = new Date(d.survey_date + 'T12:00:00');
+    lbl.innerHTML = '30-year fixed' + arrow
+      + '<span>Freddie Mac survey, '
+      + d2.toLocaleDateString('en-US',{month:'short', day:'numeric'}) + '</span>';
+    lbl.title = 'Freddie Mac Primary Mortgage Market Survey, week of '
+      + d.survey_date + '. National average for strong credit at 20% down. '
+      + 'Not a quote.';
+  }).catch(function(){
+    var t = el.closest('div');
+    if(t) t.style.display = 'none';
+  });
+})();
+
 /* ══════════ IN-LAW SUITES / SECOND UNITS ══════════
    Three tiers of evidence, strongest first. The distinction matters because
    only the first is proof that a second dwelling was actually approved.
@@ -2530,7 +2798,35 @@ function wireTip(){
   var stat = document.getElementById('aduStat'),
       help = document.getElementById('aduHelp'),
       filt = document.getElementById('aduFilters');
-  var TIER = 'permit', loaded = {}, statsDone = false;
+  var TIER = 'permit', AREA = 'all', loaded = {}, statsDone = false;
+
+  /* Area filter. The value is "county:CITY", with * meaning the whole county.
+     Three of the four tiers are built on the Davidson permit feed, which has
+     no Rutherford equivalent, so picking a Rutherford area on those tiers has
+     to say so rather than quietly return nothing. */
+  function area(){
+    if(AREA === 'all') return {county:null, city:null};
+    var bits = AREA.split(':');
+    return {county:bits[0], city:bits[1] === '*' ? null : bits[1]};
+  }
+  function davClause(field){
+    var a = area();
+    if(a.county === 'rut') return null;            // caller must bail
+    if(!a.city) return '';
+    return " AND UPPER(" + field + ") = '" + a.city.replace(/'/g,"''") + "'";
+  }
+  function rutClause(field){
+    var a = area();
+    if(a.county === 'dav') return null;
+    if(!a.city) return '';
+    return " AND UPPER(" + field + ") = '" + a.city.replace(/'/g,"''") + "'";
+  }
+  function davOnlyNotice(){
+    return '<p class="msg">That filter is set to Rutherford, and this view '
+      + 'runs on Metro Nashville\'s permit feed &mdash; Rutherford County '
+      + 'publishes no equivalent. Switch to <b>Already two units</b>, which '
+      + 'covers both counties, or set the area back to Davidson.</p>';
+  }
 
   /* Districts where a detached accessory dwelling or accessory apartment has
      actually been permitted, counted from the permit record rather than read
@@ -2567,8 +2863,10 @@ function wireTip(){
   }
 
   function loadPermits(){
+    var ac = davClause('City');
+    if(ac === null) return Promise.resolve(davOnlyNotice());
     return q(SVC.davPermits, {
-      where: 'Permit_Subtype_Description IN (' + SUBTYPES.join(',') + ')',
+      where: 'Permit_Subtype_Description IN (' + SUBTYPES.join(',') + ')' + ac,
       outFields: 'Address,City,Permit_Subtype_Description,Date_Issued,Const_Cost,Parcel',
       orderByFields: 'Date_Issued DESC', resultRecordCount: 60
     }).then(function(rows){
@@ -2594,13 +2892,14 @@ function wireTip(){
   }
 
   function loadClassified(){
-    var dav = q(SVC.davParcels, {
-      where: "LUDesc IN ('DUPLEX','TRIPLEX')",
+    var dc = davClause('PropCity'), rc = rutClause('LocationCity');
+    var dav = dc === null ? Promise.resolve([]) : q(SVC.davParcels, {
+      where: "LUDesc IN ('DUPLEX','TRIPLEX')" + dc,
       outFields: 'PropAddr,PropCity,Zoning,LUDesc,TotlAppr,Acres,SalePrice',
       orderByFields: 'TotlAppr ASC', resultRecordCount: 30
     }).catch(function(){ return []; });
-    var rut = q(SVC.rutParcels, {
-      where: "(BuildingTypeDescription LIKE '%uplex%' OR BuildingTypeDescription LIKE '%riplex%') AND TotalValue > 50000",
+    var rut = rc === null ? Promise.resolve([]) : q(SVC.rutParcels, {
+      where: "(BuildingTypeDescription LIKE '%uplex%' OR BuildingTypeDescription LIKE '%riplex%') AND TotalValue > 50000" + rc,
       outFields: 'FormattedLocation,LocationCity,TotalValue,TotalFinishedArea,YearBuilt,SalePrice',
       orderByFields: 'TotalValue ASC', resultRecordCount: 30
     }).catch(function(){ return []; });
@@ -2660,8 +2959,10 @@ function wireTip(){
             + "OR UPPER(Purpose) LIKE '%WALK-OUT BASEMENT%' "
             + "OR UPPER(Purpose) LIKE '%WALKOUT BASEMENT%' "
             + "OR (UPPER(Purpose) LIKE '%BASEMENT%' AND UPPER(Purpose) LIKE '%KITCHEN%'))";
+    var ac = davClause('City');
+    if(ac === null) return Promise.resolve(davOnlyNotice());
     return q(SVC.davPermits, {
-      where: pos + ' AND ' + neg + ' AND Const_Cost > 15000',
+      where: pos + ' AND ' + neg + ' AND Const_Cost > 15000' + ac,
       outFields: 'Address,City,Purpose,Permit_Subtype_Description,Date_Issued,Const_Cost',
       orderByFields: 'Date_Issued DESC', resultRecordCount: 50
     }).then(function(rows){
@@ -2695,9 +2996,11 @@ function wireTip(){
 
   function loadEligible(){
     var zl = ADU_ZONES.map(function(z){ return "'" + z + "'"; }).join(',');
+    var ac = davClause('PropCity');
+    if(ac === null) return Promise.resolve(davOnlyNotice());
     return q(SVC.davParcels, {
       where: "LUDesc = 'SINGLE FAMILY' AND Zoning IN (" + zl + ") "
-           + "AND TotlAppr > 80000 AND TotlAppr < 450000 AND Acres >= 0.17",
+           + "AND TotlAppr > 80000 AND TotlAppr < 450000 AND Acres >= 0.17" + ac,
       outFields: 'PropAddr,PropCity,Zoning,TotlAppr,Acres,SalePrice,OwnDate',
       orderByFields: 'TotlAppr ASC', resultRecordCount: 40
     }).then(function(rows){
@@ -2743,12 +3046,14 @@ function wireTip(){
   function show(tier){
     TIER = tier;
     help.textContent = HELP[tier];
-    if(loaded[tier]){ out.innerHTML = loaded[tier]; return; }
+    var key = tier + '|' + AREA;
+    if(loaded[key]){ out.innerHTML = loaded[key]; return; }
     out.innerHTML = '<p class="msg"><span class="live"></span>Querying county records&hellip;</p>';
     var job = tier === 'permit' ? loadPermits()
             : tier === 'classified' ? loadClassified()
             : tier === 'basement' ? loadBasement() : loadEligible();
-    job.then(function(html){ loaded[tier] = html; if(TIER === tier) out.innerHTML = html; })
+    job.then(function(html){ loaded[key] = html;
+        if(TIER === tier && key === tier + '|' + AREA) out.innerHTML = html; })
        .catch(function(e){
          out.innerHTML = '<p class="msg err">County service did not answer: '
            + esc(e.message) + '</p>';
@@ -2786,6 +3091,32 @@ function wireTip(){
       .then(function(j){ return typeof j.count === 'number' ? j.count : null; })
       .catch(function(){ return null; });
   }
+
+  document.getElementById('aduCity').addEventListener('change', function(e){
+    AREA = e.target.value;
+    /* Three of the four tiers are Davidson-only. Choosing a Rutherford area
+       while sitting on one of those should move you to the tier that covers
+       both counties rather than explaining why this one is empty. */
+    if(area().county === 'rut' && TIER !== 'classified'){
+      TIER = 'classified';
+      [].forEach.call(filt.querySelectorAll('button'), function(x){
+        x.setAttribute('aria-pressed', String(x.dataset.t === 'classified')); });
+    }
+    show(TIER);
+  });
+
+  document.getElementById('aduCity').addEventListener('change', function(e){
+    AREA = e.target.value;
+    /* Three of the four tiers are Davidson-only. Choosing a Rutherford area
+       while sitting on one of those should move you to the tier that covers
+       both counties rather than explaining why this one is empty. */
+    if(area().county === 'rut' && TIER !== 'classified'){
+      TIER = 'classified';
+      [].forEach.call(filt.querySelectorAll('button'), function(x){
+        x.setAttribute('aria-pressed', String(x.dataset.t === 'classified')); });
+    }
+    show(TIER);
+  });
 
   filt.addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
