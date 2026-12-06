@@ -382,22 +382,6 @@ footer a{color:#C6CAC0}
   text-decoration:none;border-bottom:2px solid transparent;
   scroll-snap-align:start;transition:color .15s}
 .pnav-link:hover{color:rgba(255,255,255,.9)}
-/* Declared after the base .pnav rules so it actually wins. Tighter tabs show
-   about four at once instead of two, so the strip reads as a row to scroll
-   rather than a single cut-off label. */
-@media(max-width:900px){
-  .pnav,.pnav-link{padding:.6rem .68rem;font-size:.67rem;letter-spacing:.03em}
-  /* Seven labels will not fit one phone-width row, and a scrolling strip hid
-     Blog, Podcast and Studio behind a gesture nobody makes. Wrapping costs a
-     little height and makes every section discoverable at a glance, which is
-     the better trade on the device most of the traffic arrives on. */
-  .pagenav .wrap{flex-wrap:wrap;overflow-x:visible;scroll-snap-type:none;
-    row-gap:0}
-  .pagenav::after{display:none}
-  .pnav,.pnav-link{flex:0 0 auto}
-  .view,.band,.thesis{scroll-margin-top:5.6rem}
-  .lblg{display:none}
-}
 .lbsm{display:none}
 @media(max-width:900px){.lbsm{display:inline}}
 .pnav{flex:0 0 auto;appearance:none;background:none;border:0;cursor:pointer;
@@ -405,6 +389,18 @@ footer a{color:#C6CAC0}
   letter-spacing:.09em;text-transform:uppercase;padding:1.05rem 1.35rem;
   border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
 .pnav:hover{color:rgba(255,255,255,.9)}
+/* These must come after the base .pnav block above or its padding wins —
+   which is exactly what happened the first time. Eight labels will not fit one
+   phone-width row, and a scrolling strip hid half the sections behind a
+   gesture nobody makes, so the strip wraps instead. */
+@media(max-width:900px){
+  .pnav,.pnav-link{padding:.58rem .6rem;font-size:.66rem;letter-spacing:.02em;
+    flex:0 0 auto}
+  .pagenav .wrap{flex-wrap:wrap;overflow-x:visible;scroll-snap-type:none;row-gap:0}
+  .pagenav::after{display:none}
+  .view,.band,.thesis{scroll-margin-top:5.6rem}
+  .lblg{display:none}
+}
 .pnav[aria-selected="true"]{color:#fff;border-bottom-color:var(--oxide)}
 .view[hidden]{display:none}
 
@@ -516,6 +512,54 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 .epttl a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
 .epttl a:hover{border-color:var(--ledger);color:var(--ledger)}
 @media(max-width:760px){.cast{grid-template-columns:1fr;gap:1.1rem}}
+
+/* ══ IN-LAW SUITES / ADU ══ */
+#aduFilters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem}
+#aduFilters button{appearance:none;background:var(--sheet);
+  border:1px solid var(--rule);border-radius:2px;padding:.5rem .9rem;
+  font:600 .8rem/1 ui-sans-serif,system-ui;color:var(--ink);cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s}
+#aduFilters button:hover{border-color:var(--ledger)}
+#aduFilters button[aria-pressed=true]{background:var(--ledger);
+  border-color:var(--ledger);color:#fff}
+.adustat{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));
+  gap:1rem;margin:0 0 1.6rem;padding:1.1rem 1.2rem;background:var(--sheet);
+  border:1px solid var(--rule)}
+.adustat dd{margin:0;font:700 1.6rem/1 ui-sans-serif,system-ui;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.adustat dt{margin-top:.25rem;font-size:.76rem;color:var(--ink-soft);line-height:1.4}
+.aduhelp{margin:0 0 1.1rem;font-size:.88rem;color:var(--ink-soft);
+  line-height:1.6;max-width:46rem}
+.adurow{display:grid;grid-template-columns:1fr auto;gap:.6rem 1.2rem;
+  padding:.85rem 1rem;border:1px solid var(--rule);border-top:0;
+  background:var(--sheet)}
+.adurow:first-of-type{border-top:1px solid var(--rule)}
+.aduaddr{margin:0;font:600 1rem/1.3 ui-sans-serif,system-ui}
+.adumeta{margin:.3rem 0 0;font-size:.84rem;color:var(--ink-soft);
+  display:flex;gap:.9rem;flex-wrap:wrap}
+.adubadge{display:inline-block;padding:.2rem .5rem;border-radius:2px;
+  font:600 .68rem/1.4 ui-sans-serif,system-ui;letter-spacing:.03em;
+  white-space:nowrap}
+.adubadge.dadu{background:#e8f0e9;color:var(--ledger)}
+.adubadge.apt{background:#f5e6da;color:var(--oxide)}
+.adubadge.cls{background:#e6ebf2;color:#3c5579}
+.aducost{font:600 1rem/1 ui-sans-serif,system-ui;font-variant-numeric:tabular-nums;
+  white-space:nowrap;text-align:right}
+.aduwhy{margin:.45rem 0 0;font-size:.82rem;line-height:1.55;color:var(--ink-soft);
+  padding-left:.7rem;border-left:2px solid var(--rule);max-width:44rem}
+.aducost span{display:block;font-weight:400;font-size:.74rem;
+  color:var(--ink-soft);margin-top:.25rem}
+.adunote{margin:1.8rem 0 0;padding:1rem 1.2rem;background:#faf6ea;
+  border-left:3px solid #b08d3a;font-size:.89rem;line-height:1.65}
+.adunote summary{cursor:pointer;font-weight:600;color:#6b5a28}
+.adunote p{margin:.9rem 0 0;color:#5f5330}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .adunote{background:#262117;border-left-color:#8a6d1f}
+  :root:not([data-theme=light]) .adunote p{color:#cfc5a8}
+  :root:not([data-theme=light]) .adunote summary{color:#e3d7b4}
+}
+@media(max-width:620px){.adurow{grid-template-columns:1fr}
+  .aducost{text-align:left}}
 
 /* ══ KEYWORD THEMES ══ */
 .themegrid{display:grid;gap:1.1rem;grid-template-columns:1fr;margin-top:1.6rem}
@@ -771,6 +815,7 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
   <div class="wrap">
     <button class="pnav" role="tab" aria-selected="true"  data-v="desk"><span class="lblg">Run the numbers</span><span class="lbsm">Numbers</span></button>
     <button class="pnav" role="tab" aria-selected="false" data-v="signals">Signals</button>
+    <button class="pnav" role="tab" aria-selected="false" data-v="adu"><span class="lblg">In-law suites</span><span class="lbsm">ADUs</span></button>
     <button class="pnav" role="tab" aria-selected="false" data-v="map"><span class="lblg">Rezoning map</span><span class="lbsm">Map</span></button>
     <button class="pnav" role="tab" aria-selected="false" data-v="desks">Desks</button>
     <button class="pnav" role="tab" aria-selected="false" data-v="blog">Blog</button>
@@ -1025,6 +1070,64 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
 </div>
 
 <!-- ══════════ REZONING MAP ══════════ -->
+<div class="view" id="v-adu" hidden>
+<section class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>In-law suites and second units</h2>
+      <span class="tag">live &middot; Davidson &amp; Rutherford</span>
+    </div>
+    <p class="secsub">A separate entrance and a second kitchen is the most
+    sought-after configuration in this market and the hardest to search for,
+    because <b>no assessor in either county records a kitchen count.</b> What
+    they do record is who was given permission to build a second dwelling. That
+    turns out to be the better question anyway.</p>
+
+    <div class="adustat" id="aduStat"></div>
+
+    <div class="filters" id="aduFilters">
+      <button data-t="permit" aria-pressed="true">Permitted second unit</button>
+      <button data-t="classified" aria-pressed="false">Already two units</button>
+      <button data-t="basement" aria-pressed="false">Basement conversions</button>
+      <button data-t="eligible" aria-pressed="false">Could add one</button>
+    </div>
+
+    <p class="aduhelp" id="aduHelp"></p>
+    <div id="aduOut"><p class="msg">Loading county records&hellip;</p></div>
+
+    <details class="adunote">
+      <summary>How this is found, and what it cannot tell you</summary>
+      <p><b>The assessor is no help on its own.</b> Of the Davidson parcels
+      holding a permitted second unit, <b id="aduSfPct">most</b> are still
+      classified &ldquo;Single Family&rdquo; in the assessor file. Nothing in
+      the property record changes when a detached accessory dwelling goes up.
+      The building permit is the only public trace.</p>
+
+      <p><b>Do not search the permit text for &ldquo;second kitchen.&rdquo;</b>
+      Roughly 1,200 Davidson permits contain that phrase and essentially all of
+      them are the opposite of what you want &mdash; Metro attaches boilerplate
+      reading <i>&ldquo;NO SECOND KITCHEN, TO REMAIN SINGLE FAMILY
+      RESIDENCE&rdquo;</i> to ordinary single-family permits. A keyword search
+      on that phrase returns houses specifically forbidden a second kitchen.
+      This scanner matches Metro&rsquo;s own permit subtype instead, which is a
+      classification rather than prose.</p>
+
+      <p><b>Rutherford has no equivalent permit feed</b> in the public services,
+      so Rutherford results come from the assessor&rsquo;s building type and
+      show properties already built as two units. A Rutherford in-law suite
+      inside a single-family house is not discoverable from public data; it has
+      to come from the listing.</p>
+
+      <p><b>What still needs confirming.</b> A permit says permission was
+      granted, not that the unit was finished, that the kitchen is still there,
+      or that it may be rented separately. Confirm against the listing, the
+      seller&rsquo;s disclosure and a walkthrough before you underwrite the
+      second unit&rsquo;s income.</p>
+    </details>
+  </div>
+</section>
+</div>
+
 <div class="view" id="v-map" hidden>
 <div class="demobar" id="srcBar" style="background:var(--ledger-lift)">
   <strong>LIVE DATA.</strong> Built from 4,346 current City of Murfreesboro zoning polygons compared against the 3,670-polygon snapshot of 29 November 2017. Likelihood is a model estimate, not a prediction of any commission vote.
@@ -1738,7 +1841,8 @@ $('f_submit').addEventListener('click', async ()=>{
 /* ══════════ VIEW SWITCHING ══════════ */
 (function(){
   var navs = [].slice.call(document.querySelectorAll('.pnav'));
-  var views = {desk:'v-desk', signals:'v-signals', map:'v-map', desks:'v-desks', blog:'v-blog', pod:'v-pod'};
+  var views = {desk:'v-desk', signals:'v-signals', adu:'v-adu', map:'v-map',
+               desks:'v-desks', blog:'v-blog', pod:'v-pod'};
   function show(v){
     navs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.v===v); });
     Object.keys(views).forEach(function(k){
@@ -1976,6 +2080,15 @@ function mapLink(addr, city){
     var hasNum = /^\d/.test(w[0] || '');
     add(norm, 'exact');
     if(si > 0) add(w.slice(0, si + 1).join(' '), 'trimmed');   // drop city/ZIP tail
+    /* Nashville writes a unit fraction between the number and the street —
+       "1110 B LAWRENCE AVE" — but the parcel layer records the address without
+       it. Permits carry the fraction, so anything arriving from the permit
+       feed needs this variant or it degrades to a street-wide match. */
+    if(hasNum && w.length > 2 && /^[A-Z]$/.test(w[1])){
+      var nofrac = [w[0]].concat(w.slice(2));
+      add(nofrac.join(' '), 'trimmed');
+      if(si > 1) add(nofrac.slice(0, si).join(' '), 'trimmed');
+    }
     add((si > 0 ? w.slice(0, si) : w).join(' '), 'no-suffix');
     if(hasNum) add((si > 0 ? w.slice(1, si) : w.slice(1)).join(' '), 'street');
     return out;
@@ -2396,6 +2509,307 @@ function wireTip(){
   }).catch(function(){ /* no feed yet is a normal state */ });
 })();
 
+
+/* ══════════ IN-LAW SUITES / SECOND UNITS ══════════
+   Three tiers of evidence, strongest first. The distinction matters because
+   only the first is proof that a second dwelling was actually approved.
+
+   permit      Metro's own permit subtypes for a second dwelling. Hard
+               evidence: somebody was granted permission to build one.
+   classified  The assessor already calls the building two units. Works in
+               both counties, but it is a duplex, not an in-law suite.
+   eligible    Single-family parcels in the districts where DADUs have in
+               fact been permitted. Nothing is built; this is where one could
+               legally go.
+
+   The subtype strings are Metro's, not ours. Searching the free-text Purpose
+   field for "second kitchen" is actively wrong — see the note in the view. */
+(function(){
+  var out = document.getElementById('aduOut');
+  if(!out) return;
+  var stat = document.getElementById('aduStat'),
+      help = document.getElementById('aduHelp'),
+      filt = document.getElementById('aduFilters');
+  var TIER = 'permit', loaded = {}, statsDone = false;
+
+  /* Districts where a detached accessory dwelling or accessory apartment has
+     actually been permitted, counted from the permit record rather than read
+     out of the zoning code. Ordered by how often it has happened. */
+  var ADU_ZONES = ['R6','R8','RS5','RS7.5','RS10','R10','R6-A','RS40','RS15',
+                   'RS20','R20','RS3.75','R15','RS80','R40'];
+
+  var SUBTYPES = ["'Detached Accessory Dwelling Unit'", "'Accessory Apartment'"];
+
+  function money(v){
+    if(v == null || isNaN(v) || v <= 0) return '—';
+    return v >= 1e6 ? '$' + (v/1e6).toFixed(2) + 'M'
+                    : '$' + Math.round(v).toLocaleString();
+  }
+  function when(ms){
+    if(!ms) return '';
+    var d = new Date(ms);
+    return isNaN(d) ? '' : d.toLocaleDateString('en-US',
+      {month:'short', year:'numeric'});
+  }
+  function esc(x){ return String(x == null ? '' : x)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  /* Clicking an address drops it into the hero lookup, which already knows how
+     to resolve a messy address against both counties. */
+  function addrLink(a){
+    return '<a href="#top" class="adulink" data-a="' + esc(a) + '">'
+      + esc(a) + '</a>';
+  }
+
+  function headline(n, label, note){
+    return '<p class="msg"><b>' + n + '</b> ' + label
+      + (note ? ' &middot; ' + note : '') + '</p>';
+  }
+
+  function loadPermits(){
+    return q(SVC.davPermits, {
+      where: 'Permit_Subtype_Description IN (' + SUBTYPES.join(',') + ')',
+      outFields: 'Address,City,Permit_Subtype_Description,Date_Issued,Const_Cost,Parcel',
+      orderByFields: 'Date_Issued DESC', resultRecordCount: 60
+    }).then(function(rows){
+      if(!rows.length) return '<p class="msg">No permitted second units came back.</p>';
+      var html = headline(rows.length, 'most recent permitted second units in Davidson County',
+        'Metro subtypes &ldquo;Detached Accessory Dwelling Unit&rdquo; and &ldquo;Accessory Apartment&rdquo;');
+      rows.forEach(function(a){
+        var dadu = a.Permit_Subtype_Description === 'Detached Accessory Dwelling Unit';
+        html += '<div class="adurow"><div>'
+          + '<p class="aduaddr">' + addrLink(a.Address || 'address not published') + '</p>'
+          + '<p class="adumeta">'
+          + '<span class="adubadge ' + (dadu ? 'dadu' : 'apt') + '">'
+          + (dadu ? 'Detached unit' : 'Accessory apartment') + '</span>'
+          + '<span>' + esc((a.City || '').toLowerCase().replace(/\b\w/g,
+              function(c){ return c.toUpperCase(); })) + '</span>'
+          + '<span>permit issued ' + when(a.Date_Issued) + '</span>'
+          + '</p></div>'
+          + '<div class="aducost">' + money(a.Const_Cost)
+          + '<span>declared build cost</span></div></div>';
+      });
+      return html;
+    });
+  }
+
+  function loadClassified(){
+    var dav = q(SVC.davParcels, {
+      where: "LUDesc IN ('DUPLEX','TRIPLEX')",
+      outFields: 'PropAddr,PropCity,Zoning,LUDesc,TotlAppr,Acres,SalePrice',
+      orderByFields: 'TotlAppr ASC', resultRecordCount: 30
+    }).catch(function(){ return []; });
+    var rut = q(SVC.rutParcels, {
+      where: "(BuildingTypeDescription LIKE '%uplex%' OR BuildingTypeDescription LIKE '%riplex%') AND TotalValue > 50000",
+      outFields: 'FormattedLocation,LocationCity,TotalValue,TotalFinishedArea,YearBuilt,SalePrice',
+      orderByFields: 'TotalValue ASC', resultRecordCount: 30
+    }).catch(function(){ return []; });
+
+    return Promise.all([dav, rut]).then(function(r){
+      var d = r[0], u = r[1];
+      if(!d.length && !u.length) return '<p class="msg">Nothing came back.</p>';
+      var html = headline(d.length + u.length,
+        'two-unit properties, cheapest first',
+        'already built and classified as two units — a duplex, not an in-law suite');
+      d.forEach(function(a){
+        html += '<div class="adurow"><div>'
+          + '<p class="aduaddr">' + addrLink(a.PropAddr || '—') + '</p>'
+          + '<p class="adumeta"><span class="adubadge cls">' + esc(a.LUDesc) + '</span>'
+          + '<span>' + esc(a.PropCity || 'Davidson') + '</span>'
+          + '<span>zoned ' + esc(a.Zoning || '—') + '</span>'
+          + '<span>' + (a.Acres ? (+a.Acres).toFixed(2) + ' ac' : '') + '</span>'
+          + '</p></div><div class="aducost">' + money(a.TotlAppr)
+          + '<span>assessed</span></div></div>';
+      });
+      u.forEach(function(a){
+        html += '<div class="adurow"><div>'
+          + '<p class="aduaddr">' + addrLink(a.FormattedLocation || '—') + '</p>'
+          + '<p class="adumeta"><span class="adubadge cls">Duplex</span>'
+          + '<span>' + esc((a.LocationCity || 'Rutherford').replace(/\b\w+/g,
+              function(w){ return w[0] + w.slice(1).toLowerCase(); })) + '</span>'
+          + '<span>' + (a.TotalFinishedArea
+              ? (+a.TotalFinishedArea).toLocaleString() + ' sf' : '') + '</span>'
+          + '<span>' + (a.YearBuilt || '') + '</span>'
+          + '</p></div><div class="aducost">' + money(a.TotalValue)
+          + '<span>assessed</span></div></div>';
+      });
+      return html;
+    });
+  }
+
+  /* Basement conversions. Weaker evidence than a permit subtype, because this
+     reads free text, so the exclusions carry the weight.
+
+     Any mention of "second kitchen" is treated as a negation marker and the
+     permit is dropped. That sounds aggressive, but in this corpus roughly
+     1,200 permits contain the phrase and every one examined was Metro's
+     boilerplate forbidding one. A genuine second kitchen is described as an
+     accessory apartment or a DADU, not as a "second kitchen".
+
+     "Walk-out" is the one phrase in the whole feed that implies a separate
+     entrance — Metro never writes "separate entrance" or "private entrance",
+     so a walk-out basement is as close as the record gets. */
+  var BNEG = ['%SECOND KITCHEN%', '%NON COOKING%', '%NON-COOKING%',
+              '%NO SHOWER OR STOVE%', '%NO COOKING%'];
+
+  function loadBasement(){
+    var neg = BNEG.map(function(n){
+      return "UPPER(Purpose) NOT LIKE '" + n + "'"; }).join(' AND ');
+    var pos = "(UPPER(Purpose) LIKE '%FINISH%BASEMENT%' "
+            + "OR UPPER(Purpose) LIKE '%BASEMENT%APARTMENT%' "
+            + "OR UPPER(Purpose) LIKE '%WALK-OUT BASEMENT%' "
+            + "OR UPPER(Purpose) LIKE '%WALKOUT BASEMENT%' "
+            + "OR (UPPER(Purpose) LIKE '%BASEMENT%' AND UPPER(Purpose) LIKE '%KITCHEN%'))";
+    return q(SVC.davPermits, {
+      where: pos + ' AND ' + neg + ' AND Const_Cost > 15000',
+      outFields: 'Address,City,Purpose,Permit_Subtype_Description,Date_Issued,Const_Cost',
+      orderByFields: 'Date_Issued DESC', resultRecordCount: 50
+    }).then(function(rows){
+      if(!rows.length) return '<p class="msg">Nothing came back.</p>';
+      var html = headline(rows.length,
+        'basement conversions permitted in Davidson County',
+        'candidates, not confirmations — a finished basement is a precondition '
+        + 'for a suite, not proof of one');
+      rows.forEach(function(a){
+        var p = (a.Purpose || '').replace(/\s+/g, ' ').trim();
+        var walkout = /WALK-?\s?OUT/i.test(p);
+        var kitchen = /KITCHEN/i.test(p);
+        /* Show the sentence that actually matched, so the claim is checkable
+           rather than taken on trust. */
+        var hit = (p.match(/[^.]*\b(?:basement|walk-?\s?out)\b[^.]*\./i) || [p])[0];
+        html += '<div class="adurow"><div>'
+          + '<p class="aduaddr">' + addrLink(a.Address || '—') + '</p>'
+          + '<p class="adumeta">'
+          + (walkout ? '<span class="adubadge dadu">Walk-out</span>' : '')
+          + (kitchen ? '<span class="adubadge apt">Kitchen in scope</span>' : '')
+          + '<span>' + esc(a.City || '') + '</span>'
+          + '<span>' + when(a.Date_Issued) + '</span></p>'
+          + '<p class="aduwhy">' + esc(hit.slice(0, 200))
+          + (hit.length > 200 ? '…' : '') + '</p></div>'
+          + '<div class="aducost">' + money(a.Const_Cost)
+          + '<span>declared cost</span></div></div>';
+      });
+      return html;
+    });
+  }
+
+  function loadEligible(){
+    var zl = ADU_ZONES.map(function(z){ return "'" + z + "'"; }).join(',');
+    return q(SVC.davParcels, {
+      where: "LUDesc = 'SINGLE FAMILY' AND Zoning IN (" + zl + ") "
+           + "AND TotlAppr > 80000 AND TotlAppr < 450000 AND Acres >= 0.17",
+      outFields: 'PropAddr,PropCity,Zoning,TotlAppr,Acres,SalePrice,OwnDate',
+      orderByFields: 'TotlAppr ASC', resultRecordCount: 40
+    }).then(function(rows){
+      if(!rows.length) return '<p class="msg">Nothing matched.</p>';
+      var html = headline(rows.length,
+        'single-family parcels where a detached unit could go',
+        'zoned in a district where Metro has actually issued these permits, '
+        + 'at least 0.17 acre, assessed under $450k');
+      rows.forEach(function(a){
+        html += '<div class="adurow"><div>'
+          + '<p class="aduaddr">' + addrLink(a.PropAddr || '—') + '</p>'
+          + '<p class="adumeta">'
+          + '<span class="adubadge dadu">' + esc(a.Zoning) + '</span>'
+          + '<span>' + esc(a.PropCity || 'Davidson') + '</span>'
+          + '<span>' + (+a.Acres).toFixed(2) + ' ac</span>'
+          + (a.SalePrice > 1000 ? '<span>last sold ' + money(a.SalePrice) + '</span>' : '')
+          + '</p></div><div class="aducost">' + money(a.TotlAppr)
+          + '<span>assessed</span></div></div>';
+      });
+      return html;
+    });
+  }
+
+  var HELP = {
+    permit: 'Metro classifies these at the permit counter, so this is a record '
+      + 'that somebody was granted permission to build a second dwelling with '
+      + 'its own entrance and kitchen. It is the strongest evidence available '
+      + 'without walking the property.',
+    classified: 'The assessor already counts the building as two units. Honest '
+      + 'two-unit product for a house hack, but it is a duplex — purpose-built '
+      + 'as two units rather than a house with a suite in it.',
+    basement: 'Permits to finish a basement, with Metro\'s "no second kitchen" '
+      + 'boilerplate filtered out. This is a candidate list, not a confirmed '
+      + 'one: a finished basement is what a suite needs, not proof there is '
+      + 'one. "Walk-out" is flagged because it is the only phrase in the whole '
+      + 'permit feed that implies its own entrance.',
+    eligible: 'Nothing is built here yet. These are single-family parcels in '
+      + 'the districts where Metro has in fact issued detached-unit permits, '
+      + 'big enough to put one on. Confirm the district still allows it and '
+      + 'what the setbacks cost you before you offer.'
+  };
+
+  function show(tier){
+    TIER = tier;
+    help.textContent = HELP[tier];
+    if(loaded[tier]){ out.innerHTML = loaded[tier]; return; }
+    out.innerHTML = '<p class="msg"><span class="live"></span>Querying county records&hellip;</p>';
+    var job = tier === 'permit' ? loadPermits()
+            : tier === 'classified' ? loadClassified()
+            : tier === 'basement' ? loadBasement() : loadEligible();
+    job.then(function(html){ loaded[tier] = html; if(TIER === tier) out.innerHTML = html; })
+       .catch(function(e){
+         out.innerHTML = '<p class="msg err">County service did not answer: '
+           + esc(e.message) + '</p>';
+       });
+  }
+
+  /* Counts across the whole record, not just the page shown. */
+  function counts(){
+    if(statsDone) return;
+    statsDone = true;
+    var jobs = [
+      qCount(SVC.davPermits, 'Permit_Subtype_Description IN (' + SUBTYPES.join(',') + ')'),
+      qCount(SVC.davParcels, "LUDesc IN ('DUPLEX','TRIPLEX')"),
+      qCount(SVC.rutParcels, "BuildingTypeDescription LIKE '%uplex%' OR BuildingTypeDescription LIKE '%riplex%'")
+    ];
+    Promise.all(jobs).then(function(c){
+      stat.innerHTML =
+        '<div><dd>' + (c[0] == null ? '—' : c[0].toLocaleString()) + '</dd>'
+        + '<dt>Davidson permits for a second dwelling</dt></div>'
+        + '<div><dd>' + (c[1] == null ? '—' : c[1].toLocaleString()) + '</dd>'
+        + '<dt>Davidson parcels classified duplex or triplex</dt></div>'
+        + '<div><dd>' + (c[2] == null ? '—' : c[2].toLocaleString()) + '</dd>'
+        + '<dt>Rutherford duplex and triplex buildings</dt></div>'
+        + '<div><dd>79%</dd>'
+        + '<dt>of permitted second units still filed as &ldquo;Single Family&rdquo;</dt></div>';
+      var el = document.getElementById('aduSfPct');
+      if(el) el.textContent = '340 of 430 sampled';
+    }).catch(function(){ stat.innerHTML = ''; });
+  }
+
+  function qCount(url, where){
+    var u = url + '/query?' + new URLSearchParams(
+      {where:where, returnCountOnly:'true', f:'json'}).toString();
+    return fetch(u).then(function(r){ return r.json(); })
+      .then(function(j){ return typeof j.count === 'number' ? j.count : null; })
+      .catch(function(){ return null; });
+  }
+
+  filt.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    [].forEach.call(filt.querySelectorAll('button'), function(x){
+      x.setAttribute('aria-pressed', String(x === b)); });
+    show(b.dataset.t);
+  });
+
+  out.addEventListener('click', function(e){
+    var a = e.target.closest('.adulink'); if(!a) return;
+    var inp = document.getElementById('lkAddr');
+    if(!inp) return;
+    inp.value = a.dataset.a;
+    var go = document.getElementById('lkGo');
+    if(go) go.click();
+  });
+
+  /* Only hit the services when the tab is actually opened. */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-v="adu"]');
+    if(t){ counts(); show(TIER); }
+  });
+  if(location.hash === '#adu'){ counts(); show('permit'); }
+})();
 
 /* ══════════ DESK COLUMN SWITCHER ══════════ */
 (function(){
