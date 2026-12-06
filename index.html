@@ -542,6 +542,9 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 .qtab td:first-child{text-align:left;font-weight:600}
 .qtab tbody tr:hover{background:rgba(47,79,58,.045)}
 .qtab .qinc{font-weight:700;color:var(--ledger)}
+.qtab tr.capped{opacity:.55}
+.qcap{display:block;font-weight:400;font-size:.68rem;color:#a4524a;margin-top:.15rem}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .qcap{color:#d0806e}}
 .qtab tr.jumbo td:first-child::after{content:'jumbo';display:inline-block;
   margin-left:.45rem;padding:.1rem .35rem;border-radius:2px;background:#f3e4da;
   color:var(--oxide);font:600 .6rem/1.4 ui-sans-serif,system-ui;
@@ -1020,25 +1023,29 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
       <h2>What it takes to qualify</h2>
       <span class="tag" id="qRateTag">live rate</span>
     </div>
+    <p class="secsub" id="qNote"></p>
     <p class="secsub">Income, debt capacity and cash required at every loan size
     from $150,000 to $1 million. Recalculated against this week&rsquo;s Freddie
     Mac survey rate, so it does not go stale between visits. Rutherford County
     tax and Murfreesboro insurance are built in.</p>
 
     <div class="qctl">
-      <label>Down payment
-        <select id="qDown">
-          <option value="0.03">3%</option>
-          <option value="0.05">5%</option>
-          <option value="0.10" selected>10%</option>
-          <option value="0.20">20%</option>
+      <label>Loan type
+        <select id="qProg">
+          <option value="conv" selected>Conventional</option>
+          <option value="fha">FHA</option>
+          <option value="usda">USDA</option>
+          <option value="va">VA</option>
         </select>
+      </label>
+      <label>Down payment
+        <select id="qDown"></select>
       </label>
       <label>Other monthly debt
         <select id="qDebt">
-          <option value="0">$0</option>
+          <option value="0" selected>$0</option>
           <option value="300">$300</option>
-          <option value="600" selected>$600</option>
+          <option value="600">$600</option>
           <option value="1000">$1,000</option>
           <option value="1500">$1,500</option>
         </select>
@@ -2678,88 +2685,154 @@ function wireTip(){
 
 
 /* ══════════ QUALIFY TABLE ══════════
-   Income, debt capacity and cash at every loan size, recomputed in the page so
-   it tracks the rate rather than being a snapshot someone has to remember to
-   update. Falls back to the last published survey rate if rates.json is
-   unreachable, and says which it used either way.
+   Income, debt capacity and cash at every loan size, by programme, recomputed
+   in the page so it tracks the rate instead of being a snapshot nobody
+   remembers to update.
 
-   Tax is Tennessee's 25% residential assessment ratio applied to the combined
-   Rutherford and Murfreesboro rate; insurance is the Murfreesboro average per
-   dollar of dwelling coverage, with coverage taken as 80% of price because
-   land is not insured. */
+   Each programme has its own down payment, mortgage-insurance structure and
+   debt-to-income ceiling, and those differences move the answer more than the
+   rate does. The counterintuitive one is USDA: zero down, but a 29% housing
+   ratio, so it needs MORE income than FHA at the same price. Paired with its
+   income cap, that leaves a narrow band where a USDA buyer both qualifies and
+   is still eligible — worth seeing rather than discovering at application.
+
+   Upfront fees (FHA 1.75%, USDA 1%, VA funding fee) are financed into the
+   loan, which is how they are almost always done, so the loan exceeds the
+   price minus the down payment. */
 (function(){
   var tab = document.getElementById('qTab');
   if(!tab) return;
   var body = tab.querySelector('tbody'),
-      tag  = document.getElementById('qRateTag');
+      tag  = document.getElementById('qRateTag'),
+      note = document.getElementById('qNote'),
+      selP = document.getElementById('qProg'),
+      selD = document.getElementById('qDown');
 
-  var INS_PER_DOLLAR = 4085 / 400000,   // Murfreesboro average annual premium
-      COVERAGE       = 0.80,            // dwelling coverage as a share of price
-      FRONT = 0.33, BACK = 0.45,
-      CLOSING = 0.03,
-      CONFORMING = 855400,              // FHFA one-unit limit, 2027
+  var INS_PER_DOLLAR = 4085 / 400000,  // Murfreesboro average annual premium
+      COVERAGE = 0.80,                 // land is not insured
+      CLOSING  = 0.03,
       FALLBACK = 7.21;
+
+  var PROG = {
+    conv: {
+      name:'Conventional', downs:[0.03,0.05,0.10,0.15,0.20], def:0.05,
+      upfront:0, front:0.45, back:0.45, limit:855400,
+      mi:function(d){ return d>=0.20?0 : d>=0.15?0.0032 : d>=0.10?0.005
+                           : d>=0.05?0.0073 : 0.009; },
+      note:'Conforming limit $855,400 for 2027. Mortgage insurance comes off '
+         + 'at 20% equity, by request at 80% LTV and automatically at 78%, so '
+         + 'it is temporary — unlike FHA. Above the limit the loan is a jumbo '
+         + 'and the terms change.'
+    },
+    fha: {
+      name:'FHA', downs:[0.035,0.05,0.10], def:0.035,
+      upfront:0.0175, front:0.50, back:0.50, limit:556010,
+      mi:function(d){ return d>=0.10?0.0050 : 0.0055; },
+      note:'3.5% down at 580+ FICO. Upfront premium of 1.75% is financed into '
+         + 'the loan, and the 0.55% annual premium runs for the life of the '
+         + 'loan when you put under 10% down — the only way off it is a '
+         + 'refinance. The 2027 floor is $556,010; Rutherford’s exact '
+         + 'limit should be confirmed on HUD’s lookup. More forgiving on '
+         + 'credit and on debt-to-income than conventional.'
+    },
+    usda: {
+      name:'USDA', downs:[0,0.05,0.10], def:0,
+      upfront:0.0100, front:0.29, back:0.41, limit:0, incomeCap:132050,
+      mi:function(){ return 0.0035; },
+      note:'Zero down, but two catches that decide most of these deals. The '
+         + 'housing ratio is capped at 29%, tighter than every other '
+         + 'programme, so USDA needs MORE income than FHA at the same price. '
+         + 'And household income cannot exceed $132,050 in the Nashville '
+         + 'metro, which closes the window from the other side. Property must '
+         + 'be in an eligible area: in Rutherford that is Christiana, '
+         + 'Eagleville, Rockvale, Lascassas and Readyville — not Murfreesboro, '
+         + 'Smyrna or La Vergne. Switch taxes to unincorporated county below, '
+         + 'since no eligible area is inside a city.'
+    },
+    va: {
+      name:'VA', downs:[0,0.05,0.10], def:0,
+      upfront:0.0215, front:0.41, back:0.41, limit:0,
+      mi:function(){ return 0; },
+      note:'Zero down and no monthly mortgage insurance at all, which is why '
+         + 'the payment beats every other zero-down option. The 2.15% funding '
+         + 'fee is financed and is waived entirely for veterans with a '
+         + 'service-connected disability rating — worth checking, because it '
+         + 'is roughly $7,500 on a $350,000 purchase. No loan limit with full '
+         + 'entitlement. VA also underwrites residual income alongside '
+         + 'debt-to-income, so the 41% here is a guideline rather than a wall.'
+    }
+  };
 
   var rate = FALLBACK, rateNote = 'survey rate';
 
-  /* Mortgage insurance roughly tracks loan-to-value. Rounded tiers, because
-     the real number depends on credit score and the insurer. */
-  function miRate(down){
-    if(down >= 0.20) return 0;
-    if(down >= 0.15) return 0.0032;
-    if(down >= 0.10) return 0.005;
-    if(down >= 0.05) return 0.0073;
-    return 0.009;
-  }
-
   function usd(v){ return '$' + Math.round(v).toLocaleString(); }
 
+  function fillDowns(){
+    var pr = PROG[selP.value];
+    selD.innerHTML = pr.downs.map(function(d){
+      return '<option value="' + d + '"' + (d === pr.def ? ' selected' : '')
+           + '>' + (d === 0 ? '0% (nothing down)' : (d * 100).toFixed(d < 0.04 ? 1 : 0) + '%')
+           + '</option>';
+    }).join('');
+  }
+
   function paint(){
-    var down = parseFloat(document.getElementById('qDown').value),
+    var pr    = PROG[selP.value],
+        down  = parseFloat(selD.value),
         other = parseFloat(document.getElementById('qDebt').value),
         taxRate = parseFloat(document.getElementById('qTax').value),
-        mi = miRate(down),
-        m = rate / 100 / 12,
-        rows = '';
+        mi    = pr.mi(down),
+        m     = rate / 100 / 12,
+        rows  = '';
 
     for(var loan = 150000; loan <= 1000000; loan += 50000){
       var price = loan / (1 - down),
-          pi    = loan * m / (1 - Math.pow(1 + m, -360)),
-          tax   = price * taxRate / 12,
-          ins   = price * COVERAGE * INS_PER_DOLLAR / 12,
-          mins  = loan * mi / 12,
-          piti  = pi + tax + ins + mins;
+          /* The upfront fee rides on top of the base loan. */
+          financed = loan * (1 + pr.upfront),
+          pi   = financed * m / (1 - Math.pow(1 + m, -360)),
+          tax  = price * taxRate / 12,
+          ins  = price * COVERAGE * INS_PER_DOLLAR / 12,
+          mins = financed * mi / 12,
+          piti = pi + tax + ins + mins;
 
-      /* A lender runs both ratios and the tighter one governs. */
-      var income  = Math.max(piti / FRONT, (piti + other) / BACK),
-          maxDebt = income * BACK - piti,
-          cash    = price * down + price * CLOSING + (tax + ins) * 2 + piti * 2;
+      /* Housing ratio and total-debt ratio are both tested; the tighter one
+         governs. With no other debt the housing ratio always binds. */
+      var income  = Math.max(piti / pr.front, (piti + other) / pr.back),
+          maxDebt = income * pr.back - piti,
+          cash    = price * down + price * CLOSING + (tax + ins) * 2
+                  + (down >= 0.05 ? piti * 2 : 0);
 
-      rows += '<tr' + (loan > CONFORMING ? ' class="jumbo"' : '') + '>'
+      /* USDA caps household income, so above a certain price the programme
+         asks for more income than it permits. That is the real ceiling on a
+         USDA purchase here, and it is not a loan limit. */
+      var capped = pr.incomeCap && income * 12 > pr.incomeCap;
+      rows += '<tr' + (pr.limit && loan > pr.limit ? ' class="jumbo"'
+                     : capped ? ' class="capped"' : '') + '>'
             + '<td>' + usd(loan) + '</td>'
             + '<td>' + usd(price) + '</td>'
             + '<td>' + usd(piti) + '</td>'
-            + '<td class="qinc">' + usd(income * 12) + '</td>'
+            + '<td class="qinc">' + usd(income * 12)
+            + (capped ? '<span class="qcap">over the income cap</span>' : '') + '</td>'
             + '<td>' + usd(maxDebt) + '</td>'
             + '<td>' + usd(cash) + '</td></tr>';
     }
     body.innerHTML = rows;
-    /* Keep this short — the section header is a flex row and a long tag
-       pushed the page 12px wider than a phone. Provenance goes in the title
-       and is spelled out in the note below the table. */
-    tag.textContent = rate.toFixed(2) + '% 30-yr';
+    note.innerHTML = pr.note;
+    tag.textContent = rate.toFixed(2) + '% · ' + pr.name;
     tag.title = rateNote;
   }
 
+  selP.addEventListener('change', function(){ fillDowns(); paint(); });
   ['qDown','qDebt','qTax'].forEach(function(id){
     document.getElementById(id).addEventListener('change', paint);
   });
 
+  fillDowns();
   fetch('rates.json').then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(d){
       if(typeof d.rate30 === 'number'){
         rate = d.rate30;
-        rateNote = 'Freddie Mac, week of ' + d.survey_date;
+        rateNote = 'Freddie Mac survey, week of ' + d.survey_date;
       }
     })
     .catch(function(){ rateNote = 'last published survey rate'; })
