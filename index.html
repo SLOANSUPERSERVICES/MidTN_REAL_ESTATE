@@ -553,6 +553,18 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
 
 /* ══ IN-LAW SUITES / ADU ══ */
 .aduarea{margin:0 0 1rem}
+.adustale{margin:-.4rem 0 1rem;padding:.6rem .85rem;background:#faf6ea;
+  border-left:3px solid #b08d3a;font-size:.84rem;line-height:1.55;color:#6b5a28;
+  max-width:46rem}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .adustale{background:#262117;color:#cfc5a8}
+}
+.adufresh{color:var(--ledger);font-weight:600}
+.aduold{color:#a4663a;font-weight:600}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .adufresh{color:#8fb89c}
+  :root:not([data-theme=light]) .aduold{color:#d08a5e}
+}
 
 #aduFilters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem}
 #aduFilters button{appearance:none;background:var(--sheet);
@@ -1224,6 +1236,14 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
             <option value="dav:JOELTON">Joelton</option>
             <option value="dav:WHITES CREEK">Whites Creek</option>
           </optgroup>
+        </select>
+      </label>
+      <label>Permit age
+        <select id="aduAge">
+          <option value="60">Last 60 days</option>
+          <option value="90" selected>Last 90 days</option>
+          <option value="180">Last 6 months</option>
+          <option value="0">All on record</option>
         </select>
       </label>
     </div>
@@ -2390,7 +2410,11 @@ function mapLink(addr, city){
           href:mapLink(a.Address, 'Nashville')};
       }); }).catch(function(){ return []; });
 
-    var sales = q(SVC.rutParcels, {where:'SalePrice > 400000 AND TotalValue > 100000',
+    /* Rutherford publishes on roughly a month's lag, so a 120-day floor on the
+       sale date is about three months of actually-available history. Without a
+       floor, a stalled feed would quietly keep showing last year's sales. */
+    var sales = q(SVC.rutParcels, {where:"SalePrice > 400000 AND TotalValue > 100000"
+        + " AND SaleDate >= CURRENT_TIMESTAMP - INTERVAL '120' DAY",
         outFields:'FormattedLocation,LocationCity,SaleDate,SalePrice,TotalValue,AppraisalArea,CALCACRES',
         orderByFields:'SaleDate DESC', resultRecordCount:10})
       .then(function(r){ return r.filter(function(a){
@@ -2798,7 +2822,35 @@ function wireTip(){
   var stat = document.getElementById('aduStat'),
       help = document.getElementById('aduHelp'),
       filt = document.getElementById('aduFilters');
-  var TIER = 'permit', AREA = 'all', loaded = {}, statsDone = false;
+  var TIER = 'permit', AREA = 'all', AGE = 90, loaded = {}, statsDone = false;
+
+  /* Recency. These feeds go back years, and ordering by date alone still left
+     two thirds of the basement list older than three months — old enough that
+     the work is long finished and the property may have traded since. The
+     window is applied in the query, and every row carries its own age so a
+     stale record can never pass for a fresh one.
+
+     ArcGIS wants a TIMESTAMP literal here; epoch milliseconds are rejected. */
+  function ageClause(field){
+    if(!AGE) return '';
+    var d = new Date(Date.now() - AGE * 86400000);
+    var p2 = function(n){ return String(n).padStart(2, '0'); };
+    return " AND " + field + " >= TIMESTAMP '" + d.getUTCFullYear() + '-'
+      + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + " 00:00:00'";
+  }
+
+  function ageLabel(ms){
+    if(!ms) return '';
+    var days = Math.round((Date.now() - ms) / 86400000);
+    if(days < 0) return '';
+    var txt = days < 1 ? 'today'
+            : days === 1 ? 'yesterday'
+            : days < 31 ? days + ' days ago'
+            : days < 365 ? Math.round(days / 30.4) + ' months ago'
+            : (days / 365).toFixed(1) + ' years ago';
+    return '<span class="' + (days > 90 ? 'aduold' : 'adufresh') + '">'
+      + txt + '</span>';
+  }
 
   /* Area filter. The value is "county:CITY", with * meaning the whole county.
      Three of the four tiers are built on the Davidson permit feed, which has
@@ -2866,7 +2918,8 @@ function wireTip(){
     var ac = davClause('City');
     if(ac === null) return Promise.resolve(davOnlyNotice());
     return q(SVC.davPermits, {
-      where: 'Permit_Subtype_Description IN (' + SUBTYPES.join(',') + ')' + ac,
+      where: 'Permit_Subtype_Description IN (' + SUBTYPES.join(',') + ')'
+             + ac + ageClause('Date_Issued'),
       outFields: 'Address,City,Permit_Subtype_Description,Date_Issued,Const_Cost,Parcel',
       orderByFields: 'Date_Issued DESC', resultRecordCount: 60
     }).then(function(rows){
@@ -2883,6 +2936,7 @@ function wireTip(){
           + '<span>' + esc((a.City || '').toLowerCase().replace(/\b\w/g,
               function(c){ return c.toUpperCase(); })) + '</span>'
           + '<span>permit issued ' + when(a.Date_Issued) + '</span>'
+          + ageLabel(a.Date_Issued)
           + '</p></div>'
           + '<div class="aducost">' + money(a.Const_Cost)
           + '<span>declared build cost</span></div></div>';
@@ -2895,12 +2949,12 @@ function wireTip(){
     var dc = davClause('PropCity'), rc = rutClause('LocationCity');
     var dav = dc === null ? Promise.resolve([]) : q(SVC.davParcels, {
       where: "LUDesc IN ('DUPLEX','TRIPLEX')" + dc,
-      outFields: 'PropAddr,PropCity,Zoning,LUDesc,TotlAppr,Acres,SalePrice',
+      outFields: 'PropAddr,PropCity,Zoning,LUDesc,TotlAppr,Acres,SalePrice,OwnDate',
       orderByFields: 'TotlAppr ASC', resultRecordCount: 30
     }).catch(function(){ return []; });
     var rut = rc === null ? Promise.resolve([]) : q(SVC.rutParcels, {
       where: "(BuildingTypeDescription LIKE '%uplex%' OR BuildingTypeDescription LIKE '%riplex%') AND TotalValue > 50000" + rc,
-      outFields: 'FormattedLocation,LocationCity,TotalValue,TotalFinishedArea,YearBuilt,SalePrice',
+      outFields: 'FormattedLocation,LocationCity,TotalValue,TotalFinishedArea,YearBuilt,SalePrice,SaleDate',
       orderByFields: 'TotalValue ASC', resultRecordCount: 30
     }).catch(function(){ return []; });
 
@@ -2909,7 +2963,11 @@ function wireTip(){
       if(!d.length && !u.length) return '<p class="msg">Nothing came back.</p>';
       var html = headline(d.length + u.length,
         'two-unit properties, cheapest first',
-        'already built and classified as two units — a duplex, not an in-law suite');
+        'already built and classified as two units — a duplex, not an in-law suite')
+        + '<p class="adustale">These are assessor records, not listings. There '
+        + 'is no listing date to filter on, so the permit-age window above does '
+        + 'not apply here — the date shown is when the current owner took '
+        + 'title. None of these is necessarily for sale.</p>';
       d.forEach(function(a){
         html += '<div class="adurow"><div>'
           + '<p class="aduaddr">' + addrLink(a.PropAddr || '—') + '</p>'
@@ -2917,6 +2975,7 @@ function wireTip(){
           + '<span>' + esc(a.PropCity || 'Davidson') + '</span>'
           + '<span>zoned ' + esc(a.Zoning || '—') + '</span>'
           + '<span>' + (a.Acres ? (+a.Acres).toFixed(2) + ' ac' : '') + '</span>'
+          + (a.OwnDate ? '<span>owned since ' + when(a.OwnDate) + '</span>' : '')
           + '</p></div><div class="aducost">' + money(a.TotlAppr)
           + '<span>assessed</span></div></div>';
       });
@@ -2929,6 +2988,7 @@ function wireTip(){
           + '<span>' + (a.TotalFinishedArea
               ? (+a.TotalFinishedArea).toLocaleString() + ' sf' : '') + '</span>'
           + '<span>' + (a.YearBuilt || '') + '</span>'
+          + (a.SaleDate ? '<span>last sold ' + when(a.SaleDate) + '</span>' : '')
           + '</p></div><div class="aducost">' + money(a.TotalValue)
           + '<span>assessed</span></div></div>';
       });
@@ -2962,7 +3022,8 @@ function wireTip(){
     var ac = davClause('City');
     if(ac === null) return Promise.resolve(davOnlyNotice());
     return q(SVC.davPermits, {
-      where: pos + ' AND ' + neg + ' AND Const_Cost > 15000' + ac,
+      where: pos + ' AND ' + neg + ' AND Const_Cost > 15000' + ac
+             + ageClause('Date_Issued'),
       outFields: 'Address,City,Purpose,Permit_Subtype_Description,Date_Issued,Const_Cost',
       orderByFields: 'Date_Issued DESC', resultRecordCount: 50
     }).then(function(rows){
@@ -2984,7 +3045,8 @@ function wireTip(){
           + (walkout ? '<span class="adubadge dadu">Walk-out</span>' : '')
           + (kitchen ? '<span class="adubadge apt">Kitchen in scope</span>' : '')
           + '<span>' + esc(a.City || '') + '</span>'
-          + '<span>' + when(a.Date_Issued) + '</span></p>'
+          + '<span>' + when(a.Date_Issued) + '</span>'
+          + ageLabel(a.Date_Issued) + '</p>'
           + '<p class="aduwhy">' + esc(hit.slice(0, 200))
           + (hit.length > 200 ? '…' : '') + '</p></div>'
           + '<div class="aducost">' + money(a.Const_Cost)
@@ -3008,7 +3070,9 @@ function wireTip(){
       var html = headline(rows.length,
         'single-family parcels where a detached unit could go',
         'zoned in a district where Metro has actually issued these permits, '
-        + 'at least 0.17 acre, assessed under $450k');
+        + 'at least 0.17 acre, assessed under $450k')
+        + '<p class="adustale">Assessor records, not listings. Nothing here is '
+        + 'on the market and the permit-age window does not apply.</p>';
       rows.forEach(function(a){
         html += '<div class="adurow"><div>'
           + '<p class="aduaddr">' + addrLink(a.PropAddr || '—') + '</p>'
@@ -3046,14 +3110,15 @@ function wireTip(){
   function show(tier){
     TIER = tier;
     help.textContent = HELP[tier];
-    var key = tier + '|' + AREA;
+    var key = tier + '|' + AREA + '|' + AGE;
     if(loaded[key]){ out.innerHTML = loaded[key]; return; }
     out.innerHTML = '<p class="msg"><span class="live"></span>Querying county records&hellip;</p>';
     var job = tier === 'permit' ? loadPermits()
             : tier === 'classified' ? loadClassified()
             : tier === 'basement' ? loadBasement() : loadEligible();
     job.then(function(html){ loaded[key] = html;
-        if(TIER === tier && key === tier + '|' + AREA) out.innerHTML = html; })
+        if(TIER === tier && key === tier + '|' + AREA + '|' + AGE)
+          out.innerHTML = html; })
        .catch(function(e){
          out.innerHTML = '<p class="msg err">County service did not answer: '
            + esc(e.message) + '</p>';
@@ -3092,6 +3157,11 @@ function wireTip(){
       .catch(function(){ return null; });
   }
 
+  document.getElementById('aduAge').addEventListener('change', function(e){
+    AGE = parseInt(e.target.value, 10) || 0;
+    show(TIER);
+  });
+
   document.getElementById('aduCity').addEventListener('change', function(e){
     AREA = e.target.value;
     /* Three of the four tiers are Davidson-only. Choosing a Rutherford area
@@ -3102,6 +3172,11 @@ function wireTip(){
       [].forEach.call(filt.querySelectorAll('button'), function(x){
         x.setAttribute('aria-pressed', String(x.dataset.t === 'classified')); });
     }
+    show(TIER);
+  });
+
+  document.getElementById('aduAge').addEventListener('change', function(e){
+    AGE = parseInt(e.target.value, 10) || 0;
     show(TIER);
   });
 
