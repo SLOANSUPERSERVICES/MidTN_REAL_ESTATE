@@ -554,6 +554,13 @@ input[type=range]{width:100%;accent-color:var(--oxide);margin:.2rem 0}
   :root:not([data-theme=light]) .qtab tbody tr:hover{background:rgba(255,255,255,.04)}
 }
 
+.softctl{margin:0 0 1.2rem}
+.softcity{display:block;font-size:.74rem;color:var(--ink-soft);margin-top:.1rem}
+.qtab tr.softy td:first-child::after{content:'soft';display:inline-block;
+  margin-left:.45rem;padding:.1rem .35rem;border-radius:2px;background:#e8f0e9;
+  color:var(--ledger);font:600 .6rem/1.4 ui-sans-serif,system-ui;
+  letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+
 /* ══ IN-LAW SUITES / ADU ══ */
 .aduarea{margin:0 0 1rem}
 .adustale{margin:-.4rem 0 1rem;padding:.6rem .85rem;background:#faf6ea;
@@ -872,6 +879,7 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
     <button class="pnav" role="tab" aria-selected="true"  data-v="desk"><span class="lblg">Run the numbers</span><span class="lbsm">Numbers</span></button>
     <button class="pnav" role="tab" aria-selected="false" data-v="signals">Signals</button>
     <button class="pnav" role="tab" aria-selected="false" data-v="adu"><span class="lblg">In-law suites</span><span class="lbsm">ADUs</span></button>
+    <button class="pnav" role="tab" aria-selected="false" data-v="soft"><span class="lblg">Soft market</span><span class="lbsm">Soft</span></button>
     <button class="pnav" role="tab" aria-selected="false" data-v="map"><span class="lblg">Rezoning map</span><span class="lbsm">Map</span></button>
     <button class="pnav" role="tab" aria-selected="false" data-v="desks">Desks</button>
     <button class="pnav" role="tab" aria-selected="false" data-v="blog">Blog</button>
@@ -1293,6 +1301,65 @@ button.try:hover{color:var(--oxide);border-bottom-color:var(--oxide)}
       or that it may be rented separately. Confirm against the listing, the
       seller&rsquo;s disclosure and a walkthrough before you underwrite the
       second unit&rsquo;s income.</p>
+    </details>
+  </div>
+</section>
+</div>
+
+<div class="view" id="v-soft" hidden>
+<section class="band">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Where sellers are capitulating</h2>
+      <span class="tag" id="softTag">live &middot; Rutherford records</span>
+    </div>
+    <p class="secsub">A listing that has sat 120 days is only a deal if the
+    seller will take a number. This is what tired inventory has <b>actually
+    closed for</b> against the county&rsquo;s own assessment, by submarket, so
+    an offer can be anchored to recorded sales rather than to the asking price.</p>
+
+    <div class="qctl softctl">
+      <label>Window
+        <select id="softWin">
+          <option value="180">Last 6 months</option>
+          <option value="365">Last 12 months</option>
+          <option value="550" selected>Last 18 months</option>
+        </select>
+      </label>
+      <label>Minimum price
+        <select id="softMin">
+          <option value="75000">$75,000</option>
+          <option value="150000" selected>$150,000</option>
+          <option value="300000">$300,000</option>
+        </select>
+      </label>
+      <label>Show
+        <select id="softView">
+          <option value="areas" selected>Submarkets</option>
+          <option value="deals">Deepest discounts</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="softOut"><p class="msg">Loading county records&hellip;</p></div>
+
+    <details class="adunote" id="softMls">
+      <summary>Why there are no listings on this page</summary>
+      <p><b>There is no open MLS feed.</b> Redfin, Zillow and Realtor.com all
+      display licensed data under contract &mdash; that is what the Realtracs
+      licensing dispute was about this year. Scraping any of them would put
+      listing content on a licensed agent&rsquo;s site without display rights,
+      which is a real problem and not one worth having.</p>
+      <p><b>What this page uses instead</b> is the recorded sale: price, date
+      and the assessor&rsquo;s value, straight from Rutherford County. A
+      recorded sale is better evidence than an asking price anyway &mdash; it
+      is what somebody actually paid.</p>
+      <p><b>The listing half is a socket, not a gap.</b> Realtracs serves IDX
+      through a RESO-certified MLS&nbsp;Grid Web API. Once that licence is in
+      place, days-on-market, cumulative DOM and price-drop history drop into
+      this same table through <code>mls_adapter.js</code>, which already
+      defines the fields and is wired to stay dark until credentials exist.
+      Nothing here needs rebuilding for that.</p>
     </details>
   </div>
 </section>
@@ -2011,7 +2078,7 @@ $('f_submit').addEventListener('click', async ()=>{
 /* ══════════ VIEW SWITCHING ══════════ */
 (function(){
   var navs = [].slice.call(document.querySelectorAll('.pnav'));
-  var views = {desk:'v-desk', signals:'v-signals', adu:'v-adu', map:'v-map',
+  var views = {desk:'v-desk', signals:'v-signals', adu:'v-adu', soft:'v-soft', map:'v-map',
                desks:'v-desks', blog:'v-blog', pod:'v-pod'};
   function show(v){
     navs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.v===v); });
@@ -2873,6 +2940,173 @@ function wireTip(){
     var t = el.closest('div');
     if(t) t.style.display = 'none';
   });
+})();
+
+/* ══════════ SOFT MARKET ══════════
+   What tired inventory actually closed for, against the assessor's own number,
+   by submarket. The point is offer-anchoring: a 120-day listing is only a deal
+   at a price, and the recorded sale is better evidence of that price than any
+   asking figure.
+
+   The non-arms-length guard matters here more than anywhere else on the site.
+   Family transfers, quitclaims and estate settlements land at a fraction of
+   value and would otherwise dominate a list sorted by cheapest-to-assessed,
+   making the market look far softer than it is. Anything outside 0.55-1.90 of
+   assessed is dropped before a median is taken. */
+(function(){
+  var out = document.getElementById('softOut');
+  if(!out) return;
+  var tag = document.getElementById('softTag'), cache = {}, loaded = false;
+
+  var AREAS = ['MURFREESBORO','CHRISTIANA','ROCKVALE','EAGLEVILLE',
+               'LASCASSAS','READYVILLE','SMYRNA','LA VERGNE'];
+  var LO = 0.55, HI = 1.90;
+
+  function usd(v){ return '$' + Math.round(v).toLocaleString(); }
+  function esc(x){ return String(x == null ? '' : x)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function med(a){
+    if(!a.length) return 0;
+    var s = a.slice().sort(function(x,y){ return x - y; }), h = s.length >> 1;
+    return s.length % 2 ? s[h] : (s[h-1] + s[h]) / 2;
+  }
+  function when(ms){
+    if(!ms) return '';
+    var d = new Date(ms);
+    return isNaN(d) ? '' : d.toLocaleDateString('en-US',
+      {month:'short', day:'numeric', year:'numeric'});
+  }
+
+  function pull(){
+    var win = document.getElementById('softWin').value,
+        min = document.getElementById('softMin').value,
+        key = win + '|' + min;
+    if(cache[key]) return Promise.resolve(cache[key]);
+
+    /* The service caps a response at 2,000 rows and an 18-month window holds
+       about 8,000 sales, so a single request silently returns the newest
+       quarter of the window — enough to shift a submarket median and to make
+       a big city look like it has exactly 1,000 sales. Page through it. */
+    var where = "SalePrice > " + min + " AND TotalValue > 80000"
+              + " AND SaleDate >= CURRENT_TIMESTAMP - INTERVAL '" + win + "' DAY";
+    var PAGE = 2000, MAX_PAGES = 8, all = [];
+
+    function page(offset, n){
+      return q(SVC.rutParcels, {
+        where: where,
+        outFields: 'FormattedLocation,LocationCity,SalePrice,SaleDate,TotalValue,'
+                 + 'TotalFinishedArea,YearBuilt,CALCACRES',
+        orderByFields: 'SaleDate DESC',
+        resultRecordCount: PAGE, resultOffset: offset
+      }).then(function(rows){
+        all = all.concat(rows);
+        if(rows.length === PAGE && n + 1 < MAX_PAGES) return page(offset + PAGE, n + 1);
+        return all;
+      });
+    }
+
+    return page(0, 0).then(function(rows){
+      var clean = [];
+      rows.forEach(function(a){
+        var tv = a.TotalValue, sp = a.SalePrice;
+        if(!tv || !sp) return;
+        var r = sp / tv;
+        if(r < LO || r > HI) return;          // non-arms-length guard
+        a.__ratio = r;
+        clean.push(a);
+      });
+      cache[key] = clean;
+      return clean;
+    });
+  }
+
+  function byArea(rows){
+    var groups = {};
+    rows.forEach(function(a){
+      var c = (a.LocationCity || '').trim().toUpperCase();
+      if(AREAS.indexOf(c) === -1) return;
+      (groups[c] = groups[c] || []).push(a);
+    });
+    var list = Object.keys(groups).map(function(c){
+      var g = groups[c], ratios = g.map(function(x){ return x.__ratio; });
+      return {
+        city: c, n: g.length,
+        price: med(g.map(function(x){ return x.SalePrice; })),
+        ratio: med(ratios),
+        under: ratios.filter(function(r){ return r < 1; }).length
+      };
+    }).filter(function(x){ return x.n >= 8; });
+    list.sort(function(a,b){ return a.ratio - b.ratio; });
+
+    if(!list.length) return '<p class="msg">Not enough recorded sales in that window.</p>';
+    var html = '<p class="msg">Sorted softest first. <b>Lower is better for a '
+      + 'buyer</b> — it means sellers in that submarket are taking less than '
+      + 'the county says the property is worth.</p>'
+      + '<div class="qwrap"><table class="qtab"><thead><tr>'
+      + '<th>Submarket</th><th>Sales</th><th>Median price</th>'
+      + '<th>Median vs. assessed</th><th>Closed under assessed</th>'
+      + '</tr></thead><tbody>';
+    list.forEach(function(x){
+      var pct = x.under / x.n * 100;
+      html += '<tr class="' + (x.ratio < 1 ? 'softy' : '') + '">'
+        + '<td>' + esc(x.city.charAt(0) + x.city.slice(1).toLowerCase()) + '</td>'
+        + '<td>' + x.n + '</td>'
+        + '<td>' + usd(x.price) + '</td>'
+        + '<td class="qinc">' + x.ratio.toFixed(3) + '&times;</td>'
+        + '<td>' + Math.round(pct) + '%</td></tr>';
+    });
+    return html + '</tbody></table></div>';
+  }
+
+  function byDeal(rows){
+    var list = rows.slice().sort(function(a,b){ return a.__ratio - b.__ratio; })
+                   .slice(0, 25);
+    if(!list.length) return '<p class="msg">Nothing in that window.</p>';
+    var tenth = med(rows.slice().sort(function(a,b){ return a.__ratio - b.__ratio; })
+                   .slice(0, Math.max(1, Math.round(rows.length / 10)))
+                   .map(function(x){ return x.__ratio; }));
+    var html = '<p class="msg">The 25 deepest discounts to assessed value. '
+      + 'The bottom tenth of this market clears at <b>' + tenth.toFixed(3)
+      + '&times;</b> assessed — roughly ' + Math.round((1 - tenth) * 100)
+      + '% under the county&rsquo;s number. That is the anchor for an offer on '
+      + 'a listing that has stopped moving.</p>'
+      + '<div class="qwrap"><table class="qtab"><thead><tr>'
+      + '<th>Address</th><th>Sold</th><th>Price</th><th>Assessed</th>'
+      + '<th>Ratio</th><th>Acres</th><th>Built</th>'
+      + '</tr></thead><tbody>';
+    list.forEach(function(a){
+      html += '<tr><td>' + esc((a.FormattedLocation || '—').slice(0, 34))
+        + '<span class="softcity">' + esc((a.LocationCity || '').toLowerCase()
+            .replace(/\b\w/g, function(c){ return c.toUpperCase(); })) + '</span></td>'
+        + '<td>' + when(a.SaleDate) + '</td>'
+        + '<td>' + usd(a.SalePrice) + '</td>'
+        + '<td>' + usd(a.TotalValue) + '</td>'
+        + '<td class="qinc">' + a.__ratio.toFixed(3) + '&times;</td>'
+        + '<td>' + (a.CALCACRES ? (+a.CALCACRES).toFixed(2) : '—') + '</td>'
+        + '<td>' + (a.YearBuilt || '—') + '</td></tr>';
+    });
+    return html + '</tbody></table></div>';
+  }
+
+  function show(){
+    out.innerHTML = '<p class="msg"><span class="live"></span>Reading county records&hellip;</p>';
+    pull().then(function(rows){
+      var mode = document.getElementById('softView').value;
+      out.innerHTML = mode === 'areas' ? byArea(rows) : byDeal(rows);
+      tag.textContent = rows.length.toLocaleString() + ' arms-length sales';
+    }).catch(function(e){
+      out.innerHTML = '<p class="msg err">County service did not answer: '
+        + esc(e.message) + '</p>';
+    });
+  }
+
+  ['softWin','softMin','softView'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', show);
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.closest('[data-v="soft"]') && !loaded){ loaded = true; show(); }
+  });
+  if(location.hash === '#soft'){ loaded = true; show(); }
 })();
 
 /* ══════════ IN-LAW SUITES / SECOND UNITS ══════════
