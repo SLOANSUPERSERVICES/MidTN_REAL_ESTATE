@@ -43,6 +43,21 @@ color:var(--oxide);margin-bottom:.5rem}
 footer{margin-top:2.8rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.77rem;line-height:1.6;color:var(--soft)}
 footer b{display:block;color:var(--ink);margin-bottom:.15rem}
 @media print{body{background:#fff}header,.hband{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Narrow screens: these tables carry the report's whole argument in their
+   last column, and at 390px that column was off-screen inside a scroll
+   container with no visible cue. Tighten type and padding so the common
+   four- and five-column tables fit, and mark the ones that still scroll. */
+@media(max-width:620px){
+  table{font-size:.74rem}
+  th{font-size:.52rem;letter-spacing:.04em;padding-right:.3rem}
+  td{padding:.42rem .3rem}
+  .tw{position:relative}
+  .tw.scrolls::after{content:'';position:absolute;top:0;right:0;bottom:0;width:1.6rem;
+    pointer-events:none;background:linear-gradient(to right,rgba(233,231,222,0),var(--vellum))}
+  .tw.scrolls::before{content:'swipe \2192';position:absolute;top:-1.05rem;right:0;
+    font:700 .52rem/1 Archivo;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+}
 </style></head><body>
 <header><div class=wrap>
 <p class=kick>Monthly Market Report · Special Edition</p>
@@ -150,4 +165,18 @@ not a valuation or an appraisal, and were not prepared by a licensed appraiser. 
 reliable but are not guaranteed and are not survey-verified. Nothing here is investment, tax or legal
 advice. Verify independently before acting. Equal Housing Opportunity.
 </footer>
-</div></body></html>
+</div>
+<script>
+/* Only flag the tables that actually overflow, so the swipe hint never appears
+   on one that fits. */
+(function(){
+  function mark(){
+    document.querySelectorAll('.tw').forEach(function(w){
+      w.classList.toggle('scrolls', w.scrollWidth > w.clientWidth + 2);
+    });
+  }
+  mark();
+  addEventListener('resize', mark);
+})();
+</script>
+</body></html>
