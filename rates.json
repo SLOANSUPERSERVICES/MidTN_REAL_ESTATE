@@ -2,7 +2,7 @@
  "source": "Freddie Mac Primary Mortgage Market Survey",
  "source_url": "https://www.freddiemac.com/pmms",
  "survey_date": "2026-12-31",
- "fetched": "2026-12-31T18:47:28+00:00",
+ "fetched": "2027-01-01T01:17:16+00:00",
  "rate30": 7.25,
  "rate15": 6.63,
  "change_week": 0.04,
