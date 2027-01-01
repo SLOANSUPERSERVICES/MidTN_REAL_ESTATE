@@ -301,7 +301,37 @@ def sc_class(n):
     return "s-hi" if n >= 55 else ("s-md" if n >= 35 else "s-lo")
 
 
-def render(day: str, sales, permits, bza, counts) -> str:
+
+def quiet_note(counts: dict, last_batch: str | None) -> str:
+    """A day with no new sales is the normal case, not a broken scan.
+
+    Rutherford posts recorded sales in batches roughly every two to three
+    weeks rather than daily. Across December the scan found sales on two days
+    out of thirteen and nothing on the other eleven. A page reading "0 sales"
+    with no explanation looks like a failure, and it was being read as one,
+    so say what is actually happening and when the next batch is due.
+    """
+    if counts.get("sales"):
+        return ""
+    when = ""
+    if last_batch:
+        try:
+            d = datetime.strptime(last_batch, "%Y-%m-%d").date()
+            gap = (datetime.now(TZ).date() - d).days
+            nxt = d + timedelta(days=19)          # observed median batch gap
+            ago = "yesterday" if gap == 1 else f"{gap} days ago"
+            when = (f" The last batch landed {d:%B %-d} ({ago}); "
+                    f"on the cadence so far the next is due around "
+                    f"{nxt:%B %-d}.")
+        except (ValueError, TypeError):
+            pass
+    return ('<p class=hsub style="opacity:.78;margin-top:.5rem">'
+            'No new sales today &mdash; the county posts them in batches every '
+            'two to three weeks, not daily, so most days are quiet and that is '
+            'the scan working.' + when + '</p>')
+
+
+def render(day: str, sales, permits, bza, counts, last_batch=None) -> str:
     pretty = datetime.strptime(day, "%Y-%m-%d").strftime("%B %-d, %Y") \
         if os.name != "nt" else datetime.strptime(day, "%Y-%m-%d").strftime("%B %d, %Y")
 
@@ -360,6 +390,7 @@ def render(day: str, sales, permits, bza, counts) -> str:
 <p class=kick>Daily Scan · Public Record</p>
 <h1>Deal scan — {pretty}</h1>
 <p class=hsub>{counts['sales']} sales · {counts['permits']} permits · {counts['bza']} hearings · scanned automatically from county records</p>
+{quiet_note(counts, last_batch)}
 </div></header>
 <div class=wrap>
 
@@ -580,6 +611,14 @@ def main() -> int:
     permits.sort(key=lambda d: -d["score"])
 
     counts = {"sales": len(sales), "permits": len(permits), "bza": len(bza)}
+
+    # Remember when a batch last landed. The county posts sales every two to
+    # three weeks, so a quiet page needs this to explain itself rather than
+    # just showing a zero.
+    last_batch = st.get("last_batch")
+    if sales:
+        last_batch = datetime.now(TZ).date().isoformat()
+        st["last_batch"] = last_batch
     if sales:
         newest = max((d["date"] or "") for d in sales)
         lag = (datetime.now(TZ).date() - datetime.strptime(newest, "%Y-%m-%d").date()).days
@@ -599,7 +638,7 @@ def main() -> int:
         return 0
 
     OUTDIR.mkdir(parents=True, exist_ok=True)
-    (OUTDIR / f"{day}.html").write_text(render(day, sales, permits, bza, counts), encoding="utf-8")
+    (OUTDIR / f"{day}.html").write_text(render(day, sales, permits, bza, counts, last_batch), encoding="utf-8")
 
     for d in sales + permits + bza:
         st["seen"][d["id"]] = now_iso

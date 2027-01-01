@@ -13,9 +13,17 @@ name: Daily deal scan
 
 on:
   schedule:
-    # 11:15 UTC = 6:15am CDT / 5:15am CST. GitHub cron is UTC only and does
+    # 11:37 UTC = 5:37am CST / 6:37am CDT. GitHub cron is UTC only and does
     # not follow daylight saving, so this drifts by an hour in winter.
-    - cron: "15 11 * * *"
+    #
+    # The odd minute is deliberate. Scheduled workflows on a public repo run
+    # on a best-effort queue with no guaranteed start, and round slots such as
+    # :00 and :15 are the congested ones — this job was routinely starting
+    # five to ten hours after its scheduled time. A minute nobody else picks
+    # reduces that. It does not eliminate it: GitHub offers no SLA on cron,
+    # so treat the schedule as "some time that morning", and use the Run
+    # workflow button in the Actions tab when a run is wanted now.
+    - cron: "37 11 * * *"
   workflow_dispatch:        # lets you run it by hand from the Actions tab
 
 permissions:
@@ -30,9 +38,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
