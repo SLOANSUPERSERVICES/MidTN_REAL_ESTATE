@@ -1,0 +1,62 @@
+{
+ "checked": "2027-01-01T23:15:56+00:00",
+ "ok": true,
+ "sources": [
+  {
+   "name": "rutherford_parcels",
+   "ok": true,
+   "count": 123783,
+   "missing": [],
+   "error": null,
+   "used_by": "soft market, deal scan, ADU tab, address lookup"
+  },
+  {
+   "name": "davidson_parcels",
+   "ok": true,
+   "count": 288391,
+   "missing": [],
+   "error": null,
+   "used_by": "address lookup, NOOSTR gate, ADU tab, proof bar"
+  },
+  {
+   "name": "davidson_permits",
+   "ok": true,
+   "count": 2080,
+   "missing": [],
+   "error": null,
+   "used_by": "deal scan, signals, ADU tab, monthly report"
+  },
+  {
+   "name": "davidson_bza",
+   "ok": true,
+   "count": 37,
+   "missing": [],
+   "error": null,
+   "used_by": "signals, deal scan"
+  },
+  {
+   "name": "mtp_committed",
+   "ok": true,
+   "count": 29,
+   "missing": [],
+   "error": null,
+   "used_by": "front-page thesis counter, proof bar, nearby projects"
+  },
+  {
+   "name": "mtp_planned",
+   "ok": true,
+   "count": 83,
+   "missing": [],
+   "error": null,
+   "used_by": "front-page thesis counter, nearby projects"
+  },
+  {
+   "name": "rutherford_zoning",
+   "ok": true,
+   "count": 4346,
+   "missing": [],
+   "error": null,
+   "used_by": "rezoning map"
+  }
+ ]
+}

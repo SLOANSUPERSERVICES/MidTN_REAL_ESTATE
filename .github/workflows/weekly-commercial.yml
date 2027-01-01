@@ -1,0 +1,96 @@
+name: Weekly commercial scan
+
+# Commercial comps and corridor funding changes, once a week.
+#
+# Separate from the daily scan on purpose. Rutherford records roughly eighteen
+# commercial and industrial sales a month, so a daily commercial page would be
+# empty six days in seven. Weekly is the honest interval for this data.
+#
+# The job also snapshots the 2040 MTP layers and reports any project that has
+# moved from recommended to committed since the last run. That is the event
+# the site's buy-ahead thesis is waiting on, and nothing else surfaces it.
+#
+# Cost: zero. No model call, no API key, public county services only.
+
+on:
+  schedule:
+    # 12:23 UTC Monday = 6:23am CST. An odd minute on purpose: scheduled
+    # workflows run on a best-effort queue and round slots are congested —
+    # the daily scan was starting five to ten hours late on ":15".
+    - cron: "23 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write               # the canary opens an issue when a source breaks
+
+concurrency:
+  group: weekly-commercial
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # Check the data sources before trusting anything they return. A county
+      # that renames a layer does not return an error — it returns zero rows,
+      # and the page renders empty while looking fine.
+      - name: Check data sources
+        id: canary
+        run: python sources_canary.py
+        continue-on-error: true
+
+      - name: Open an issue if a source broke
+        if: steps.canary.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # One open issue at a time — a broken county layer stays broken for
+          # days and a daily new issue would just be noise.
+          existing=$(gh issue list --label data-source --state open \
+                     --json number --jq 'length')
+          if [ "$existing" -gt 0 ]; then
+            echo "A data-source issue is already open; not filing another."
+            exit 0
+          fi
+          python - <<'PY' > /tmp/body.md
+          import json
+          d = json.load(open("canary.json"))
+          bad = [s for s in d["sources"] if not s["ok"]]
+          print(f"The source check failed at {d['checked']}.\n")
+          print("A county service returning zero rows does not error. The page")
+          print("renders empty and looks fine, which is why this is automated.\n")
+          for s in bad:
+              print(f"### `{s['name']}`")
+              print(f"- **Problem:** {s['error']}")
+              print(f"- **Rows returned:** {s['count']}")
+              print(f"- **Breaks on the site:** {s['used_by']}\n")
+          print("Check whether the layer was renamed, reordered, or moved to a")
+          print("new ArcGIS organization, then update `sources_canary.py` and")
+          print("`datasources.py` together.")
+          PY
+          gh issue create --title "Data source check failed" \
+            --label data-source --body-file /tmp/body.md
+
+      - name: Run the commercial scan
+        run: python commercial_scan.py
+
+      - name: Commit the report
+        run: |
+          if git diff --quiet && git diff --staged --quiet; then
+            echo "Nothing changed — no commit."
+            exit 0
+          fi
+          git config user.name  "MIDTN commercial scanner"
+          git config user.email "actions@github.com"
+          git add blog/commercial mtp_snapshot.json canary.json
+          git diff --staged --quiet && exit 0
+          git commit -m "Weekly commercial scan $(date -u +%Y-%m-%d)"
+          git push

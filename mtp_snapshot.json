@@ -1,0 +1,367 @@
+{
+ "planned": {
+  "BURNT KNOB RD.|5 LANE ROADWAY": {
+   "route": "BURNT KNOB RD.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "WINDROW RD.|WIDEN TO 3 LANES": {
+   "route": "WINDROW RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "BAKER RD.|WIDEN TO 3 LANES": {
+   "route": "BAKER RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "KINGWOOD LN.|WIDEN TO 3 LANES": {
+   "route": "KINGWOOD LN.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "FRANKLIN RD.|5 LANE ROADWAY": {
+   "route": "FRANKLIN RD.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "STATE HWY. 3 LANE ROADWAY9|5 LANE ROADWAY": {
+   "route": "STATE HWY. 3 LANE ROADWAY9",
+   "desc": "5 LANE ROADWAY"
+  },
+  "BAKER RD.|5 LANE ROADWAY": {
+   "route": "BAKER RD.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "FRANKLIN RD.|4 LANE ROADWAY": {
+   "route": "FRANKLIN RD.",
+   "desc": "4 LANE ROADWAY"
+  },
+  "ALMAVILLE RD.|4 LANE ROADWAY": {
+   "route": "ALMAVILLE RD.",
+   "desc": "4 LANE ROADWAY"
+  },
+  "|5 LANE ROADWAY": {
+   "route": " ",
+   "desc": "5 LANE ROADWAY"
+  },
+  "OLD NASHVILLE HWY.|5 LANE ROADWAY": {
+   "route": "OLD NASHVILLE HWY.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "LASCASSAS PK|5 LANE ROADWAY": {
+   "route": "LASCASSAS PK",
+   "desc": "5 LANE ROADWAY"
+  },
+  "I24|8 LANE ROADWAY": {
+   "route": "I24",
+   "desc": "8 LANE ROADWAY"
+  },
+  "S.E. BROAD ST.|5 LANE ROADWAY": {
+   "route": "S.E. BROAD ST.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "COMPTON RD.|5 LANE ROADWAY": {
+   "route": "COMPTON RD.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "OLD NASHVILLE HWY.|WIDEN TO 3 LANES": {
+   "route": "OLD NASHVILLE HWY.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "ASBURY RD.|WIDEN TO 3 LANES": {
+   "route": "ASBURY RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "N.W. BROAD ST.|7 LANE ROADWAY": {
+   "route": "N.W. BROAD ST.",
+   "desc": "7 LANE ROADWAY"
+  },
+  "OLD FORT PKWY|6 LANE ROADWAY": {
+   "route": "OLD FORT PKWY",
+   "desc": "6 LANE ROADWAY"
+  },
+  "OLD SALEM RD.|WIDEN TO 3 LANES": {
+   "route": "OLD SALEM RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "BARFIELD RD.|WIDEN TO 3 LANES": {
+   "route": "BARFIELD RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "WARRIOR DR.|WIDEN TO 3 LANES": {
+   "route": "WARRIOR DR.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "ELAM RD.|WIDEN TO 3 LANES": {
+   "route": "ELAM RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "S. FRONT ST.|REALIGN AND WIDEN TO 3 LANES": {
+   "route": "S. FRONT ST.",
+   "desc": "Realign and widen to 3 Lanes"
+  },
+  "W. COLLEGE ST.|WIDEN TO 3 LANES": {
+   "route": "W. COLLEGE ST.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "HAYNES DR.|WIDEN TO 3 LANES": {
+   "route": "HAYNES DR.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "BATTLEGROUND DR.|WIDEN TO 3 LANES": {
+   "route": "BATTLEGROUND DR.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "NORTHFIELD BLVD EXT|5 LANE ROADWAY": {
+   "route": "NORTHFIELD BLVD EXT",
+   "desc": "5 LANE ROADWAY"
+  },
+  "W. CLARK BLVD.|WIDEN TO 3 LANES": {
+   "route": "W. CLARK BLVD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "MANCHESTER PK.|WIDEN TO 3 LANES": {
+   "route": "MANCHESTER PK.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "MANCHESTER PK.|5 LANE ROADWAY": {
+   "route": "MANCHESTER PK.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "HALLS HILL PK.|WIDEN TO 3 LANES": {
+   "route": "HALLS HILL PK.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "RICHLAND RICHARDSON RD.|WIDEN TO 3 LANES": {
+   "route": "RICHLAND RICHARDSON RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "MT HERMAN RD.|5 LANE ROADWAY": {
+   "route": "MT HERMAN RD.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "E. COMPTON RD.|WIDEN TO 3 LANES": {
+   "route": "E. COMPTON RD.",
+   "desc": "Widen to 3 lanes"
+  },
+  "WOODBURY PIKE|WIDEN TO 3 LANES": {
+   "route": "WOODBURY PIKE",
+   "desc": "Widen to 3 Lanes"
+  },
+  "DILTON-MANKIN RD.|WIDEN TO 3 LANES": {
+   "route": "DILTON-MANKIN RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "BRADYVILLE PK.|WIDEN TO 3 LANES": {
+   "route": "BRADYVILLE PK.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "|NEW 3 LANE": {
+   "route": " ",
+   "desc": "New 3 Lane"
+  },
+  "IRBY LN.|NEW 3 LANE": {
+   "route": "IRBY LN.",
+   "desc": "New 3 Lane"
+  },
+  "|NEW INTERCHANGE": {
+   "route": " ",
+   "desc": "NEW INTERCHANGE"
+  },
+  "E. MAIN ST.|WIDEN TO 3 LANES": {
+   "route": "E. MAIN ST.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "PITTS LN.|WIDEN TO 3 LANES": {
+   "route": "PITTS LN.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "E. JEFFERSON PK|5 LANE ROADWAY": {
+   "route": "E. JEFFERSON PK",
+   "desc": "5 LANE ROADWAY"
+  },
+  "SULPHUR SPRINGS RD.|5 LANE ROADWAY": {
+   "route": "SULPHUR SPRINGS RD.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "FLORENCE RD.|WIDEN TO 3 LANES": {
+   "route": "FLORENCE RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "SWAMP LEANNA RD.|5 LANE ROADWAY": {
+   "route": "SWAMP LEANNA RD.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "LEANNA RD.|WIDEN TO 3 LANES": {
+   "route": "LEANNA RD.",
+   "desc": "Widen to 3 Lanes"
+  },
+  "LEBANON PK.|5 LANE ROADWAY": {
+   "route": "LEBANON PK.",
+   "desc": "5 LANE ROADWAY"
+  },
+  "W. JEFFERSON PK|5 LANE ROADWAY": {
+   "route": "W. JEFFERSON PK",
+   "desc": "5 LANE ROADWAY"
+  },
+  "ROBERT ROSE CONNECTOR|NEW 3 LANE": {
+   "route": "ROBERT ROSE CONNECTOR",
+   "desc": "New 3 Lane"
+  },
+  "RUTHERFORD BLVD EXT|NEW 3 LANE": {
+   "route": "RUTHERFORD BLVD EXT",
+   "desc": "New 3 Lane"
+  },
+  "|2 LANE BRIDGE": {
+   "route": " ",
+   "desc": "2 LANE BRIDGE"
+  },
+  "SALEM COVE EXT|NEW 3 LANE": {
+   "route": "SALEM COVE EXT",
+   "desc": "New 3 Lane"
+  },
+  "CLARK BLVD. EXT|NEW 3 LANE": {
+   "route": "CLARK BLVD. EXT",
+   "desc": "New 3 Lane"
+  },
+  "|4 LANE ROADWAY": {
+   "route": " ",
+   "desc": "4 LANE ROADWAY"
+  },
+  "MOLLOY LANE REALIGN|NEW 3 LANE": {
+   "route": "MOLLOY LANE REALIGN",
+   "desc": "New 3 Lane"
+  },
+  "RIVER ROCK SR 99 CONNECT|NEW 3 LANE": {
+   "route": "RIVER ROCK SR 99 CONNECT",
+   "desc": "New 3 Lane"
+  },
+  "BLACKMAN ROAD|": {
+   "route": "Blackman Road",
+   "desc": " "
+  }
+ },
+ "committed": {
+  "SULPHUR SPRINGS RD.|5 LANE ROADWAY": {
+   "route": "SULPHUR SPRINGS RD.",
+   "desc": "5 LANE ROADWAY",
+   "num": "27"
+  },
+  "CHERRY LANE EXT|5 LANE ROADWAY": {
+   "route": "CHERRY LANE EXT",
+   "desc": "5 LANE ROADWAY",
+   "num": "5"
+  },
+  "BRADYVILLE PK.|CENTER TURN LANE": {
+   "route": "BRADYVILLE PK.",
+   "desc": "CENTER TURN LANE",
+   "num": "14"
+  },
+  "JOE B. JACKSON PKWY.|4 LANE ROADWAY": {
+   "route": "JOE B. JACKSON PKWY.",
+   "desc": "4 LANE ROADWAY",
+   "num": "19"
+  },
+  "JOE B. JACKSON PKWY.|WIDEN TO 3 LANES": {
+   "route": "JOE B. JACKSON PKWY.",
+   "desc": "Widen to 3 Lanes",
+   "num": "19"
+  },
+  "BRINKLEY RD.|5 LANE ROADWAY": {
+   "route": "BRINKLEY RD.",
+   "desc": "5 LANE ROADWAY",
+   "num": "10"
+  },
+  "VETERANS PKWY.|5 LANE ROADWAY": {
+   "route": "VETERANS PKWY.",
+   "desc": "5 LANE ROADWAY",
+   "num": "24"
+  },
+  "WILKINSON DR.|CENTER TURN LANE": {
+   "route": "WILKINSON DR.",
+   "desc": "CENTER TURN LANE",
+   "num": "17"
+  },
+  "JOHN RICE BLVD.|CENTER TURN LANE": {
+   "route": "JOHN RICE BLVD.",
+   "desc": "CENTER TURN LANE",
+   "num": "22"
+  },
+  "NEW SALEM RD.|5 LANE ROADWAY": {
+   "route": "NEW SALEM RD.",
+   "desc": "5 LANE ROADWAY",
+   "num": "1"
+  },
+  "RUCKER LN.|CENTER TURN LANE": {
+   "route": "RUCKER LN.",
+   "desc": "CENTER TURN LANE",
+   "num": "13"
+  },
+  "STATE HWY. 3 LANE ROADWAY9|5 LANE ROADWAY": {
+   "route": "STATE HWY. 3 LANE ROADWAY9",
+   "desc": "5 LANE ROADWAY",
+   "num": "2"
+  },
+  "FRANKLIN RD.|5 LANE ROADWAY": {
+   "route": "FRANKLIN RD.",
+   "desc": "5 LANE ROADWAY",
+   "num": "7"
+  },
+  "|NEW 3 LANE": {
+   "route": " ",
+   "desc": "New 3 Lane",
+   "num": "33"
+  },
+  "BUTLER DR.|CENTER TURN LANE": {
+   "route": "BUTLER DR.",
+   "desc": "CENTER TURN LANE",
+   "num": "26"
+  },
+  "SULPHUR SPRINGS RD.|CENTER TURN LANE": {
+   "route": "SULPHUR SPRINGS RD.",
+   "desc": "CENTER TURN LANE",
+   "num": "36"
+  },
+  "N. THOMPSON LN.|5 LANE ROADWAY": {
+   "route": "N. THOMPSON LN.",
+   "desc": "5 LANE ROADWAY",
+   "num": "25"
+  },
+  "JONES BLVD.|CENTER TURN LANE": {
+   "route": "JONES BLVD.",
+   "desc": "CENTER TURN LANE",
+   "num": "16"
+  },
+  "ST. CLAIR ST.|CENTER TURN LANE": {
+   "route": "ST. CLAIR ST.",
+   "desc": "CENTER TURN LANE",
+   "num": "34"
+  },
+  "W. LYTLE ST.|CONSTRUCT ROUNDABOUT": {
+   "route": "W. LYTLE ST.",
+   "desc": "CONSTRUCT ROUNDABOUT",
+   "num": "6"
+  },
+  "N. TENNESSEE BLVD.|CENTER TURN LANE": {
+   "route": "N. TENNESSEE BLVD.",
+   "desc": "CENTER TURN LANE",
+   "num": "15"
+  },
+  "SINGER LN.|RECONSTRUCTION - 3 LANE": {
+   "route": "SINGER LN.",
+   "desc": "Reconstruction - 3 Lane",
+   "num": "11"
+  },
+  "RAMP|NEW INTERCHANGE": {
+   "route": "RAMP",
+   "desc": "NEW INTERCHANGE",
+   "num": "4"
+  },
+  "|5 LANE ROADWAY": {
+   "route": " ",
+   "desc": "5 LANE ROADWAY",
+   "num": "26"
+  },
+  "ST. ANDREWS DRIVE|UNKNOWN": {
+   "route": "St. Andrews Drive",
+   "desc": "unknown",
+   "num": "21"
+  }
+ }
+}

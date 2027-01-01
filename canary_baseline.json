@@ -1,0 +1,23 @@
+{
+ "rutherford_parcels": {
+  "count": 123783
+ },
+ "davidson_parcels": {
+  "count": 288391
+ },
+ "davidson_permits": {
+  "count": 2080
+ },
+ "davidson_bza": {
+  "count": 37
+ },
+ "mtp_committed": {
+  "count": 29
+ },
+ "mtp_planned": {
+  "count": 83
+ },
+ "rutherford_zoning": {
+  "count": 4346
+ }
+}
