@@ -1,0 +1,58 @@
+name: Publish posts
+
+# Turns a new or changed file in posts/ into a page on the site.
+#
+# Add posts/my-post.md on main (the Factory floor's "GitHub page" station opens
+# GitHub with the file already filled in) and this builds blog/my-post.html,
+# the blog index and the sitemap. GitHub Pages then puts it online.
+#
+# A post with a blank still in it stops the run. The site stays as it was.
+#
+# Cost: zero. No AI model, no keys.
+
+on:
+  push:
+    branches: [main]
+    paths: ["posts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-posts
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main           # the newest copy, not the one that started this run
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Check and build
+        run: python publish_posts.py
+
+      - name: Commit the pages
+        run: |
+          git config user.name  "MIDTN post publisher"
+          git config user.email "actions@github.com"
+          git add blog sitemap.xml robots.txt
+          if git diff --staged --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Publish posts $(date -u +%Y-%m-%d)"
+          # The daily and weekly scans also push here. Go on top of theirs.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          exit 1
