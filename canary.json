@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T23:19:51+00:00",
+ "checked": "2027-01-02T17:32:16+00:00",
  "ok": true,
  "sources": [
   {
@@ -21,7 +21,7 @@
   {
    "name": "davidson_permits",
    "ok": true,
-   "count": 2080,
+   "count": 2077,
    "missing": [],
    "error": null,
    "used_by": "deal scan, signals, ADU tab, monthly report"
